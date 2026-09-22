@@ -1,0 +1,43 @@
+{% set record_case = evidence.case if evidence is defined and evidence else finding.case if finding is defined and finding else claim.case if claim is defined and claim else event.case if event is defined and event.case is defined and event.case else run.case if run is defined and run.case is defined and run.case else none %}
+{% set selected_case = case if case is defined and case else record_case if record_case else (dashboard.recent_cases[0] if dashboard is defined and dashboard.recent_cases else navigation_case()) %}
+{% set ep = request.endpoint or '' %}
+{% set bp = request.blueprint or '' %}
+{% set administrator = current_user.role == 'Administrator' %}
+{% set own_admin_page = ep in ('admin.user_detail','admin.user_edit') and request.view_args.get('user_id') == current_user.id %}
+{% set active = 'Command Center' if ep in ('main.index','investigation.command_center_route') else 'Readiness' if ep == 'admin.readiness' else 'Project Administrator' if own_admin_page else 'Users' if bp == 'admin' else 'System Health' if ep in ('security.status','investigation.system_architecture','investigation.system_health') else 'Audit' if bp == 'security' else 'Forensic Tools' if bp == 'forensic_tools' else 'Research & Evaluation' if bp == 'research' else 'Edge Lab' if bp == 'edge' else 'Search' if ep == 'investigation.search' else 'Demo Center' if ep == 'investigation.demo_center' else 'About' if ep == 'main.about' else 'Threat Detection' if ep == 'detection.rules' else 'AI Insights' if ep in ('events.mfai_insights','events.mfai_status','events.mfai_analyze') else 'Evidence' if bp in ('evidence','events') else 'Analysis' if bp == 'detection' else 'Timelines' if bp == 'timeline' else 'AI Insights' if bp == 'ai_assistant' else 'Reports' if bp == 'reports' else 'Settings' if bp == 'auth' else 'Cases' %}
+{% macro link(label, symbol, endpoint, case_scoped=false) %}
+<a href="{{ (url_for(endpoint,case_id=selected_case.id) if selected_case else url_for('cases.list_cases')) if case_scoped else url_for(endpoint) }}"{% if case_scoped %} title="{{ selected_case.case_number if selected_case else 'Select a case' }}"{% endif %}{% if active == label %} class="selected" aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ label }}</span></a>
+{% endmacro %}
+<aside class="mf-sidebar" id="dashboard-sidebar">
+<a class="sidebar-brand" href="{{ url_for('main.index') }}">{{ icon('pulse') }}<span>MedForensics <em>AI</em><small>INVESTIGATE · PROTECT · HEAL TRUST</small></span></a>
+<nav aria-label="Main navigation" class="sidebar-nav">
+<h2>MAIN</h2>
+{{ link('Command Center','home','main.index') }}
+{{ link('Cases','folder','cases.list_cases') }}
+{{ link('Evidence','file','evidence.list_evidence',true) }}
+{{ link('Analysis','chart','detection.findings',true) }}
+{{ link('Timelines','sliders','timeline.detail',true) }}
+{{ link('AI Insights','chip','events.mfai_insights',true) }}
+<h2>INVESTIGATION</h2>
+{% if administrator %}{{ link('Readiness','shield','admin.readiness') }}{% endif %}
+{% if current_user.role in ('Administrator','Auditor') %}{{ link('Audit','file','security.audit_list') }}{% endif %}
+{{ link('Forensic Tools','shield','forensic_tools.hub') }}
+{% if research_enabled and current_user.role in ('Administrator','Reviewer','Auditor') %}{{ link('Research & Evaluation','chart','research.dashboard') }}{% endif %}
+{% if edge_enabled %}{{ link('Edge Lab','chip','edge.devices') }}{% endif %}
+{{ link('Search','search','investigation.search') }}
+<h2>SYSTEM</h2>
+{% if administrator %}{{ link('Users','users','admin.users') }}{{ link('Demo Center','present','investigation.demo_center') }}{% endif %}
+{{ link('Reports','file','reports.list_reports',true) }}
+{{ link('Threat Detection','shield','detection.rules') }}
+{{ link('System Health','heart','security.status' if current_user.role in ('Administrator','Auditor') else 'investigation.system_health') }}
+<h2>ADMIN</h2>
+{% if administrator %}<a href="{{ url_for('admin.user_detail',user_id=current_user.id) }}"{% if active == 'Project Administrator' %} class="selected" aria-current="page"{% endif %}>{{ icon('users') }}<span>Project Administrator</span></a>{% endif %}
+{{ link('About','info','main.about') }}
+{{ link('Settings','settings','auth.account') }}
+</nav>
+<div class="sidebar-footer">
+<form method="post" action="{{ url_for('investigation.presentation_mode') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.path }}"><button type="submit">{{ icon('present') }}<span>{{ 'Exit Presentation' if presentation_mode else 'Present' }}</span></button></form>
+<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">{{ icon('logout') }}<span>Sign out</span></button></form>
+<p class="sidebar-version">MedForensics AI<small>v{{ app_version }}</small></p>
+</div>
+</aside>

@@ -1,0 +1,167 @@
+/* Meridian-only clarity theme. The MedForensics shell does not load this file. */
+.meridian-site {
+    color-scheme: light;
+    --navy-950: #fffaf7;
+    --navy-900: #fff5f3;
+    --navy-800: #f8e7e7;
+    --panel: #fffdfb;
+    --line: #ead4d6;
+    --border: #ead4d6;
+    --cyan: #a33e59;
+    --blue: #c8657f;
+    --text: #3e3034;
+    --muted: #755f66;
+    color: var(--text);
+    background: #fffaf7;
+}
+
+.meridian-site::before {
+    opacity: .45;
+    background: radial-gradient(circle at 92% 4%, #f8dfe3 0, transparent 28rem),
+                radial-gradient(circle at 5% 52%, #fdf0ec 0, transparent 25rem);
+    mask-image: none;
+}
+
+.meridian-site .site-header {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 max(24px, calc((100vw - 1240px) / 2));
+    border-bottom: 1px solid #e8cfd3;
+    background: rgba(255, 253, 251, .96);
+    box-shadow: 0 4px 18px rgba(92, 54, 64, .07);
+}
+
+.meridian-site main,
+.meridian-site .site-footer { width: min(1180px, calc(100% - 40px)); }
+.meridian-site .site-footer { color: var(--muted); border-color: var(--line); }
+.meridian-site .brand { color: #583e46; }
+.meridian-site .brand strong { color: #a33e59; }
+.meridian-site .brand-mark {
+    color: #613644;
+    border-radius: 50%;
+    background: #f4c9d1;
+    box-shadow: none;
+}
+.meridian-site .phase-label { color: #8b6570; }
+.meridian-site .main-nav { gap: 2px; }
+.meridian-site .main-nav a,
+.meridian-site .nav-button { color: #6e535b; }
+.meridian-site .main-nav a:hover,
+.meridian-site .main-nav a[aria-current="page"],
+.meridian-site .nav-button:hover { color: #713246; background: #f9e6e9; }
+
+.meridian-site .page-header { padding-top: 54px; }
+.meridian-site .page-header h1 { color: #513940; letter-spacing: -.035em; }
+.meridian-site .page-header p,
+.meridian-site .section-intro,
+.meridian-site .muted { color: var(--muted); }
+.meridian-site .eyebrow,
+.meridian-site .card-label { color: #a33e59; }
+
+.meridian-site .dashboard-panel,
+.meridian-site .table-shell,
+.meridian-site .form-panel,
+.meridian-site .detail-card,
+.meridian-site .scope-card,
+.meridian-site .run-result-card,
+.meridian-site .scenario-grid article,
+.meridian-site .twin-stat-grid article,
+.meridian-site .health-grid article {
+    color: var(--text);
+    border-color: #ead4d6;
+    background: rgba(255, 253, 251, .96);
+    box-shadow: 0 10px 28px rgba(92, 54, 64, .07);
+}
+.meridian-site .dashboard-panel,
+.meridian-site .table-shell,
+.meridian-site .form-panel,
+.meridian-site .run-result-card { border-radius: 16px; }
+.meridian-site .twin-stat-grid article { background: #fff3f3; }
+.meridian-site .twin-stat-grid span,
+.meridian-site .health-grid span,
+.meridian-site .health-grid small { color: #80666d; }
+.meridian-site .twin-stat-grid strong { color: #79364a; }
+.meridian-site .scenario-grid article { border-top-color: #d98ca0; }
+.meridian-site .scenario-index { color: #b65b73; }
+.meridian-site .asset-list a {
+    border-color: #efdcde;
+    background: #fff9f7;
+}
+.meridian-site .asset-list a:hover { border-color: #d99aaa; background: #fff0f1; }
+.meridian-site .status-dot { color: #6f3b49; background: transparent; box-shadow: none; }
+
+.meridian-site .synthetic-banner {
+    color: #65434d;
+    border: 1px solid #e3b8c1;
+    background: #fbe7e9;
+    box-shadow: none;
+}
+.meridian-site .badge,
+.meridian-site .integrity-seal {
+    color: #77384a;
+    border-color: #ddb0ba;
+    background: #fae5e9;
+}
+
+.meridian-site .button-primary {
+    color: #3d1e27;
+    border-color: #d98ca0;
+    background: #efb5c2;
+    box-shadow: none;
+}
+.meridian-site .button-primary:hover { color: #2f171e; background: #e99eaf; }
+.meridian-site .button-secondary {
+    color: #713246;
+    border-color: #ddbac2;
+    background: #fff7f5;
+}
+.meridian-site .button-secondary:hover { background: #f9e6e9; }
+
+.meridian-site input,
+.meridian-site select,
+.meridian-site textarea,
+.meridian-site .input {
+    color: #403035;
+    border-color: #dec4c9;
+    background: #fffefd;
+}
+.meridian-site input:focus,
+.meridian-site select:focus,
+.meridian-site textarea:focus { border-color: #b95a73; box-shadow: 0 0 0 3px rgba(185, 90, 115, .14); }
+.meridian-site fieldset { border-color: #ead4d6; }
+.meridian-site .case-form,
+.meridian-site .filter-panel,
+.meridian-site .event-filters {
+    border-color: #ead4d6;
+    background: #fff8f6;
+}
+.meridian-site .case-form label,
+.meridian-site .filter-panel label,
+.meridian-site .event-filters label,
+.meridian-site .form-field label { color: #654a52; }
+.meridian-site .case-form input:not([type="hidden"]):not([type="checkbox"]):not([type="submit"]),
+.meridian-site .case-form select,
+.meridian-site .case-form textarea,
+.meridian-site .filter-panel input,
+.meridian-site .filter-panel select,
+.meridian-site .event-filters input,
+.meridian-site .event-filters select {
+    color: #403035;
+    border-color: #dec4c9;
+    background: #fffefd;
+}
+
+.meridian-site table { color: var(--text); }
+.meridian-site th { color: #79565f; background: #fae8ea; }
+.meridian-site td { border-color: #efdcde; }
+.meridian-site tbody tr:hover { background: #fff3f3; }
+.meridian-site code,
+.meridian-site .hash { color: #71384a; background: #faeeee; }
+.meridian-site .flash-success { color: #315f4c; border-color: #b8d8c9; background: #eef8f2; }
+.meridian-site .flash-error { color: #783d4b; border-color: #e0b6bf; background: #fbeaed; }
+.meridian-site .skip-link { color: #3d1e27; background: #efb5c2; }
+.meridian-site :focus-visible { outline-color: #a33e59; }
+
+@media (max-width: 860px) {
+    .meridian-site .site-header { padding-inline: 20px; }
+}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Create Case | MedForensics AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div><p class="eyebrow">Case management</p><h1>Create a forensic case</h1></div>
+    <p>Case numbers are generated automatically after successful validation.</p>
+</section>
+
+<section class="form-panel">
+    <form method="post" novalidate>
+        {% set cancel_url = url_for('cases.list_cases') %}
+        {% include "cases/_form.html" %}
+    </form>
+</section>
+{% endblock %}

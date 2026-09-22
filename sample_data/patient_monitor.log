@@ -1,0 +1,6 @@
+2026-07-18T02:08:00Z monitor-demo-07 status=online source_ip=10.24.6.17 user=service_backup note="synthetic baseline"
+2026-07-18T02:21:33Z monitor-demo-07 status=config-check source_ip=10.24.6.17 user=admin_test note="synthetic configuration review"
+2026-07-18T02:28:10Z monitor-demo-07 status=isolated source_ip=10.24.6.17 user=service_backup note="synthetic ransomware precaution"
+2026-07-18T02:29:20Z WARN monitor-demo-07 action=config_change source_ip=10.24.6.17 user=admin_test note="synthetic configuration change"
+2026-07-18T02:32:40Z ERROR monitor-demo-07 action=connection_lost source_ip=10.24.6.17 user=service_backup note="synthetic monitoring connection lost"
+2026-07-18T02:41:09Z CRITICAL monitor-demo-07 action=service_unavailable source_ip=10.24.6.17 user=service_backup note="synthetic medical-device service unavailable"

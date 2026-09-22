@@ -1,0 +1,7 @@
+{
+  "self_hash": "not stored; avoids circular self-hash",
+  "sha256": {
+    "config.json": "7fab03d163788a6f7a48f71a1fd44ca944b401a120b688607b3541d803bca09d",
+    "validation_metrics.json": "b452a9ec8fe0a0256bfac4ce8099c82324ec06a84aa7ea4623a17e5a246cd5e2"
+  }
+}

@@ -1,0 +1,2 @@
+2026-07-15T10:55:00Z severity=HIGH source_system=Meridian_Device_Manager device_id=SIM-PUMP-004 event_action=config_change event_category="medical device" description="Synthetic medical-device configuration change recorded; no clinical impact is inferred"
+2026-07-15T11:04:00Z severity=ERROR source_system=Meridian_Device_Manager device_id=SIM-PUMP-004 event_action=connection_lost event_category="medical device" description="Synthetic device manager connection lost"

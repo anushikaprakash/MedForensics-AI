@@ -1,0 +1,1242 @@
+{
+  "all_zero_training_features": [],
+  "almost_constant_training_features": [
+    "timestamp_missing"
+  ],
+  "constant_training_features": [],
+  "descriptive_statistics": {
+    "test": {
+      "actor_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.32669902912621357,
+        "minimum": 0.0,
+        "nonzero_count": 673,
+        "standard_deviation": 0.4690061550707017,
+        "zero_count": 1387
+      },
+      "after_hours": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.2383495145631068,
+        "minimum": 0.0,
+        "nonzero_count": 491,
+        "standard_deviation": 0.4260739647885542,
+        "zero_count": 1569
+      },
+      "authentication_failure_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.15825242718446603,
+        "minimum": 0.0,
+        "nonzero_count": 326,
+        "standard_deviation": 0.3649775287256618,
+        "zero_count": 1734
+      },
+      "authentication_success_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.02815533980582524,
+        "minimum": 0.0,
+        "nonzero_count": 58,
+        "standard_deviation": 0.16541649448058,
+        "zero_count": 2002
+      },
+      "availability_failure_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.15194174757281553,
+        "minimum": 0.0,
+        "nonzero_count": 313,
+        "standard_deviation": 0.35896441734151635,
+        "zero_count": 1747
+      },
+      "category_authentication": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.18883495145631068,
+        "minimum": 0.0,
+        "nonzero_count": 389,
+        "standard_deviation": 0.3913774553609386,
+        "zero_count": 1671
+      },
+      "category_configuration_change": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.07524271844660194,
+        "minimum": 0.0,
+        "nonzero_count": 155,
+        "standard_deviation": 0.26378258427608015,
+        "zero_count": 1905
+      },
+      "category_ehr_access": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.15048543689320387,
+        "minimum": 0.0,
+        "nonzero_count": 310,
+        "standard_deviation": 0.35754659860816107,
+        "zero_count": 1750
+      },
+      "category_file_activity": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1470873786407767,
+        "minimum": 0.0,
+        "nonzero_count": 303,
+        "standard_deviation": 0.35419300061599396,
+        "zero_count": 1757
+      },
+      "category_malware": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.02233009708737864,
+        "minimum": 0.0,
+        "nonzero_count": 46,
+        "standard_deviation": 0.1477547422299768,
+        "zero_count": 2014
+      },
+      "category_medical_device": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.08349514563106795,
+        "minimum": 0.0,
+        "nonzero_count": 172,
+        "standard_deviation": 0.27662918553022336,
+        "zero_count": 1888
+      },
+      "category_network": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.15,
+        "minimum": 0.0,
+        "nonzero_count": 309,
+        "standard_deviation": 0.3570714214271425,
+        "zero_count": 1751
+      },
+      "category_other": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.08495145631067962,
+        "minimum": 0.0,
+        "nonzero_count": 175,
+        "standard_deviation": 0.2788094445698967,
+        "zero_count": 1885
+      },
+      "category_system": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.09757281553398059,
+        "minimum": 0.0,
+        "nonzero_count": 201,
+        "standard_deviation": 0.29673618114876454,
+        "zero_count": 1859
+      },
+      "configuration_change_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.13980582524271845,
+        "minimum": 0.0,
+        "nonzero_count": 288,
+        "standard_deviation": 0.34678546173523617,
+        "zero_count": 1772
+      },
+      "connection_blocked_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1436893203883495,
+        "minimum": 0.0,
+        "nonzero_count": 296,
+        "standard_deviation": 0.35077442836484496,
+        "zero_count": 1764
+      },
+      "device_id_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.15679611650485437,
+        "minimum": 0.0,
+        "nonzero_count": 323,
+        "standard_deviation": 0.3636084354822513,
+        "zero_count": 1737
+      },
+      "distinct_hostnames_same_ip_10m": {
+        "constant": false,
+        "maximum": 1.5849625007211563,
+        "mean": 0.1638761953886996,
+        "minimum": 0.0,
+        "nonzero_count": 337,
+        "standard_deviation": 0.37077062679767453,
+        "zero_count": 1723
+      },
+      "ehr_access_events_same_identity_10m": {
+        "constant": false,
+        "maximum": 0.8296148293891938,
+        "mean": 0.061381636583351815,
+        "minimum": 0.0,
+        "nonzero_count": 342,
+        "standard_deviation": 0.1538391967276473,
+        "zero_count": 1718
+      },
+      "file_change_events_same_host_5m": {
+        "constant": false,
+        "maximum": 0.9357849740192015,
+        "mean": 0.07477026602998353,
+        "minimum": 0.0,
+        "nonzero_count": 370,
+        "standard_deviation": 0.16915276134949597,
+        "zero_count": 1690
+      },
+      "hostname_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.8572815533980582,
+        "minimum": 0.0,
+        "nonzero_count": 1766,
+        "standard_deviation": 0.3497854936978812,
+        "zero_count": 294
+      },
+      "hour_cos": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": -0.02205716344148475,
+        "minimum": -1.0,
+        "nonzero_count": 2052,
+        "standard_deviation": 0.6768291039198621,
+        "zero_count": 8
+      },
+      "hour_sin": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": -0.040160206249462115,
+        "minimum": -1.0,
+        "nonzero_count": 1962,
+        "standard_deviation": 0.7320652350141494,
+        "zero_count": 98
+      },
+      "ip_address_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6883495145631068,
+        "minimum": 0.0,
+        "nonzero_count": 1418,
+        "standard_deviation": 0.46316785333596067,
+        "zero_count": 642
+      },
+      "ip_is_private": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6883495145631068,
+        "minimum": 0.0,
+        "nonzero_count": 1418,
+        "standard_deviation": 0.46316785333596067,
+        "zero_count": 642
+      },
+      "same_identity_auth_failures_15m": {
+        "constant": false,
+        "maximum": 0.9039693650225663,
+        "mean": 0.06166561791768758,
+        "minimum": 0.0,
+        "nonzero_count": 338,
+        "standard_deviation": 0.15511449647099707,
+        "zero_count": 1722
+      },
+      "same_ip_network_events_10m": {
+        "constant": false,
+        "maximum": 0.8842282173954806,
+        "mean": 0.06170091974322342,
+        "minimum": 0.0,
+        "nonzero_count": 337,
+        "standard_deviation": 0.1513361488641218,
+        "zero_count": 1723
+      },
+      "same_source_system_events_10m": {
+        "constant": false,
+        "maximum": 0.9849500560613943,
+        "mean": 0.6103439351887483,
+        "minimum": 0.0,
+        "nonzero_count": 2052,
+        "standard_deviation": 0.23889728104850502,
+        "zero_count": 8
+      },
+      "scheduled_authorized_context": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1,
+        "minimum": 0.0,
+        "nonzero_count": 206,
+        "standard_deviation": 0.3,
+        "zero_count": 1854
+      },
+      "severity_critical": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1262135922330097,
+        "minimum": 0.0,
+        "nonzero_count": 260,
+        "standard_deviation": 0.3320899296405257,
+        "zero_count": 1800
+      },
+      "severity_high": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.3757281553398058,
+        "minimum": 0.0,
+        "nonzero_count": 774,
+        "standard_deviation": 0.4843103432973042,
+        "zero_count": 1286
+      },
+      "severity_informational": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.10097087378640776,
+        "minimum": 0.0,
+        "nonzero_count": 208,
+        "standard_deviation": 0.301290153229768,
+        "zero_count": 1852
+      },
+      "severity_low": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.06359223300970873,
+        "minimum": 0.0,
+        "nonzero_count": 131,
+        "standard_deviation": 0.24402512352327096,
+        "zero_count": 1929
+      },
+      "severity_medium": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.2946601941747573,
+        "minimum": 0.0,
+        "nonzero_count": 607,
+        "standard_deviation": 0.45588985966311163,
+        "zero_count": 1453
+      },
+      "severity_unknown": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.038834951456310676,
+        "minimum": 0.0,
+        "nonzero_count": 80,
+        "standard_deviation": 0.1932014440983728,
+        "zero_count": 1980
+      },
+      "timestamp_missing": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.003883495145631068,
+        "minimum": 0.0,
+        "nonzero_count": 8,
+        "standard_deviation": 0.06219657234192996,
+        "zero_count": 2052
+      },
+      "username_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6854368932038835,
+        "minimum": 0.0,
+        "nonzero_count": 1412,
+        "standard_deviation": 0.46434164000107875,
+        "zero_count": 648
+      },
+      "weekday_cos": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1146494892924494,
+        "minimum": -0.9009688679024191,
+        "nonzero_count": 2052,
+        "standard_deviation": 0.7395556645893651,
+        "zero_count": 8
+      },
+      "weekday_sin": {
+        "constant": false,
+        "maximum": 0.9749279121818236,
+        "mean": 0.08226794221758302,
+        "minimum": -0.9749279121818236,
+        "nonzero_count": 1574,
+        "standard_deviation": 0.6551804363046995,
+        "zero_count": 486
+      },
+      "weekend": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.19029126213592232,
+        "minimum": 0.0,
+        "nonzero_count": 392,
+        "standard_deviation": 0.3925308875625459,
+        "zero_count": 1668
+      }
+    },
+    "train": {
+      "actor_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.3472081218274112,
+        "minimum": 0.0,
+        "nonzero_count": 3420,
+        "standard_deviation": 0.4760825999388055,
+        "zero_count": 6430
+      },
+      "after_hours": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.3485279187817259,
+        "minimum": 0.0,
+        "nonzero_count": 3433,
+        "standard_deviation": 0.47650415382387235,
+        "zero_count": 6417
+      },
+      "authentication_failure_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.13370558375634517,
+        "minimum": 0.0,
+        "nonzero_count": 1317,
+        "standard_deviation": 0.34033571753302666,
+        "zero_count": 8533
+      },
+      "authentication_success_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.02720812182741117,
+        "minimum": 0.0,
+        "nonzero_count": 268,
+        "standard_deviation": 0.16268939711621017,
+        "zero_count": 9582
+      },
+      "availability_failure_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1551269035532995,
+        "minimum": 0.0,
+        "nonzero_count": 1528,
+        "standard_deviation": 0.3620256169765681,
+        "zero_count": 8322
+      },
+      "category_authentication": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.16619289340101523,
+        "minimum": 0.0,
+        "nonzero_count": 1637,
+        "standard_deviation": 0.3722536978782266,
+        "zero_count": 8213
+      },
+      "category_configuration_change": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.07634517766497462,
+        "minimum": 0.0,
+        "nonzero_count": 752,
+        "standard_deviation": 0.2655496027341748,
+        "zero_count": 9098
+      },
+      "category_ehr_access": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.150253807106599,
+        "minimum": 0.0,
+        "nonzero_count": 1480,
+        "standard_deviation": 0.3573200254065981,
+        "zero_count": 8370
+      },
+      "category_file_activity": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.14761421319796955,
+        "minimum": 0.0,
+        "nonzero_count": 1454,
+        "standard_deviation": 0.3547171510653438,
+        "zero_count": 8396
+      },
+      "category_malware": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.02030456852791878,
+        "minimum": 0.0,
+        "nonzero_count": 200,
+        "standard_deviation": 0.14104004050202848,
+        "zero_count": 9650
+      },
+      "category_medical_device": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.09472081218274112,
+        "minimum": 0.0,
+        "nonzero_count": 933,
+        "standard_deviation": 0.29282892603392685,
+        "zero_count": 8917
+      },
+      "category_network": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.15350253807106598,
+        "minimum": 0.0,
+        "nonzero_count": 1512,
+        "standard_deviation": 0.36047123169097267,
+        "zero_count": 8338
+      },
+      "category_other": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.08710659898477158,
+        "minimum": 0.0,
+        "nonzero_count": 858,
+        "standard_deviation": 0.2819912044693553,
+        "zero_count": 8992
+      },
+      "category_system": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.10395939086294416,
+        "minimum": 0.0,
+        "nonzero_count": 1024,
+        "standard_deviation": 0.30520785690140706,
+        "zero_count": 8826
+      },
+      "configuration_change_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1446700507614213,
+        "minimum": 0.0,
+        "nonzero_count": 1425,
+        "standard_deviation": 0.3517678597798683,
+        "zero_count": 8425
+      },
+      "connection_blocked_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1446700507614213,
+        "minimum": 0.0,
+        "nonzero_count": 1425,
+        "standard_deviation": 0.3517678597798683,
+        "zero_count": 8425
+      },
+      "device_id_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.16771573604060913,
+        "minimum": 0.0,
+        "nonzero_count": 1652,
+        "standard_deviation": 0.37361366132004037,
+        "zero_count": 8198
+      },
+      "distinct_hostnames_same_ip_10m": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.17065989847715737,
+        "minimum": 0.0,
+        "nonzero_count": 1681,
+        "standard_deviation": 0.3762115063749695,
+        "zero_count": 8169
+      },
+      "ehr_access_events_same_identity_10m": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.05751449061703702,
+        "minimum": 0.0,
+        "nonzero_count": 1639,
+        "standard_deviation": 0.1425412620632809,
+        "zero_count": 8211
+      },
+      "file_change_events_same_host_5m": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.07525285448789443,
+        "minimum": 0.0,
+        "nonzero_count": 1794,
+        "standard_deviation": 0.1692660690768508,
+        "zero_count": 8056
+      },
+      "hostname_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.8542131979695431,
+        "minimum": 0.0,
+        "nonzero_count": 8414,
+        "standard_deviation": 0.35289234956880156,
+        "zero_count": 1436
+      },
+      "hour_cos": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.05721752907149647,
+        "minimum": -1.0,
+        "nonzero_count": 9802,
+        "standard_deviation": 0.7133656866157235,
+        "zero_count": 48
+      },
+      "hour_sin": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": -0.01422332903804882,
+        "minimum": -1.0,
+        "nonzero_count": 9318,
+        "standard_deviation": 0.6948094357380336,
+        "zero_count": 532
+      },
+      "ip_address_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6844670050761421,
+        "minimum": 0.0,
+        "nonzero_count": 6742,
+        "standard_deviation": 0.46472779563765987,
+        "zero_count": 3108
+      },
+      "ip_is_private": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6844670050761421,
+        "minimum": 0.0,
+        "nonzero_count": 6742,
+        "standard_deviation": 0.46472779563765987,
+        "zero_count": 3108
+      },
+      "same_identity_auth_failures_15m": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.050887178954245015,
+        "minimum": 0.0,
+        "nonzero_count": 1373,
+        "standard_deviation": 0.14045571303981155,
+        "zero_count": 8477
+      },
+      "same_ip_network_events_10m": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.06210062702444425,
+        "minimum": 0.0,
+        "nonzero_count": 1681,
+        "standard_deviation": 0.14883750902995177,
+        "zero_count": 8169
+      },
+      "same_source_system_events_10m": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6015600000791378,
+        "minimum": 0.0,
+        "nonzero_count": 9802,
+        "standard_deviation": 0.2411923020399715,
+        "zero_count": 48
+      },
+      "scheduled_authorized_context": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.11106598984771573,
+        "minimum": 0.0,
+        "nonzero_count": 1094,
+        "standard_deviation": 0.314213837612004,
+        "zero_count": 8756
+      },
+      "severity_critical": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.12944162436548223,
+        "minimum": 0.0,
+        "nonzero_count": 1275,
+        "standard_deviation": 0.33568808475593476,
+        "zero_count": 8575
+      },
+      "severity_high": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.3612182741116751,
+        "minimum": 0.0,
+        "nonzero_count": 3558,
+        "standard_deviation": 0.4803536536339219,
+        "zero_count": 6292
+      },
+      "severity_informational": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.11187817258883248,
+        "minimum": 0.0,
+        "nonzero_count": 1102,
+        "standard_deviation": 0.31521650827172093,
+        "zero_count": 8748
+      },
+      "severity_low": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.06263959390862944,
+        "minimum": 0.0,
+        "nonzero_count": 617,
+        "standard_deviation": 0.24231358852443963,
+        "zero_count": 9233
+      },
+      "severity_medium": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.28609137055837564,
+        "minimum": 0.0,
+        "nonzero_count": 2818,
+        "standard_deviation": 0.45193262578663856,
+        "zero_count": 7032
+      },
+      "severity_unknown": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.048730964467005075,
+        "minimum": 0.0,
+        "nonzero_count": 480,
+        "standard_deviation": 0.2153050337756193,
+        "zero_count": 9370
+      },
+      "timestamp_missing": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.004873096446700508,
+        "minimum": 0.0,
+        "nonzero_count": 48,
+        "standard_deviation": 0.06963727003352202,
+        "zero_count": 9802
+      },
+      "username_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6812182741116751,
+        "minimum": 0.0,
+        "nonzero_count": 6710,
+        "standard_deviation": 0.46600422436710354,
+        "zero_count": 3140
+      },
+      "weekday_cos": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.00392851694164875,
+        "minimum": -0.9009688679024191,
+        "nonzero_count": 9802,
+        "standard_deviation": 0.7046810920723726,
+        "zero_count": 48
+      },
+      "weekday_sin": {
+        "constant": false,
+        "maximum": 0.9749279121818236,
+        "mean": 0.010348110475050866,
+        "minimum": -0.9749279121818236,
+        "nonzero_count": 8419,
+        "standard_deviation": 0.7059950038018846,
+        "zero_count": 1431
+      },
+      "weekend": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.28436548223350255,
+        "minimum": 0.0,
+        "nonzero_count": 2801,
+        "standard_deviation": 0.4511116876646072,
+        "zero_count": 7049
+      }
+    },
+    "validation": {
+      "actor_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.35311004784688993,
+        "minimum": 0.0,
+        "nonzero_count": 738,
+        "standard_deviation": 0.47793654595192553,
+        "zero_count": 1352
+      },
+      "after_hours": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.2875598086124402,
+        "minimum": 0.0,
+        "nonzero_count": 601,
+        "standard_deviation": 0.4526247508513172,
+        "zero_count": 1489
+      },
+      "authentication_failure_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.13253588516746412,
+        "minimum": 0.0,
+        "nonzero_count": 277,
+        "standard_deviation": 0.33907244699376693,
+        "zero_count": 1813
+      },
+      "authentication_success_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.022488038277511963,
+        "minimum": 0.0,
+        "nonzero_count": 47,
+        "standard_deviation": 0.14826438011856088,
+        "zero_count": 2043
+      },
+      "availability_failure_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.15167464114832535,
+        "minimum": 0.0,
+        "nonzero_count": 317,
+        "standard_deviation": 0.35870523327775977,
+        "zero_count": 1773
+      },
+      "category_authentication": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.16650717703349283,
+        "minimum": 0.0,
+        "nonzero_count": 348,
+        "standard_deviation": 0.37253528293281146,
+        "zero_count": 1742
+      },
+      "category_configuration_change": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.0722488038277512,
+        "minimum": 0.0,
+        "nonzero_count": 151,
+        "standard_deviation": 0.2588994286845962,
+        "zero_count": 1939
+      },
+      "category_ehr_access": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.14784688995215312,
+        "minimum": 0.0,
+        "nonzero_count": 309,
+        "standard_deviation": 0.35494814703506916,
+        "zero_count": 1781
+      },
+      "category_file_activity": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.14545454545454545,
+        "minimum": 0.0,
+        "nonzero_count": 304,
+        "standard_deviation": 0.35255853508482393,
+        "zero_count": 1786
+      },
+      "category_malware": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.0215311004784689,
+        "minimum": 0.0,
+        "nonzero_count": 45,
+        "standard_deviation": 0.14514651973318196,
+        "zero_count": 2045
+      },
+      "category_medical_device": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.09760765550239234,
+        "minimum": 0.0,
+        "nonzero_count": 204,
+        "standard_deviation": 0.2967834245535263,
+        "zero_count": 1886
+      },
+      "category_network": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.14976076555023923,
+        "minimum": 0.0,
+        "nonzero_count": 313,
+        "standard_deviation": 0.3568367675170897,
+        "zero_count": 1777
+      },
+      "category_other": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.09569377990430622,
+        "minimum": 0.0,
+        "nonzero_count": 200,
+        "standard_deviation": 0.29417083538639993,
+        "zero_count": 1890
+      },
+      "category_system": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.10334928229665072,
+        "minimum": 0.0,
+        "nonzero_count": 216,
+        "standard_deviation": 0.30441453340045693,
+        "zero_count": 1874
+      },
+      "configuration_change_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.14114832535885166,
+        "minimum": 0.0,
+        "nonzero_count": 295,
+        "standard_deviation": 0.3481744901730215,
+        "zero_count": 1795
+      },
+      "connection_blocked_indicator": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.14066985645933014,
+        "minimum": 0.0,
+        "nonzero_count": 294,
+        "standard_deviation": 0.3476806694986674,
+        "zero_count": 1796
+      },
+      "device_id_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.1631578947368421,
+        "minimum": 0.0,
+        "nonzero_count": 341,
+        "standard_deviation": 0.3695096698624864,
+        "zero_count": 1749
+      },
+      "distinct_hostnames_same_ip_10m": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.16363636363636364,
+        "minimum": 0.0,
+        "nonzero_count": 342,
+        "standard_deviation": 0.36994527180683284,
+        "zero_count": 1748
+      },
+      "ehr_access_events_same_identity_10m": {
+        "constant": false,
+        "maximum": 0.8597186998521973,
+        "mean": 0.05894541128715568,
+        "minimum": 0.0,
+        "nonzero_count": 348,
+        "standard_deviation": 0.1448679871718443,
+        "zero_count": 1742
+      },
+      "file_change_events_same_host_5m": {
+        "constant": false,
+        "maximum": 0.8616541669070521,
+        "mean": 0.0732622811656769,
+        "minimum": 0.0,
+        "nonzero_count": 370,
+        "standard_deviation": 0.16740853077042753,
+        "zero_count": 1720
+      },
+      "hostname_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.8555023923444977,
+        "minimum": 0.0,
+        "nonzero_count": 1788,
+        "standard_deviation": 0.35159358503439575,
+        "zero_count": 302
+      },
+      "hour_cos": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": -0.05048969684249907,
+        "minimum": -1.0,
+        "nonzero_count": 2078,
+        "standard_deviation": 0.7499122787926095,
+        "zero_count": 12
+      },
+      "hour_sin": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.04062703495209578,
+        "minimum": -1.0,
+        "nonzero_count": 1995,
+        "standard_deviation": 0.6539802610672366,
+        "zero_count": 95
+      },
+      "ip_address_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6933014354066985,
+        "minimum": 0.0,
+        "nonzero_count": 1449,
+        "standard_deviation": 0.46112314523314696,
+        "zero_count": 641
+      },
+      "ip_is_private": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.6933014354066985,
+        "minimum": 0.0,
+        "nonzero_count": 1449,
+        "standard_deviation": 0.46112314523314696,
+        "zero_count": 641
+      },
+      "same_identity_auth_failures_15m": {
+        "constant": false,
+        "maximum": 0.945749848565416,
+        "mean": 0.053113750821975905,
+        "minimum": 0.0,
+        "nonzero_count": 291,
+        "standard_deviation": 0.14836445867068698,
+        "zero_count": 1799
+      },
+      "same_ip_network_events_10m": {
+        "constant": false,
+        "maximum": 0.783091851446946,
+        "mean": 0.05933752799771312,
+        "minimum": 0.0,
+        "nonzero_count": 342,
+        "standard_deviation": 0.14448115214333346,
+        "zero_count": 1748
+      },
+      "same_source_system_events_10m": {
+        "constant": false,
+        "maximum": 0.9849500560613943,
+        "mean": 0.6017371101683752,
+        "minimum": 0.0,
+        "nonzero_count": 2078,
+        "standard_deviation": 0.2414930381027698,
+        "zero_count": 12
+      },
+      "scheduled_authorized_context": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.11387559808612441,
+        "minimum": 0.0,
+        "nonzero_count": 238,
+        "standard_deviation": 0.3176601111985134,
+        "zero_count": 1852
+      },
+      "severity_critical": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.12870813397129185,
+        "minimum": 0.0,
+        "nonzero_count": 269,
+        "standard_deviation": 0.3348766194002201,
+        "zero_count": 1821
+      },
+      "severity_high": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.35789473684210527,
+        "minimum": 0.0,
+        "nonzero_count": 748,
+        "standard_deviation": 0.47938094891518734,
+        "zero_count": 1342
+      },
+      "severity_informational": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.11770334928229666,
+        "minimum": 0.0,
+        "nonzero_count": 246,
+        "standard_deviation": 0.32225652956926465,
+        "zero_count": 1844
+      },
+      "severity_low": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.05645933014354067,
+        "minimum": 0.0,
+        "nonzero_count": 118,
+        "standard_deviation": 0.23080657309375602,
+        "zero_count": 1972
+      },
+      "severity_medium": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.2818181818181818,
+        "minimum": 0.0,
+        "nonzero_count": 589,
+        "standard_deviation": 0.4498852011512226,
+        "zero_count": 1501
+      },
+      "severity_unknown": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.05741626794258373,
+        "minimum": 0.0,
+        "nonzero_count": 120,
+        "standard_deviation": 0.23263628289269314,
+        "zero_count": 1970
+      },
+      "timestamp_missing": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.005741626794258373,
+        "minimum": 0.0,
+        "nonzero_count": 12,
+        "standard_deviation": 0.07555567825129908,
+        "zero_count": 2078
+      },
+      "username_present": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.684688995215311,
+        "minimum": 0.0,
+        "nonzero_count": 1431,
+        "standard_deviation": 0.4646396184639863,
+        "zero_count": 659
+      },
+      "weekday_cos": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": -0.15301532338770646,
+        "minimum": -0.9009688679024191,
+        "nonzero_count": 2078,
+        "standard_deviation": 0.6770218257608123,
+        "zero_count": 12
+      },
+      "weekday_sin": {
+        "constant": false,
+        "maximum": 0.9749279121818236,
+        "mean": -0.08104829262085073,
+        "minimum": -0.9749279121818236,
+        "nonzero_count": 1892,
+        "standard_deviation": 0.7112786414064735,
+        "zero_count": 198
+      },
+      "weekend": {
+        "constant": false,
+        "maximum": 1.0,
+        "mean": 0.3186602870813397,
+        "minimum": 0.0,
+        "nonzero_count": 666,
+        "standard_deviation": 0.4659569814034101,
+        "zero_count": 1424
+      }
+    }
+  },
+  "model_metrics_calculated": false,
+  "out_of_range_against_training": {
+    "test": {
+      "distinct_hostnames_same_ip_10m": {
+        "above_train_max": 1,
+        "below_train_min": 0
+      },
+      "ehr_access_events_same_identity_10m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "file_change_events_same_host_5m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "same_identity_auth_failures_15m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "same_ip_network_events_10m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "same_source_system_events_10m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      }
+    },
+    "validation": {
+      "distinct_hostnames_same_ip_10m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "ehr_access_events_same_identity_10m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "file_change_events_same_host_5m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "same_identity_auth_failures_15m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "same_ip_network_events_10m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      },
+      "same_source_system_events_10m": {
+        "above_train_max": 0,
+        "below_train_min": 0
+      }
+    }
+  },
+  "preprocessing_version": "1.0.0",
+  "test_used_for_fitting_or_optimization": false,
+  "training_shortcut_risk": {
+    "audited_features": {
+      "authentication_failure_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.927107,
+        "label_counts": {
+          "AUTHENTICATION_ANOMALY": 1221,
+          "NORMAL": 96
+        },
+        "positive_samples": 1317
+      },
+      "availability_failure_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.926702,
+        "label_counts": {
+          "NORMAL": 112,
+          "SYSTEM_AVAILABILITY_INCIDENT": 1416
+        },
+        "positive_samples": 1528
+      },
+      "category_ehr_access": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.859459,
+        "label_counts": {
+          "NORMAL": 208,
+          "SUSPICIOUS_EHR_ACCESS": 1272
+        },
+        "positive_samples": 1480
+      },
+      "category_file_activity": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.924347,
+        "label_counts": {
+          "FILE_RANSOMWARE_ACTIVITY": 1344,
+          "NORMAL": 110
+        },
+        "positive_samples": 1454
+      },
+      "category_malware": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.52,
+        "label_counts": {
+          "FILE_RANSOMWARE_ACTIVITY": 96,
+          "NORMAL": 104
+        },
+        "positive_samples": 200
+      },
+      "configuration_change_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.926316,
+        "label_counts": {
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1320,
+          "NORMAL": 105
+        },
+        "positive_samples": 1425
+      },
+      "connection_blocked_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.926316,
+        "label_counts": {
+          "NETWORK_ANOMALY": 1320,
+          "NORMAL": 105
+        },
+        "positive_samples": 1425
+      }
+    },
+    "deterministic_single_label_features": [],
+    "interpretation": "A deterministic single-label flag is a shortcut warning, not a model metric.",
+    "model_training_used": false
+  },
+  "validation": {
+    "test": {
+      "duplicate_sample_ids": 0,
+      "infinity_count": 0,
+      "invalid_labels": 0,
+      "nan_count": 0
+    },
+    "train": {
+      "duplicate_sample_ids": 0,
+      "infinity_count": 0,
+      "invalid_labels": 0,
+      "nan_count": 0
+    },
+    "validation": {
+      "duplicate_sample_ids": 0,
+      "infinity_count": 0,
+      "invalid_labels": 0,
+      "nan_count": 0
+    }
+  }
+}

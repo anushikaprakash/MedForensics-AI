@@ -1,0 +1,252 @@
+{
+  "architecture_version": "1.0.0",
+  "baseline_weights_loaded": false,
+  "diagnostic_label": "UNTRAINED BACKPROPAGATION MATHEMATICS DIAGNOSTIC",
+  "diagnostic_seed": 260817,
+  "directional_sanity": {
+    "base_loss": 0.9290830395474994,
+    "negative_gradient_loss": 0.9288547030205571,
+    "pass": true,
+    "positive_gradient_loss": 0.9293114466954201,
+    "step": 0.0001,
+    "updated_parameters_saved": false
+  },
+  "finite_gradients": true,
+  "full_architecture_training_batch_smoke": {
+    "all_gradients_finite": true,
+    "batch_size": 8,
+    "gradient_shapes": {
+      "dense_1": {
+        "d_biases": [
+          32
+        ],
+        "d_weights": [
+          40,
+          32
+        ]
+      },
+      "dense_2": {
+        "d_biases": [
+          16
+        ],
+        "d_weights": [
+          32,
+          16
+        ]
+      },
+      "dense_output": {
+        "d_biases": [
+          7
+        ],
+        "d_weights": [
+          16,
+          7
+        ]
+      }
+    },
+    "gradient_shapes_valid": true,
+    "input_shape": [
+      8,
+      40
+    ],
+    "loss": 2.5551035918993357,
+    "source": "first 8 rows of Phase 4 processed TRAIN matrix"
+  },
+  "gradient_check_epsilon": 1e-05,
+  "gradient_check_pass": true,
+  "gradient_check_tolerance": 1e-05,
+  "gradient_checks": [
+    {
+      "absolute_error": 1.0591416632621531e-11,
+      "analytical": -0.4377528615590485,
+      "index": [
+        0,
+        2
+      ],
+      "layer": "dense_1",
+      "numerical": -0.4377528615484571,
+      "parameter": "weights",
+      "relative_error": 1.2097484177520314e-11
+    },
+    {
+      "absolute_error": 2.764594109194718e-12,
+      "analytical": 0.23447484276685177,
+      "index": [
+        0,
+        3
+      ],
+      "layer": "dense_1",
+      "numerical": 0.23447484276961636,
+      "parameter": "weights",
+      "relative_error": 5.895289397693237e-12
+    },
+    {
+      "absolute_error": 6.012135234101379e-12,
+      "analytical": -0.3367329704300373,
+      "index": [
+        2
+      ],
+      "layer": "dense_1",
+      "numerical": -0.33673297042402517,
+      "parameter": "biases",
+      "relative_error": 8.927155583364811e-12
+    },
+    {
+      "absolute_error": 7.677719571219654e-12,
+      "analytical": 0.18036526366680905,
+      "index": [
+        3
+      ],
+      "layer": "dense_1",
+      "numerical": 0.18036526367448677,
+      "parameter": "biases",
+      "relative_error": 2.1283808797128996e-11
+    },
+    {
+      "absolute_error": 2.261224540944795e-11,
+      "analytical": 0.9668288702362107,
+      "index": [
+        3,
+        0
+      ],
+      "layer": "dense_2",
+      "numerical": 0.9668288702135984,
+      "parameter": "weights",
+      "relative_error": 1.1694026784795881e-11
+    },
+    {
+      "absolute_error": 5.225653243456918e-12,
+      "analytical": 0.30488892818170893,
+      "index": [
+        3,
+        2
+      ],
+      "layer": "dense_2",
+      "numerical": 0.3048889281764833,
+      "parameter": "weights",
+      "relative_error": 8.569765512093794e-12
+    },
+    {
+      "absolute_error": 4.787892304847219e-12,
+      "analytical": 0.3172918382802343,
+      "index": [
+        0
+      ],
+      "layer": "dense_2",
+      "numerical": 0.3172918382754464,
+      "parameter": "biases",
+      "relative_error": 7.544934548008518e-12
+    },
+    {
+      "absolute_error": 1.053078457768919e-11,
+      "analytical": 0.10005779871926046,
+      "index": [
+        2
+      ],
+      "layer": "dense_2",
+      "numerical": 0.10005779872979124,
+      "parameter": "biases",
+      "relative_error": 5.2623507172499466e-11
+    },
+    {
+      "absolute_error": 2.2151724898833436e-12,
+      "analytical": -0.4936396267107792,
+      "index": [
+        2,
+        0
+      ],
+      "layer": "dense_output",
+      "numerical": -0.49363962670856404,
+      "parameter": "weights",
+      "relative_error": 2.243714209744927e-12
+    },
+    {
+      "absolute_error": 1.3317291713832446e-11,
+      "analytical": 0.4936396267107791,
+      "index": [
+        2,
+        1
+      ],
+      "layer": "dense_output",
+      "numerical": 0.4936396266974618,
+      "parameter": "weights",
+      "relative_error": 1.348888034247564e-11
+    },
+    {
+      "absolute_error": 2.6653124152176133e-12,
+      "analytical": -0.25121278800210944,
+      "index": [
+        0
+      ],
+      "layer": "dense_output",
+      "numerical": -0.25121278799944413,
+      "parameter": "biases",
+      "relative_error": 5.304890002672499e-12
+    },
+    {
+      "absolute_error": 2.665256904066382e-12,
+      "analytical": 0.2512127880021094,
+      "index": [
+        1
+      ],
+      "layer": "dense_output",
+      "numerical": 0.25121278799944413,
+      "parameter": "biases",
+      "relative_error": 5.304779516355953e-12
+    }
+  ],
+  "inputs_unchanged": true,
+  "labels_unchanged": true,
+  "locked_test_labels_used": false,
+  "maximum_absolute_error": 2.261224540944795e-11,
+  "maximum_relative_error": 5.2623507172499466e-11,
+  "minimum_absolute_hidden_pre_activation": 0.1751220559618726,
+  "optimizer_implemented": false,
+  "parameters_unchanged": true,
+  "performance_metrics_calculated": false,
+  "production_parameter_updates_implemented": false,
+  "relative_error_formula": "|analytical-numerical| / max(1e-12, |analytical|+|numerical|)",
+  "relu_boundary_policy": "reject fixture if any hidden |Z| <= 10 * finite-difference epsilon",
+  "relu_boundary_tolerance": 0.0001,
+  "same_seed_gradients_identical": true,
+  "same_seed_loss_identical": true,
+  "toy_architecture_widths": [
+    3,
+    4,
+    3,
+    2
+  ],
+  "toy_batch_size": 3,
+  "toy_gradient_shapes": {
+    "dense_1": {
+      "d_biases": [
+        4
+      ],
+      "d_weights": [
+        3,
+        4
+      ]
+    },
+    "dense_2": {
+      "d_biases": [
+        3
+      ],
+      "d_weights": [
+        4,
+        3
+      ]
+    },
+    "dense_output": {
+      "d_biases": [
+        2
+      ],
+      "d_weights": [
+        3,
+        2
+      ]
+    }
+  },
+  "toy_loss": 0.9290830395474994,
+  "training_performed": false,
+  "validation_labels_used": false
+}

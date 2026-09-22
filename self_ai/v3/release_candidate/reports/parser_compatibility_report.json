@@ -1,0 +1,19 @@
+{
+  "artifact_count": 943,
+  "by_parser": {
+    "Generic CSV Parser": 336,
+    "Generic JSON Parser": 314,
+    "Generic Synthetic Log Parser": 293
+  },
+  "by_source": {
+    "authentication": 163,
+    "device_telemetry": 153,
+    "ehr_audit": 161,
+    "file_activity": 132,
+    "firewall_network": 173,
+    "system_application": 161
+  },
+  "parsed_records": 38600,
+  "passed": true,
+  "skipped_records": 0
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}New Research Experiment - MedForensics AI{% endblock %}
+{% block content %}<section class="page-header"><div><span class="eyebrow">Measured-only evaluation</span><h1>Configure experiment</h1><p>Same scenario and seed produce identical synthetic evidence. Fake Provider is the deterministic default.</p></div></section>
+<form method="post" class="panel form-panel research-form">{{ form.hidden_tag() }}
+<div class="form-grid"><div class="field">{{ form.name.label }}{{ form.name(class='input') }}</div><div class="field">{{ form.scenario_code.label }}{{ form.scenario_code(class='input') }}</div><div class="field">{{ form.seed.label }}{{ form.seed(class='input') }}</div><div class="field">{{ form.run_count.label }}{{ form.run_count(class='input') }}</div><div class="field">{{ form.dataset_size.label }}{{ form.dataset_size(class='input') }}<small>Base, 100, 1,000, or 10,000 events. Multi-run requests are safety limited.</small></div><div class="field">{{ form.ai_mode.label }}{{ form.ai_mode(class='input') }}</div><div class="field">{{ form.replay_mode.label }}{{ form.replay_mode(class='input') }}</div></div>
+<div class="field">{{ form.description.label }}{{ form.description(class='input', rows='4') }}</div>
+<fieldset><legend>Modules</legend><div class="checkbox-grid">{% for field in [form.evaluate_timeline, form.evaluate_detection, form.evaluate_ai, form.evaluate_report] %}<label>{{ field() }} {{ field.label.text }}</label>{% endfor %}</div></fieldset>
+<div class="field">{{ form.notes.label }}{{ form.notes(class='input', rows='3') }}</div>{{ form.submit(class='button button-primary') }} <a class="button button-secondary" href="{{ url_for('research.dashboard') }}">Cancel</a></form>{% endblock %}
+

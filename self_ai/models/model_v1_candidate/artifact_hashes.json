@@ -1,0 +1,12 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "Phase 9 candidate files; manifest excludes itself to avoid circularity",
+  "sha256": {
+    "README.md": "e0222e5f35a29b9804714cae15d6d53bee2609961ad406462cb321c44cd352c9",
+    "model_config.json": "e57eec6a261fb34f6df1b0e6dbd6278793a00ebd0ecd9c13271dcf4a01c9f11b",
+    "training_history.json": "a1eccd498e9d8123ee911875457dfeece60edc7533ac2f346e8fe1b79a7b31dd",
+    "training_manifest.json": "94ce2337b3eef9b04b1b84a0c352c9ac95361d8c5142e4bfbc2c1073bd346e38",
+    "validation_metrics.json": "377272e3459e2264637cdf99a9321de828ad63e87c94578a625e05ae7abfd1c9",
+    "weights.npz": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3"
+  }
+}

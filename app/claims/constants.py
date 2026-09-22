@@ -1,0 +1,10 @@
+CLAIM_TYPES = ("Authentication", "Data Access", "Timeline", "Network Activity", "File Activity", "Medical Device", "System Availability", "Incident Attribution", "General", "Other")
+CLAIM_STATUSES = ("Draft", "Ready for Verification", "Verified", "Under Investigator Review", "Closed")
+SYSTEM_RESULTS = ("Supported", "Partially Supported", "Contradicted", "Insufficient Evidence", "Unable to Determine")
+RUN_STATUSES = ("Running", "Completed", "Completed With Warnings", "Failed")
+ELEMENT_TYPES = ("Username", "IP Address", "Hostname", "Device ID", "Timestamp", "Time Range", "Event Action", "Event Category", "Source System", "Evidence Number", "Event Number", "Finding Number", "File Name", "Claim Subject", "Other")
+REFERENCE_TYPES = ("Evidence", "Normalized Event", "Timeline Entry", "Forensic Finding")
+RELATIONSHIPS = ("Direct Support", "Partial Support", "Contradictory Evidence", "Context", "Evidence Gap Indicator")
+INVESTIGATOR_DECISIONS = ("Not Reviewed", "Agree With System", "Partially Agree", "Disagree", "Needs More Evidence", "Escalate for Review")
+ENGINE_VERSION = "1.0"
+DISCLAIMER = "A claim-verification result is an investigative assessment based on currently available records. It is not legal proof, medical proof, identity confirmation, or final attribution."

@@ -1,0 +1,21 @@
+{
+  "config_name": "MFAI-Core Phase 15 End-to-End Integration Configuration",
+  "config_version": "1.0.0",
+  "frozen_at_utc": "2026-08-19T00:00:00Z",
+  "mfai_enabled_default": false,
+  "event_analysis_method": "POST",
+  "event_analysis_route": "/events/<event_id>/mfai/analyze",
+  "existing_authentication_required": true,
+  "existing_case_authorization_required": true,
+  "csrf_required": true,
+  "report_section_optional": true,
+  "report_max_events": 10,
+  "persist_predictions": false,
+  "explanation_failure_fallback": "retain_valid_prediction_and_mark_explanation_unavailable",
+  "integrity_failure_fallback": "no_prediction",
+  "audit_actions": ["requested", "completed", "failed"],
+  "training_allowed": false,
+  "preprocessing_refit_allowed": false,
+  "locked_test_loaded": false,
+  "test_evaluated": false
+}

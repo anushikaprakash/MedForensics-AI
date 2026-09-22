@@ -1,0 +1,150 @@
+{
+  "accuracy": 0.86546875,
+  "confusion_matrix": [
+    [
+      1912,
+      43,
+      327,
+      2,
+      0,
+      8,
+      268
+    ],
+    [
+      136,
+      504,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      43,
+      0,
+      597,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      0,
+      0,
+      626,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      638,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      0,
+      634,
+      0
+    ],
+    [
+      12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      628
+    ]
+  ],
+  "confusion_matrix_convention": "rows=true labels; columns=predicted labels",
+  "macro_f1": 0.8887790589725864,
+  "macro_precision": 0.8789292976103716,
+  "macro_recall": 0.9162946428571427,
+  "minority_mean_recall": 0.9445312499999999,
+  "normal_false_positive_rate": 0.253125,
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "NORMAL",
+      "f1": 0.8162219850586979,
+      "false_negative_rate": 0.253125,
+      "false_positive_rate": 0.05546875,
+      "precision": 0.8997647058823529,
+      "recall": 0.746875,
+      "support": 2560
+    },
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "f1": 0.8491996630160068,
+      "false_negative_rate": 0.2125,
+      "false_positive_rate": 0.007465277777777778,
+      "precision": 0.9213893967093236,
+      "recall": 0.7875,
+      "support": 640
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "f1": 0.7634271099744246,
+      "false_negative_rate": 0.0671875,
+      "false_positive_rate": 0.05677083333333333,
+      "precision": 0.6461038961038961,
+      "recall": 0.9328125,
+      "support": 640
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "f1": 0.9873817034700316,
+      "false_negative_rate": 0.021875,
+      "false_positive_rate": 0.00034722222222222224,
+      "precision": 0.9968152866242038,
+      "recall": 0.978125,
+      "support": 640
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "f1": 0.9984350547730829,
+      "false_negative_rate": 0.003125,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.996875,
+      "support": 640
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "f1": 0.9890795631825272,
+      "false_negative_rate": 0.009375,
+      "false_positive_rate": 0.001388888888888889,
+      "precision": 0.9875389408099688,
+      "recall": 0.990625,
+      "support": 640
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "f1": 0.8177083333333333,
+      "false_negative_rate": 0.01875,
+      "false_positive_rate": 0.04652777777777778,
+      "precision": 0.7008928571428571,
+      "recall": 0.98125,
+      "support": 640
+    }
+  ],
+  "validation_loss": 0.3619202361401821,
+  "weighted_f1": 0.8670119367984198,
+  "zero_division_policy": "return 0.0 and record the affected class/metric",
+  "zero_divisions": []
+}

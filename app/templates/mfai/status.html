@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Local MFAI Status{% endblock %}{% block content %}
+<header class="page-header"><p class="eyebrow">{{ case.case_number }}</p><h1>Local MFAI Status</h1><p>This checks the existing frozen classifier, not the optional external AI Assistant.</p></header>
+<section class="detail-card"><h2>{{ state.status }}</h2><p>{{ state.detail }}</p>{% if state.available %}<dl><dt>Model</dt><dd>{{ state.model_name }}</dd><dt>Version</dt><dd>{{ state.model_version }}</dd></dl>{% endif %}<p>No accuracy metric is inferred from availability. AI suggestions require source review.</p><a class="button button-primary" href="{{ url_for('events.mfai_insights',case_id=case.id) }}">AI Insights</a></section>
+{% endblock %}

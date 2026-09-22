@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ evidence.evidence_number }} | MedForensics AI{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-actions">
+    <div><p class="eyebrow">{{ evidence.evidence_number }}</p><h1>{{ evidence.original_filename }}</h1><p>Evidence for {{ evidence.case.case_number }}</p></div>
+    <div class="action-row"><a class="button button-secondary" href="{{ url_for('cases.detail', case_id=evidence.case_id) }}">Return to Case</a><a class="button button-secondary" href="{{ url_for('evidence.list_evidence', case_id=evidence.case_id) }}">Evidence List</a></div>
+</section>
+
+<section class="detail-layout evidence-detail-layout">
+    <div>
+        <section class="detail-card">
+            <div class="detail-grid evidence-detail-grid">
+                <div><span>Evidence number</span><strong>{{ evidence.evidence_number }}</strong></div>
+                <div><span>Case number</span><strong>{{ evidence.case.case_number }}</strong></div>
+                <div><span>Original filename</span><strong>{{ evidence.original_filename }}</strong></div>
+                <div><span>Stored file type</span><strong>{{ evidence.file_extension|upper }}</strong></div>
+                <div><span>MIME type</span><strong>{{ evidence.mime_type }}</strong></div>
+                <div><span>File size</span><strong>{{ evidence.file_size|filesize }}</strong></div>
+                <div><span>Evidence type</span><strong>{{ evidence.evidence_type }}</strong></div>
+                <div><span>Source system</span><strong>{{ evidence.source_system or 'Not specified' }}</strong></div>
+                <div><span>Uploaded by</span><strong>{{ evidence.uploaded_by or 'Not specified' }}</strong></div>
+                <div><span>Uploaded</span><strong>{{ evidence.uploaded_at.strftime('%d %b %Y, %H:%M UTC') }}</strong></div>
+                <div><span>Integrity status</span><strong class="integrity-text-{{ evidence.integrity_status|lower|replace(' ', '-') }}">{{ evidence.integrity_status }}</strong></div>
+                <div><span>Original retained</span><strong>{{ 'Yes' if evidence.is_original else 'No' }}</strong></div>
+            </div>
+            <div class="hash-block"><span>Recorded SHA-256</span><code>{{ evidence.sha256_hash }}</code></div>
+            <div class="description-block"><span>Description</span><p>{{ evidence.description or 'No description provided.' }}</p></div>
+            <div class="description-block"><span>Notes</span><p>{{ evidence.notes or 'No notes provided.' }}</p></div>
+            <div class="parser-summary">
+                <div><span>Extracted events</span><strong>{{ event_count }}</strong></div>
+                <div><span>Latest parsing status</span><strong>{{ latest_run.status if latest_run else 'Not parsed' }}</strong></div>
+                <div><span>Parser</span><strong>{% if latest_run %}{{ latest_run.parser_name }} {{ latest_run.parser_version }}{% else %}Not run{% endif %}</strong></div>
+                <div><span>Warnings / errors</span><strong>{% if latest_run %}{{ latest_run.warning_count }} / {{ latest_run.error_count }}{% else %}0 / 0{% endif %}</strong></div>
+            </div>
+        </section>
+
+        <section class="audit-card">
+            <p class="eyebrow">Append-only activity</p><h2>Evidence audit trail</h2>
+            <div class="audit-list">{% for log in evidence.audit_logs %}<article><span class="audit-marker"></span><div><strong>{{ log.action }}</strong><p>{{ log.details or 'Evidence action recorded.' }}</p><small>{{ log.actor }} &middot; {{ log.timestamp.strftime('%d %b %Y, %H:%M UTC') }}</small></div></article>{% else %}<p>No audit actions recorded.</p>{% endfor %}</div>
+        </section>
+    </div>
+
+    <aside class="workflow-card evidence-actions">
+        <h2>Evidence actions</h2><a class="button button-secondary button-full" href="{{ url_for('investigation.lineage',case_id=evidence.case_id,focus=evidence.evidence_number) }}">Trace Evidence</a><h3>Related findings</h3>{% for finding in related_findings %}<p><a href="{{ url_for('detection.finding_detail',finding_id=finding.id) }}">{{ finding.finding_number }} · {{ finding.title }}</a></p>{% else %}<p>No current findings linked to this evidence.</p>{% endfor %}
+        {% if current_user.role != 'Reviewer' or config.REVIEWER_CAN_DOWNLOAD_EVIDENCE %}<a class="button button-primary button-full" href="{{ url_for('evidence.download', evidence_id=evidence.id) }}">Download Original</a>{% endif %}
+        {% if can_write_case(evidence.case_id) %}<a class="button button-secondary button-full" href="{{ url_for('evidence.edit', evidence_id=evidence.id) }}">Edit Metadata</a>
+        <form method="post" action="{{ url_for('events.parse', evidence_id=evidence.id) }}">{{ parse_form.hidden_tag() }}{{ parse_form.submit(class="button button-primary button-full", value="Parse Evidence") }}</form>
+        {% endif %}<a class="button button-secondary button-full" href="{{ url_for('events.evidence_events', evidence_id=evidence.id) }}">View Extracted Events</a>
+        <a class="button button-secondary button-full" href="{{ url_for('events.parsing_runs', evidence_id=evidence.id) }}">View Parsing History</a>
+        {% if can_write_case(evidence.case_id) %}<form method="post" action="{{ url_for('evidence.verify', evidence_id=evidence.id) }}">{{ verify_form.hidden_tag() }}{{ verify_form.submit(class="button button-secondary button-full", value="Verify Integrity") }}</form>
+        <form class="danger-zone" method="post" action="{{ url_for('evidence.delete', evidence_id=evidence.id) }}" data-confirm="Delete {{ evidence.evidence_number }} and its stored file permanently?">{{ delete_form.hidden_tag() }}<p>This removes the metadata and stored file. The deletion audit record is retained.</p>{{ delete_form.submit(class="button button-danger button-full", value="Delete Evidence") }}</form>{% endif %}
+    </aside>
+</section>
+{% endblock %}

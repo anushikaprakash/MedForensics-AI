@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}File Too Large | MedForensics AI{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <p class="error-code">413</p>
+    <h1>Evidence file too large</h1>
+    <p>The request exceeded the 10 MB upload limit. No evidence was stored.</p>
+    <a class="text-link" href="{{ url_for('cases.list_cases') }}">Return to cases</a>
+</section>
+{% endblock %}

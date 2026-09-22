@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Research & Evaluation - MedForensics AI{% endblock %}
+{% block content %}
+<section class="page-header"><div><span class="eyebrow">Phase 13 controlled laboratory</span><h1>Research &amp; Evaluation</h1><p>Measured results from deterministic synthetic evidence. No real-world or clinical validation is implied.</p></div>{% if current_user.role == 'Administrator' %}<a class="button button-primary" href="{{ url_for('research.new_experiment') }}">New experiment</a>{% endif %}</section>
+<section class="stat-grid" aria-label="Research summary">
+{% for label, value in [('Experiments', counts.total), ('Completed', counts.completed), ('Failed', counts.failed), ('Scenarios tested', counts.scenarios), ('Raw runs', counts.runs)] %}<article class="stat-card"><span>{{ label }}</span><strong>{{ value }}</strong></article>{% endfor %}
+</section>
+<section class="panel"><div class="section-heading"><div><span class="eyebrow">Latest stored measurements</span><h2>Key metrics</h2></div></div><div class="metric-grid research-metrics">
+{% for label, value in latest_metrics.items() %}<article class="metric-card"><span>{{ label }}</span>{% if value is none %}<strong class="not-measured">Not Yet Measured</strong>{% else %}<strong>{{ '%.2f'|format(value * 100) }}%</strong><progress class="measure-bar" max="1" value="{{ value }}" aria-label="{{ label }}: {{ '%.2f'|format(value * 100) }} percent">{{ '%.2f'|format(value * 100) }}%</progress>{% endif %}</article>{% endfor %}
+</div></section>
+<section class="panel"><div class="section-heading"><div><span class="eyebrow">Raw run-level results remain available</span><h2>Experiments</h2></div></div>
+{% if experiments %}<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Scenario</th><th>Seed</th><th>Status</th><th>Runs</th><th>Created</th></tr></thead><tbody>{% for experiment in experiments %}<tr><td><a href="{{ url_for('research.experiment_detail', experiment_id=experiment.id) }}">{{ experiment.experiment_reference }}</a></td><td>{{ experiment.scenario.scenario_code }}</td><td>{{ experiment.random_seed }}</td><td><span class="status status-{{ experiment.status|lower|replace(' ', '-') }}">{{ experiment.status }}</span></td><td>{{ experiment.runs|length }}/{{ experiment.run_count }}</td><td>{{ experiment.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>No experiments yet</h3><p>Metrics remain intentionally unreported until an administrator executes a controlled benchmark.</p></div>{% endif %}
+</section>
+{% endblock %}

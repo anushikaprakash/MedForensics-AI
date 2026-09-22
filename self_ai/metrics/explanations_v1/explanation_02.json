@@ -1,0 +1,252 @@
+{
+  "audit_selection_bucket": "highest_score_correct",
+  "dataset_split": "validation",
+  "explanation": {
+    "agreement": {
+      "gradient_x_input_entities": [
+        "scheduled_authorized_context",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "distinct_hostnames_same_ip_10m"
+      ],
+      "interpretation": "Different methods measure different local behavior; disagreement is diagnostic, not automatically a failure.",
+      "jaccard_similarity": 0.42857142857142855,
+      "occlusion_entities": [
+        "scheduled_authorized_context",
+        "hostname_present",
+        "ip_is_private",
+        "device_id_present",
+        "authentication_success_indicator"
+      ],
+      "overlap_count": 3,
+      "overlapping_entities": [
+        "hostname_present",
+        "ip_is_private",
+        "scheduled_authorized_context"
+      ],
+      "top_k": 5
+    },
+    "causal_claim": false,
+    "gradient_x_input": [
+      0.2757278603377969,
+      0.4705538545620197,
+      -0.0,
+      0.0343417695401122,
+      0.0,
+      0.0,
+      0.0,
+      0.2636747426278418,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      4.336529223512293,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.5213389635664774,
+      0.29930439436629963,
+      1.1611400067914446,
+      4.0542390361519836,
+      0.7324352303894968,
+      1.8413063115221653,
+      -0.0,
+      0.7184686747382133,
+      0.0,
+      6.814549737618147,
+      -0.0,
+      0.0,
+      0.0,
+      0.7623630088989384,
+      1.172514406470368,
+      -0.610762570036715,
+      0.0,
+      -0.27531583895438816
+    ],
+    "input_gradient": [
+      -0.5514557206755941,
+      -0.543348789199196,
+      -0.03388769865255681,
+      0.0343417695401122,
+      0.052013337757132155,
+      0.9524372097598595,
+      0.8636993025983662,
+      0.2636747426278418,
+      -0.06817754903745753,
+      -1.751632776017709,
+      1.1276540616497768,
+      -2.698142093715713,
+      1.5862623036272325,
+      -1.8226954242099958,
+      1.65045716682108,
+      1.3329610869383788,
+      4.336529223512293,
+      1.3746645348791802,
+      -2.6012822420578763,
+      -3.373063030291937,
+      -3.1930413248060807,
+      4.058162289484591,
+      -0.5213389635664774,
+      0.29930439436629963,
+      1.1611400067914446,
+      4.0542390361519836,
+      0.7324352303894968,
+      1.8413063115221653,
+      -2.7911166196694337,
+      0.7184686747382133,
+      0.6106797424950661,
+      6.814549737618147,
+      -2.3008503322759126,
+      2.4805644595999445,
+      0.1584335895509391,
+      2.7330427988396435,
+      1.172514406470368,
+      -1.2734170553706294,
+      1.5939336240315183,
+      -1.2277521573448529
+    ],
+    "method": "predicted_class_logit_gradient_x_input_plus_safe_occlusion",
+    "occlusion_unavailable": [
+      {
+        "group": "category",
+        "reason": "No scientifically defensible neutral category exists. All-zero or multi-hot perturbations would be invalid, so this group is excluded from occlusion and remains available to gradient methods."
+      }
+    ],
+    "score_target": "predicted_class_logit",
+    "top_negative_features": [
+      {
+        "description": "Normalized recent EHR-access count for the same identity.",
+        "display_strength": 0.025088250877721246,
+        "feature": "ehr_access_events_same_identity_10m",
+        "index": 37,
+        "raw_attribution": -0.610762570036715,
+        "value": 0.4796249331362629
+      },
+      {
+        "description": "A username value was present.",
+        "display_strength": 0.021415003721496406,
+        "feature": "username_present",
+        "index": 22,
+        "raw_attribution": -0.5213389635664774,
+        "value": 1.0
+      },
+      {
+        "description": "Normalized recent event count for the same source system.",
+        "display_strength": 0.011309129238032343,
+        "feature": "same_source_system_events_10m",
+        "index": 39,
+        "raw_attribution": -0.27531583895438816,
+        "value": 0.2242438242175754
+      }
+    ],
+    "top_occlusion_effects": [
+      {
+        "effect": 7.404923125862879,
+        "entity": "scheduled_authorized_context"
+      },
+      {
+        "effect": 3.9240690729339676,
+        "entity": "hostname_present"
+      },
+      {
+        "effect": 1.870209311279602,
+        "entity": "ip_is_private"
+      },
+      {
+        "effect": 1.3655147859039687,
+        "entity": "device_id_present"
+      },
+      {
+        "effect": 1.277700092258403,
+        "entity": "authentication_success_indicator"
+      }
+    ],
+    "top_positive_features": [
+      {
+        "description": "Scheduled, approved, authorized, or routine context was observed.",
+        "display_strength": 0.2799207774402355,
+        "feature": "scheduled_authorized_context",
+        "index": 31,
+        "raw_attribution": 6.814549737618147,
+        "value": 1.0
+      },
+      {
+        "description": "Event severity was informational.",
+        "display_strength": 0.17813130410317388,
+        "feature": "severity_informational",
+        "index": 16,
+        "raw_attribution": 4.336529223512293,
+        "value": 1.0
+      },
+      {
+        "description": "A hostname value was present.",
+        "display_strength": 0.16653569004910923,
+        "feature": "hostname_present",
+        "index": 25,
+        "raw_attribution": 4.0542390361519836,
+        "value": 1.0
+      },
+      {
+        "description": "The parsed IP address was in a private address range.",
+        "display_strength": 0.07563520908529592,
+        "feature": "ip_is_private",
+        "index": 27,
+        "raw_attribution": 1.8413063115221653,
+        "value": 1.0
+      },
+      {
+        "description": "Normalized recent distinct-hostname count for the same IP address.",
+        "display_strength": 0.04816329131875698,
+        "feature": "distinct_hostnames_same_ip_10m",
+        "index": 36,
+        "raw_attribution": 1.172514406470368,
+        "value": 1.0
+      }
+    ]
+  },
+  "prediction": {
+    "class_id": 0,
+    "class_name": "NORMAL",
+    "predicted_class_logit": 26.010261418871448,
+    "softmax_interpretation": "Model score; not automatically a calibrated probability.",
+    "top_softmax_score": 0.9999999999556892
+  },
+  "prediction_record_hash": "a14fa884b3b5b12c5c82f078de76bd8bf40ab5d50d02c8bb65cd80556cd6bf76",
+  "provenance": {
+    "architecture_version": "phase11-a4-v1",
+    "dataset_manifest_hash": "d88e648860c6af630b1d5fa1c1f26bc270cf05ad94bd644d9fa3e29f4baf0bd3",
+    "dataset_version": "1.0.0",
+    "explanation_method_version": "1.0.0-input-logit-attribution",
+    "external_AI_used": false,
+    "feature_order_hash": "b5f05840c2451ebb83a5faebc080a930119249b8c7da907b795f804892e01a89",
+    "feature_order_version": "1.0.0",
+    "feature_schema_hash": "eca9336c5c80f95f57ab0eaf51564d6ffb865c658aed5481813cc2c1c0ad88c4",
+    "feature_schema_version": "1.0.0",
+    "label_map_hash": "4a028ae7e44711df69b9553ec7cb76c3f4fcf91f8c7fb93bcda10f4200ac6c51",
+    "label_map_version": "1.0.0",
+    "locally_trained_model": true,
+    "model_name": "MFAI-Core Optimized Candidate v1",
+    "model_version": "1.0.0-phase11-optimized-candidate",
+    "model_weight_hash": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+    "prediction_id": "e4c16a39-445d-55fc-98c8-2c0b7e91e6b2",
+    "prediction_timestamp": "2026-08-18T09:40:41.047Z",
+    "preprocessing_state_hash": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+    "preprocessing_version": "1.0.0",
+    "training_manifest_hash": "ee271db9afd4c21dc65693bc36eb1595aef869257b16da8651aae9120ff35742"
+  },
+  "safety": {
+    "causal_explanation": false,
+    "forensic_proof": false,
+    "investigator_assistance_only": true,
+    "warning": "This explains model behavior, not guilt, intent, negligence, harm, liability, diagnosis, or forensic truth."
+  },
+  "synthetic": true,
+  "validation_index": 637
+}

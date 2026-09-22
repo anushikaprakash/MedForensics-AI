@@ -1,0 +1,32 @@
+{
+  "architecture": "single linear transformation followed by stable softmax",
+  "baseline_name": "linear_softmax",
+  "baseline_parameter_notice": "Baseline parameters only; not final MFAI-Core neural-network weights.",
+  "baseline_version": "1.0.0",
+  "bias_initialization": "zeros",
+  "early_stopping_enabled": false,
+  "early_stopping_patience": null,
+  "epochs_completed": 250,
+  "epochs_requested": 250,
+  "external_model": false,
+  "hidden_layers": 0,
+  "input_features": 40,
+  "learning_rate": 0.1,
+  "loss_epsilon": 1e-12,
+  "optimizer": "full-batch plain gradient descent",
+  "output_classes": 7,
+  "pretrained_weights": false,
+  "random_seed": 260816,
+  "selected_by": [
+    "highest validation macro F1",
+    "lowest validation cross-entropy",
+    "fewest completed epochs",
+    "candidate declaration order"
+  ],
+  "total_parameters": 287,
+  "trainable_biases": 7,
+  "trainable_weights": 280,
+  "training_duration_seconds": 1.4668457999941893,
+  "weight_initialization": "NumPy default_rng(seed).normal(mean=0, standard_deviation=0.01)",
+  "weight_origin": "randomly initialized locally"
+}

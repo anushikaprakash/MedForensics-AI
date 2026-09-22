@@ -1,0 +1,19 @@
+{
+  "access_allowed": false,
+  "access_count": 0,
+  "configuration_frozen": true,
+  "feature_schema_frozen": true,
+  "first_access_at": null,
+  "model_selection_complete": true,
+  "preprocessing_frozen": true,
+  "pretest_freeze_manifest": "release_candidate\\pretest_freeze_manifest.json",
+  "protocol_version": "2.0.0",
+  "requirements": [
+    "training_frozen",
+    "hyperparameters_frozen",
+    "architecture_frozen",
+    "preprocessing_frozen",
+    "model_selected"
+  ],
+  "test_used_for_training_or_selection": false
+}

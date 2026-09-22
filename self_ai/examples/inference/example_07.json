@@ -1,0 +1,21 @@
+{
+  "demo_theme": "unscheduled system availability loss",
+  "event": {
+    "actor": null,
+    "context_scope_id": "SYN-DEMO-007",
+    "description": "Synthetic service_unavailable state was observed.",
+    "device_id": null,
+    "event_action": "service_unavailable",
+    "event_category": "System",
+    "event_timestamp": "2026-08-19T13:00:00Z",
+    "hostname": "synthetic-system-07",
+    "ip_address": "10.20.0.71",
+    "severity": "Critical",
+    "source_event_id": "SYN-DEMO-007-E001",
+    "source_system": "Synthetic Availability Monitor",
+    "username": null
+  },
+  "fixture_schema_version": "1.0.0",
+  "prior_events": [],
+  "synthetic": true
+}

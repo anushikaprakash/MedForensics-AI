@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Fictional synthetic healthcare cyber range">
+    <title>{% block title %}Meridian Care Hospital Digital Twin{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/meridian.css') }}">
+    <script src="{{ url_for('static',filename='js/main.js') }}" defer></script>
+</head>
+<body class="meridian-site">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header meridian-header">
+    <a class="brand" href="{{ url_for('digital_twin.dashboard') }}"><span class="brand-mark">M</span><span>Meridian <strong>Digital Twin</strong></span></a>
+    {% if current_user.is_authenticated %}<nav class="main-nav" aria-label="Meridian navigation">
+        <a href="{{ url_for('digital_twin.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('digital_twin.dashboard') }}#hospital-status">Hospital</a>
+        <a href="{{ url_for('digital_twin.dashboard') }}#infrastructure">Infrastructure</a>
+        <a href="{{ url_for('digital_twin.dashboard') }}#synthetic-users">Synthetic Users</a>
+        <a href="{{ url_for('digital_twin.dashboard') }}#medical-devices">Medical Devices</a>
+        <a href="{{ url_for('digital_twin.dashboard') }}#scenario-library">Scenarios</a>
+        <a href="{{ url_for('digital_twin.dashboard') }}#simulation-runs">Simulation Runs</a>
+        <a href="{{ url_for('digital_twin.dashboard') }}#evidence-packages">Evidence Packages</a>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="nav-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-button">Sign out</button></form>
+    </nav>{% endif %}
+    <span class="phase-label">Synthetic Healthcare Cyber Range</span>
+</header>
+<main id="main-content">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer class="site-footer"><p>Meridian Care Hospital Digital Twin · Fictional synthetic environment</p><p>No real patients, systems, devices, malware, or clinical controls</p></footer>
+</body></html>

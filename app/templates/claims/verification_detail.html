@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ run.run_reference }}{% endblock %}
+{% block content %}
+<section class="page-header"><p class="eyebrow">{{ run.run_reference }} / {{ run.claim.claim_number }}</p><h1>Verification Run</h1><p>{{ disclaimer }}</p></section>
+{% if stale %}<div class="phase-notice"><strong>Stale verification</strong><p>This verification may be outdated because the underlying case records or claim have changed.</p></div>{% endif %}
+<section class="detail-card">
+  <div class="detail-grid">{% for label,value in [('Case',run.case.case_number),('Engine',run.engine_version),('Status',run.status),('System Verification Result',run.system_result),('Verification Confidence',run.overall_confidence),('Support',run.support_score),('Contradiction',run.contradiction_score),('Completeness',run.completeness_score),('Temporal',run.temporal_score),('Identity',run.identity_score),('Source Diversity',run.source_diversity_score),('Started',run.started_at),('Completed',run.completed_at)] %}<div><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endfor %}</div>
+  {% for label,value in [('Summary',run.result_summary),('Explanation',run.result_explanation),('Evidence gaps',run.evidence_gaps),('Limitations',run.limitations)] %}<div class="description-block"><span>{{ label }}</span><p>{{ value }}</p></div>{% endfor %}
+  {% if run.warning_summary %}<div class="phase-notice"><strong>Warnings</strong><p>{{ run.warning_summary }}</p></div>{% endif %}
+</section>
+{% for relationship,title in [('Direct Support','Supporting Records'),('Partial Support','Partial Supporting Records'),('Contradictory Evidence','Contradictory Records'),('Context','Context Records'),('Evidence Gap Indicator','Missing Elements')] %}
+<section class="detail-card"><h2>{{ title }}</h2>
+  {% for link in run.record_links if link.relationship==relationship %}
+  <article class="timeline-item"><strong>{{ link.reference_label }} — {{ link.reference_type }}</strong><p>{{ link.relationship }} · Match {{ link.match_score }}{% if link.manually_added %} · Manually linked by {{ link.added_by }}{% endif %}</p><p>{{ link.match_explanation }}</p>
+    {% if link.reference_type=='Evidence' %}<a href="{{ url_for('evidence.detail',evidence_id=link.reference_id) }}">Open Source Evidence</a>{% elif link.reference_type=='Normalized Event' %}<a href="{{ url_for('events.detail',event_id=link.reference_id) }}">Open Source Event</a>{% elif link.reference_type=='Timeline Entry' %}<a href="{{ url_for('timeline.entry_detail',entry_id=link.reference_id) }}">Open Timeline Entry</a>{% elif link.reference_type=='Forensic Finding' %}<a href="{{ url_for('detection.finding_detail',finding_id=link.reference_id) }}">Open Forensic Finding</a>{% endif %}
+  </article>{% else %}<p>No records in this category.</p>{% endfor %}
+</section>{% endfor %}
+<section class="detail-layout"><div class="detail-card"><h2>Investigator Review</h2><p>Investigator decision — not part of the original evidence and does not modify the automated verification result.</p>
+  {% for review in run.reviews %}<article class="timeline-item"><strong>{{ review.investigator_decision }}</strong><p>{{ review.reviewed_by }} · {{ review.reviewed_at }}</p><p>{{ review.review_note or 'No note' }}</p><p>Human conclusion: {{ review.final_conclusion or 'None' }}</p></article>{% endfor %}
+  <form method="post" action="{{ url_for('claims.review',run_id=run.id) }}">{{ review_form.hidden_tag() }}{% for field in [review_form.investigator_decision,review_form.reviewed_by,review_form.review_note,review_form.final_conclusion] %}{{ field.label }}{{ field(class='input') }}{% endfor %}<button class="button button-primary">Record Review</button></form>
+</div><aside class="workflow-card"><h2>AI-Assisted Explanation</h2><p>{{ ai_configured[1] }}</p>{% if ai_configured[0] %}<form method="post" action="{{ url_for('claims.ai_explain',run_id=run.id) }}">{{ action_form.hidden_tag() }}<button class="button button-primary button-full">Explain Verification with AI</button></form>{% endif %}{% for ai_run in ai_runs %}<p><a href="{{ url_for('ai_assistant.run_detail',run_id=ai_run.id) }}">{{ ai_run.run_reference }}</a> · {{ ai_run.status }}</p>{% endfor %}<p>AI cannot change the deterministic result, confidence, scores, or source links.</p><a href="{{ url_for('claims.detail',claim_id=run.claim_id) }}">Back to Claim</a></aside></section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "deep_learning_frameworks": [],
+  "evaluation_visualization_only": [
+    {
+      "name": "Matplotlib",
+      "version": "3.11.1"
+    }
+  ],
+  "external_ai_services": [],
+  "network_required_for_inference": false,
+  "pretrained_models": [],
+  "runtime": [
+    {
+      "name": "Python",
+      "version": "3.14.4"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.5.1"
+    }
+  ]
+}

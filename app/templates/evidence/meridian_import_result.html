@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Meridian Import Result | MedForensics AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div><p class="eyebrow">Verified external evidence intake</p><h1>Meridian Package Import</h1></div>
+    <div class="action-row"><a class="button button-primary" href="{{ url_for('cases.detail', case_id=package_import.case_id) }}">Open Investigation</a><a class="button button-secondary" href="{{ url_for('evidence.list_evidence', case_id=package_import.case_id) }}">View Evidence</a></div>
+</section>
+
+{% if package_import.status == 'COMPLETE' %}<div class="flash flash-success">Import complete. All required artifacts were imported or safely matched to existing evidence.</div>
+{% elif package_import.status == 'PARTIAL' %}<div class="flash flash-error">Import partial. Review the failed artifact entries below.</div>
+{% elif package_import.status == 'FAILED' %}<div class="flash flash-error">Import failed safely. No complete result was recorded.</div>{% endif %}
+
+<section class="dashboard-panel">
+    <div class="panel-heading"><div><p class="eyebrow">Safe package summary</p><h2>{{ package_import.package_id }}</h2></div><span class="badge">{{ package_import.status }}</span></div>
+    <div class="health-grid">
+        <article><span>Import ID</span><strong>{{ package_import.id }}</strong></article>
+        <article><span>Investigation ID</span><strong>{{ package_import.case_id }}</strong></article>
+        <article><span>Source</span><strong>{{ package_import.source_environment }}</strong></article>
+        <article><span>Run reference</span><strong>{{ package_import.source_run_reference }}</strong></article>
+        <article><span>Schema</span><strong>{{ package_import.package_schema_version }}</strong></article>
+        <article><span>Synthetic</span><strong>Yes</strong></article>
+        <article><span>Artifacts</span><strong>{{ package_import.artifact_count }}</strong></article>
+        <article><span>Imported</span><strong>{{ package_import.imported_count }}</strong></article>
+        <article><span>Skipped</span><strong>{{ package_import.skipped_count }}</strong></article>
+        <article><span>Failed</span><strong>{{ package_import.failed_count }}</strong></article>
+        <article><span>Manifest verification</span><strong>Verified</strong></article>
+        <article><span>Artifact hash verification</span><strong>{{ 'Verified' if package_import.status == 'COMPLETE' else 'See result' }}</strong></article>
+    </div>
+    {% if package_import.error_summary %}<p class="field-error">{{ package_import.error_summary }}</p>{% endif %}
+</section>
+
+<section class="table-panel">
+    <div class="panel-heading"><div><p class="eyebrow">Persistent associations</p><h2>Artifact results</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Artifact</th><th>Category</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
+    {% for artifact in package_import.artifacts %}<tr><td>{{ artifact.artifact_id }}</td><td>{{ artifact.source_category|replace('_', ' ')|title }}</td><td>{{ artifact.status }}</td><td>{% if artifact.evidence %}<a class="text-link" href="{{ url_for('evidence.detail', evidence_id=artifact.evidence_id) }}">{{ artifact.evidence.evidence_number }}</a>{% else %}—{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

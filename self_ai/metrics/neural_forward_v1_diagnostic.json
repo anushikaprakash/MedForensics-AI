@@ -1,0 +1,86 @@
+{
+  "architecture_version": "1.0.0",
+  "baseline_weights_loaded": false,
+  "biases_unchanged": true,
+  "diagnostic_label": "UNTRAINED DIAGNOSTIC OUTPUT",
+  "finite_logits": true,
+  "finite_probabilities": true,
+  "initialization_seed": 260816,
+  "input_shape": [
+    5,
+    40
+  ],
+  "input_unchanged": true,
+  "input_width": 40,
+  "locked_test_used": false,
+  "logits_infinity_count": 0,
+  "logits_nan_count": 0,
+  "logits_shape": [
+    5,
+    7
+  ],
+  "maximum_probability": 0.35636980747919644,
+  "maximum_probability_row_sum_error": 1.1102230246251565e-16,
+  "minimum_probability": 0.03818977848729873,
+  "output_width": 7,
+  "parameters_unchanged": true,
+  "performance_metrics_calculated": false,
+  "probabilities_infinity_count": 0,
+  "probabilities_nan_count": 0,
+  "probabilities_shape": [
+    5,
+    7
+  ],
+  "sample_batch_size": 5,
+  "sample_source": "first 5 rows of Phase 4 X_train; labels not read",
+  "shape_trace": {
+    "dense_1": [
+      5,
+      32
+    ],
+    "dense_2": [
+      5,
+      16
+    ],
+    "dense_output": [
+      5,
+      7
+    ],
+    "input": [
+      5,
+      40
+    ],
+    "relu_1": [
+      5,
+      32
+    ],
+    "relu_2": [
+      5,
+      16
+    ],
+    "softmax": [
+      5,
+      7
+    ]
+  },
+  "trained": false,
+  "training_performed": false,
+  "untrained_prediction_example": {
+    "architecture_version": "1.0.0",
+    "predicted_class_id": 4,
+    "predicted_class_name": "FILE_RANSOMWARE_ACTIVITY",
+    "probabilities": {
+      "AUTHENTICATION_ANOMALY": 0.0398611613207936,
+      "FILE_RANSOMWARE_ACTIVITY": 0.3133490891356991,
+      "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0.07590521522903311,
+      "NETWORK_ANOMALY": 0.10569517988339626,
+      "NORMAL": 0.04266713041099384,
+      "SUSPICIOUS_EHR_ACCESS": 0.28511280698996455,
+      "SYSTEM_AVAILABILITY_INCIDENT": 0.13740941703011933
+    },
+    "score_interpretation": "UNTRAINED random-initialization softmax score; not calibrated confidence",
+    "top_softmax_score": 0.3133490891356991,
+    "trained": false
+  },
+  "weights_unchanged": true
+}

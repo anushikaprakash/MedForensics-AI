@@ -1,0 +1,53 @@
+{
+  "architecture_name": "MFAI-Core Event Classifier",
+  "architecture_version": "1.0.0",
+  "task": "single_normalized_event_classification",
+  "input_features": 40,
+  "output_classes": 7,
+  "numerical_dtype": "float64",
+  "feature_contract": "feature_schema_v1.json",
+  "label_contract": "label_map_v1.json",
+  "initialization": {
+    "method": "he_normal",
+    "weight_formula": "Normal(0, sqrt(2 / fan_in))",
+    "bias_value": 0,
+    "seed_required": true
+  },
+  "layers": [
+    {
+      "name": "dense_1",
+      "type": "dense",
+      "input_size": 40,
+      "output_size": 32,
+      "activation": "relu"
+    },
+    {
+      "name": "dense_2",
+      "type": "dense",
+      "input_size": 32,
+      "output_size": 16,
+      "activation": "relu"
+    },
+    {
+      "name": "dense_output",
+      "type": "dense",
+      "input_size": 16,
+      "output_size": 7,
+      "activation": null
+    }
+  ],
+  "complete_forward_network_assembled": true,
+  "stable_softmax_implemented": true,
+  "prediction_mapping_implemented": true,
+  "cross_entropy_implemented": true,
+  "complete_backpropagation_implemented": true,
+  "numerical_gradient_checking_implemented": true,
+  "optimizer_implemented": true,
+  "production_parameter_updates_implemented": true,
+  "mini_batch_training_implemented": true,
+  "deterministic_shuffling_implemented": true,
+  "validation_early_stopping_implemented": true,
+  "best_checkpoint_restoration_implemented": true,
+  "training_performed": true,
+  "trained_values_included": false
+}

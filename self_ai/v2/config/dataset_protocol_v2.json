@@ -1,0 +1,43 @@
+{
+  "dataset_version": "2.0.0",
+  "schema_version": "2.0.0",
+  "feature_schema_version": "2.0.0",
+  "label_map_version": "2.0.0",
+  "research_question": "Can a locally trained from-scratch MFAI model improve generalization to final Meridian evidence while preserving truth isolation, reproducibility, explainability, deterministic preprocessing, human review, local inference, and no pretrained model?",
+  "feature_decision": "KEEP_40_FEATURES_EXACTLY",
+  "source_policy": "Final Meridian generator only; Dataset v1 and meridian_external_v1 are historical benchmarks and excluded.",
+  "excluded_seeds": [42, 101, 202, 303, 404, 505],
+  "splits": {"train": [1101,1102,1103], "validation": [2201,2202], "locked_test": [3301,3302]},
+  "expanded_seed_ranges": {
+    "train": {
+      "SCN-NORMAL-001": [1701,1703],
+      "SCN-CREDENTIAL-001": [1601,1615],
+      "SCN-NETWORK-001": [1501,1513],
+      "SCN-EHR-ACCESS-001": [1401,1413],
+      "SCN-RANSOMWARE-001": [1201,1247],
+      "SCN-DEVICE-001": [1301,1325]
+    },
+    "validation": {
+      "SCN-NORMAL-001": [2701,2702],
+      "SCN-CREDENTIAL-001": [2601,2606],
+      "SCN-NETWORK-001": [2501,2505],
+      "SCN-EHR-ACCESS-001": [2401,2405],
+      "SCN-RANSOMWARE-001": [2204,2218],
+      "SCN-DEVICE-001": [2301,2310]
+    },
+    "locked_test": {
+      "SCN-NORMAL-001": [3701,3702],
+      "SCN-CREDENTIAL-001": [3601,3606],
+      "SCN-NETWORK-001": [3501,3505],
+      "SCN-EHR-ACCESS-001": [3401,3405],
+      "SCN-RANSOMWARE-001": [3201,3215],
+      "SCN-DEVICE-001": [3304,3313]
+    }
+  },
+  "mapped_scenarios": ["SCN-NORMAL-001","SCN-CREDENTIAL-001","SCN-NETWORK-001","SCN-EHR-ACCESS-001","SCN-RANSOMWARE-001","SCN-DEVICE-001"],
+  "robustness_scenarios": ["SCN-AMBIGUOUS-001","SCN-CONFLICT-001","SCN-INSIDER-001","SCN-EXFILTRATION-001"],
+  "group_key": "source_run_reference",
+  "preprocessing_fit_partition": "train only",
+  "locked_test_access_allowed": false,
+  "training_allowed_in_phase_1": false
+}

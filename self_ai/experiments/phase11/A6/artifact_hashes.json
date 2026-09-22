@@ -1,0 +1,11 @@
+{
+  "algorithm": "SHA-256",
+  "self_hash": "not stored; avoids circular self-hash",
+  "sha256": {
+    "config.json": "c8d798ac805423121595db1d43598ca9720293d98b8124cfe9592a3bdb19a6b3",
+    "metrics.json": "30720e337d229d8527d2fbd51793536a30a5940c0657e4281798f84161b5869a",
+    "reproducibility_core.json": "a94f869adb6f970961a4800435a45c7fc7a9136271434531921446f9ffc66171",
+    "training_history.json": "1d22e73c1d3005f0d9f8180eb5a8e359ed5ed579c37adf62559b4bc1060268d0",
+    "weights.npz": "94d65b52b8cc6a4ddf0e0880061f4fa6498fc425ea7d0e62489059b62614b344"
+  }
+}

@@ -1,0 +1,10 @@
+<section class="mf-metrics" aria-label="Investigation metrics">
+{% for label,value,symbol,tone,note in [
+('Active Cases',dashboard.metrics.active_cases,'folder','gold','Authorized active cases'),
+('Evidence Items',dashboard.metrics.evidence_items,'file','cyan',dashboard.metrics.verified_evidence|string + ' integrity verified'),
+('Potential Threats',dashboard.metrics.active_findings,'shield','green',dashboard.metrics.important_findings|string + ' high / critical findings'),
+('AI Analysis Accuracy','—','chip','blue','Not measured here')] %}
+<article class="mf-metric {{ tone }}"><div class="metric-icon">{{ icon(symbol) }}</div><div class="metric-copy"><span>{{ label }}</span><strong>{{ value }}</strong><small>{{ note }}</small></div></article>
+{% endfor %}
+</section>
+

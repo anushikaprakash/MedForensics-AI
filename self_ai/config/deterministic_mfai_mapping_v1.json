@@ -1,0 +1,52 @@
+{
+  "agreement_is_accuracy": false,
+  "config_name": "MedForensics Deterministic Rule to MFAI Label Mapping",
+  "frozen_at_utc": "2026-08-19T00:00:00Z",
+  "label_map_version": "1.0.0",
+  "mapping_version": "1.0.0",
+  "mappings": [
+    {
+      "mfai_class": "AUTHENTICATION_ANOMALY",
+      "rationale": "Both outputs describe abnormal authentication behavior; agreement remains a comparison, not proof of correctness.",
+      "rule_id": "AUTH-001",
+      "rule_version": "1.0"
+    },
+    {
+      "mfai_class": "AUTHENTICATION_ANOMALY",
+      "rationale": "A failed-login sequence followed by success is within the MFAI authentication-anomaly label scope.",
+      "rule_id": "AUTH-002",
+      "rule_version": "1.0"
+    },
+    {
+      "mfai_class": "FILE_RANSOMWARE_ACTIVITY",
+      "rationale": "The deterministic file-activity rule and MFAI label cover encryption-like or ransom-related activity.",
+      "rule_id": "RANSOM-001",
+      "rule_version": "1.0"
+    },
+    {
+      "mfai_class": "SUSPICIOUS_EHR_ACCESS",
+      "rationale": "Both outputs cover abnormal or suspicious EHR-access behavior.",
+      "rule_id": "EHR-001",
+      "rule_version": "1.0"
+    },
+    {
+      "mfai_class": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "rationale": "Both outputs cover suspicious medical-device configuration or state changes.",
+      "rule_id": "DEVICE-001",
+      "rule_version": "1.0"
+    },
+    {
+      "mfai_class": "NETWORK_ANOMALY",
+      "rationale": "Both outputs cover abnormal blocked-volume, scanning, or unusual network behavior.",
+      "rule_id": "NETWORK-001",
+      "rule_version": "1.0"
+    },
+    {
+      "mfai_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "rationale": "Both outputs cover unscheduled system or service availability incidents.",
+      "rule_id": "SYSTEM-001",
+      "rule_version": "1.0"
+    }
+  ],
+  "unmapped_policy": "NOT_COMPARABLE"
+}

@@ -1,0 +1,15 @@
+{
+  "ece_after": 0.022941656963887065,
+  "ece_before": 0.06938791775406877,
+  "fitted_on": "VALIDATION only",
+  "grid": {
+    "maximum": 3.0,
+    "minimum": 0.35,
+    "steps": 531
+  },
+  "method": "scalar temperature scaling",
+  "nll_after": 0.3098121266638384,
+  "nll_before": 0.35631097897403097,
+  "temperature": 1.5899999999999999,
+  "version": "3.0.0"
+}

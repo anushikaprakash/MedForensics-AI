@@ -1,0 +1,22 @@
+# MedForensics AI Contributor Instructions
+
+- Read the documents in `docs/` before making changes.
+- Work on one roadmap phase at a time.
+- Never use real patient information.
+- Never invent evidence or represent unsupported content as evidence.
+- Preserve original evidence files and their traceability.
+- Add automated tests for every new feature.
+- Run the relevant test suite before reporting completion.
+- Do not claim that a feature works unless it has been tested.
+- Explain every file changed when handing work back to the user.
+- Keep the system modular, readable, and easy to extend.
+- Follow `docs/ROADMAP.md` unless the user explicitly changes the roadmap.
+- Treat authorization as a backend invariant; never rely on hidden controls or client-supplied case identifiers.
+- Deny inaccessible case-scoped records with a safe response and test direct-object references for isolation.
+- Never log passwords, session cookies, API keys, authorization headers, raw evidence, or unrestricted request form data.
+- Do not expose password hashes, physical evidence paths, report paths, backup paths, or secret configuration values.
+- Preserve the final active administrator and final active case owner.
+- Keep state-changing routes POST-only and CSRF protected; use safe same-origin redirect validation.
+- Do not weaken production configuration validation or enable the Flask debugger in deployment entry points.
+- Backups must use the SQLite online backup API, a manifest, and SHA-256 verification; restore remains offline and controlled.
+- Never modify forensic source records merely to implement security, audit, backup, or deployment controls.

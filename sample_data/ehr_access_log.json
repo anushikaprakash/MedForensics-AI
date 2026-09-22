@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": "2026-07-18T02:16:12Z",
+    "system": "EHR Server",
+    "username": "nurse_04",
+    "source_ip": "10.24.3.44",
+    "action": "synthetic_login",
+    "result": "success"
+  },
+  {
+    "timestamp": "2026-07-18T02:19:52Z",
+    "system": "EHR Server",
+    "username": "admin_test",
+    "source_ip": "10.24.1.31",
+    "action": "synthetic_bulk_access_alert",
+    "result": "flagged"
+  },
+  {
+    "timestamp": "2026-07-18T02:23:15Z", "system": "EHR Server", "username": "admin_test", "source_ip": "10.24.1.31", "action": "unauthorized_access", "category": "EHR Access", "severity": "warning", "description": "Synthetic abnormal EHR access"
+  },
+  {
+    "timestamp": "2026-07-18T02:26:30Z", "system": "EHR Server", "username": "admin_test", "source_ip": "10.24.1.31", "action": "export_attempt", "category": "EHR Access", "severity": "error", "description": "Synthetic export attempt blocked"
+  },
+  {
+    "timestamp": "2026-07-18T02:34:11Z", "system": "EHR Server", "username": "service_backup", "source_ip": "10.24.2.12", "action": "file_encryption_alert", "category": "Malware", "severity": "critical", "description": "Synthetic ransomware file activity"
+  },
+  {
+    "timestamp": "2026-07-18T02:46:00Z", "system": "EHR Server", "username": "service_backup", "source_ip": "10.24.2.12", "action": "service_unavailable", "category": "System", "severity": "critical", "description": "Synthetic EHR service unavailable"
+  }
+]

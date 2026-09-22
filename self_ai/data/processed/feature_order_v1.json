@@ -1,0 +1,167 @@
+{
+  "feature_count": 40,
+  "feature_order_version": "1.0.0",
+  "feature_schema_version": "1.0.0",
+  "features": [
+    {
+      "index": 0,
+      "name": "hour_sin"
+    },
+    {
+      "index": 1,
+      "name": "hour_cos"
+    },
+    {
+      "index": 2,
+      "name": "weekday_sin"
+    },
+    {
+      "index": 3,
+      "name": "weekday_cos"
+    },
+    {
+      "index": 4,
+      "name": "after_hours"
+    },
+    {
+      "index": 5,
+      "name": "weekend"
+    },
+    {
+      "index": 6,
+      "name": "timestamp_missing"
+    },
+    {
+      "index": 7,
+      "name": "category_authentication"
+    },
+    {
+      "index": 8,
+      "name": "category_network"
+    },
+    {
+      "index": 9,
+      "name": "category_file_activity"
+    },
+    {
+      "index": 10,
+      "name": "category_medical_device"
+    },
+    {
+      "index": 11,
+      "name": "category_ehr_access"
+    },
+    {
+      "index": 12,
+      "name": "category_system"
+    },
+    {
+      "index": 13,
+      "name": "category_malware"
+    },
+    {
+      "index": 14,
+      "name": "category_configuration_change"
+    },
+    {
+      "index": 15,
+      "name": "category_other"
+    },
+    {
+      "index": 16,
+      "name": "severity_informational"
+    },
+    {
+      "index": 17,
+      "name": "severity_low"
+    },
+    {
+      "index": 18,
+      "name": "severity_medium"
+    },
+    {
+      "index": 19,
+      "name": "severity_high"
+    },
+    {
+      "index": 20,
+      "name": "severity_critical"
+    },
+    {
+      "index": 21,
+      "name": "severity_unknown"
+    },
+    {
+      "index": 22,
+      "name": "username_present"
+    },
+    {
+      "index": 23,
+      "name": "actor_present"
+    },
+    {
+      "index": 24,
+      "name": "ip_address_present"
+    },
+    {
+      "index": 25,
+      "name": "hostname_present"
+    },
+    {
+      "index": 26,
+      "name": "device_id_present"
+    },
+    {
+      "index": 27,
+      "name": "ip_is_private"
+    },
+    {
+      "index": 28,
+      "name": "authentication_failure_indicator"
+    },
+    {
+      "index": 29,
+      "name": "authentication_success_indicator"
+    },
+    {
+      "index": 30,
+      "name": "connection_blocked_indicator"
+    },
+    {
+      "index": 31,
+      "name": "scheduled_authorized_context"
+    },
+    {
+      "index": 32,
+      "name": "configuration_change_indicator"
+    },
+    {
+      "index": 33,
+      "name": "availability_failure_indicator"
+    },
+    {
+      "index": 34,
+      "name": "same_identity_auth_failures_15m"
+    },
+    {
+      "index": 35,
+      "name": "same_ip_network_events_10m"
+    },
+    {
+      "index": 36,
+      "name": "distinct_hostnames_same_ip_10m"
+    },
+    {
+      "index": 37,
+      "name": "ehr_access_events_same_identity_10m"
+    },
+    {
+      "index": 38,
+      "name": "file_change_events_same_host_5m"
+    },
+    {
+      "index": 39,
+      "name": "same_source_system_events_10m"
+    }
+  ]
+}

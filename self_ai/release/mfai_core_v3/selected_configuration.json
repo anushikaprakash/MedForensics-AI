@@ -1,0 +1,24 @@
+{
+  "architecture": [
+    41,
+    32,
+    16,
+    8,
+    7
+  ],
+  "candidate_id": "C32_WEIGHTED",
+  "exact_repeat_reproducible": true,
+  "feature_count": 41,
+  "locked_test_access_count": 0,
+  "locked_test_evaluation_count": 0,
+  "robustness_use": "diagnostic only; not a selection or calibration input",
+  "selection_order": [
+    "validation macro F1",
+    "validation minority mean recall",
+    "lower validation normal false-positive rate",
+    "validation weighted F1",
+    "lower validation loss",
+    "simpler model"
+  ],
+  "status": "SELECTED ON VALIDATION; LOCKED_TEST UNOPENED"
+}

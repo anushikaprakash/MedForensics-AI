@@ -1,0 +1,41 @@
+{
+  "baseline_seed": 260816,
+  "candidate_set_finalized_before_execution": true,
+  "candidate_set_version": "1.0.0",
+  "candidates": [
+    {
+      "candidate_id": "linear-lr-0.1-e250",
+      "epochs": 250,
+      "learning_rate": 0.1
+    },
+    {
+      "candidate_id": "linear-lr-0.05-e250",
+      "epochs": 250,
+      "learning_rate": 0.05
+    },
+    {
+      "candidate_id": "linear-lr-0.01-e250",
+      "epochs": 250,
+      "learning_rate": 0.01
+    }
+  ],
+  "early_stopping": {
+    "enabled": false,
+    "patience": null
+  },
+  "history_cadence": "every epoch",
+  "initialization": {
+    "biases": "zeros",
+    "distribution": "NumPy default_rng normal(mean=0, standard_deviation=0.01)",
+    "scale": 0.01,
+    "weight_origin": "randomly initialized locally"
+  },
+  "optimizer": "full-batch plain gradient descent",
+  "selection_policy": [
+    "highest validation macro F1",
+    "lowest validation cross-entropy",
+    "fewest completed epochs",
+    "candidate declaration order"
+  ],
+  "test_set_policy": "Locked test hashes and X shape may be checked; test labels and performance metrics are prohibited in Phase 5."
+}

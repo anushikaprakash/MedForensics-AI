@@ -1,0 +1,15 @@
+{% extends "meridian_base.html" %}
+{% block title %}Simulation Control · Meridian Digital Twin{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">{{ hospital.twin_reference }} · guarded controls</p><h1>Simulation Control</h1><p>All controls advance a simulated clock immediately. They never sleep, transmit traffic, scan a network, or operate a device.</p></div><a class="button button-secondary" href="{{ url_for('digital_twin.topology', hospital_id=hospital.id) }}">View topology</a></header>
+{% if current_user.role in ('Administrator', 'Investigator') %}
+<form method="post" class="form-panel"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="start"><div class="form-grid">
+<div class="form-field"><label for="scenario_code">Scenario</label><select id="scenario_code" name="scenario_code">{% for item in scenarios %}<option value="{{ item.scenario_code }}">{{ item.scenario_code }} · {{ item.name }}</option>{% endfor %}</select></div>
+<div class="form-field"><label for="random_seed">Deterministic seed</label><input id="random_seed" name="random_seed" type="number" min="0" max="2147483647" value="42" required></div>
+<div class="form-field"><label for="speed_multiplier">Clock speed</label><select id="speed_multiplier" name="speed_multiplier">{% for speed in speeds %}<option{% if speed == 'Instant' %} selected{% endif %}>{{ speed }}</option>{% endfor %}</select></div>
+<div class="form-field"><label for="batch_size">Batch size</label><select id="batch_size" name="batch_size">{% for size in batch_sizes %}<option>{{ size }}</option>{% endfor %}</select></div>
+<div class="form-field form-field-wide twin-toggle-grid"><label><input type="checkbox" name="auto_ingest" value="1" checked> Auto ingest</label><label><input type="checkbox" name="auto_parse" value="1" checked> Auto parse</label><label><input type="checkbox" name="auto_timeline" value="1"> Auto timeline</label><label><input type="checkbox" name="auto_detection" value="1"> Auto detection</label></div>
+</div><div class="form-actions"><button class="button button-primary">Create and start session</button></div></form>
+{% endif %}
+<section class="table-shell"><h2>Previous sessions</h2><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Scenario</th><th>Status</th><th>Seed</th><th>Case</th></tr></thead><tbody>{% for session in sessions %}<tr><td><a href="{{ url_for('digital_twin.live', hospital_id=hospital.id, session_id=session.id) }}">{{ session.session_reference }}</a></td><td>{{ session.scenario_code }}</td><td>{{ session.status }}</td><td>{{ session.random_seed }}</td><td>{{ session.case.case_number }}</td></tr>{% else %}<tr><td colspan="5">No sessions.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Timeline | {{ case.case_number }}{% endblock %}
+{% block content %}
+<section class="page-header page-header-actions">
+  <div><p class="eyebrow">{{ case.case_number }}</p><h1>Incident Timeline</h1><p>Deterministic reconstruction from normalized evidence events.</p></div>
+  <div class="action-row"><a class="button button-secondary" href="{{ url_for('cases.detail', case_id=case.id) }}">Return to Case</a><a class="button button-secondary" href="{{ url_for('timeline.runs', case_id=case.id) }}">Timeline History</a>{% if run %}<a class="button button-secondary" href="{{ url_for('timeline.export', case_id=case.id) }}">Export CSV</a>{% endif %}</div>
+</section>
+{% if not run %}
+<section class="detail-card empty-state"><h2>No successful timeline exists</h2><p>Parse evidence into normalized events first, then build the timeline.</p>{% if can_write_case(case.id) %}<form method="post" action="{{ url_for('timeline.build', case_id=case.id) }}">{{ build_form.hidden_tag() }}<button class="button button-primary" type="submit">Build Timeline</button></form>{% endif %}</section>
+{% else %}
+<section class="parser-summary"><div><span>Run</span><strong>{{ run.run_reference }}</strong></div><div><span>Status</span><strong>{{ run.status }}</strong></div><div><span>Events</span><strong>{{ run.total_events }}</strong></div><div><span>Timestamped</span><strong>{{ run.timestamped_events }}</strong></div><div><span>Unresolved</span><strong>{{ run.untimestamped_events }}</strong></div><div><span>Warnings</span><strong>{{ run.warning_count }}</strong></div></section>
+{% if not historical and can_write_case(case.id) %}<form class="action-row" method="post" action="{{ url_for('timeline.build', case_id=case.id) }}">{{ build_form.hidden_tag() }}<button class="button button-primary" type="submit">Rebuild Timeline</button></form>{% endif %}
+<form class="event-filters" method="get">
+  <input class="input" name="search" value="{{ search }}" placeholder="Search event, user, IP, device, description or evidence">
+  <select class="input" name="severity"><option value="">All severities</option>{% for value in severities %}<option value="{{ value }}"{% if selected_severity == value %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+  <select class="input" name="category"><option value="">All categories</option>{% for value in categories %}<option value="{{ value }}"{% if selected_category == value %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+  <select class="input" name="source"><option value="">All sources</option>{% for value in sources %}<option value="{{ value }}"{% if selected_source == value %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+  <select class="input" name="evidence"><option value="">All evidence</option>{% for item in evidence_items %}<option value="{{ item.id }}"{% if selected_evidence == item.id|string %} selected{% endif %}>{{ item.evidence_number }}</option>{% endfor %}</select>
+  <select class="input" name="importance"><option value="">All importance</option>{% for value in importance_values %}<option value="{{ value }}"{% if selected_importance == value %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+  <select class="input" name="timestamp_status"><option value="">All timestamp states</option>{% for value in timestamp_statuses %}<option value="{{ value }}"{% if selected_timestamp_status == value %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+  <select class="input" name="sort"><option value="asc"{% if sort == 'asc' %} selected{% endif %}>Oldest first</option><option value="desc"{% if sort == 'desc' %} selected{% endif %}>Newest first</option></select>
+  <label class="checkbox-field"><input type="checkbox" name="bookmarked" value="1"{% if bookmarked_only %} checked{% endif %}> Bookmarked only</label>
+  <button class="button button-primary" type="submit">Apply</button>
+</form>
+<section class="timeline-section"><h2>Chronological Events</h2>{% if chronological %}<div class="vertical-timeline">{% for entry in chronological %}{% include "timeline/_entry.html" %}{% endfor %}</div>{% else %}<p class="section-empty">No chronological events match these filters.</p>{% endif %}</section>
+<section class="timeline-section unresolved"><h2>Events with Unresolved Time</h2><p>No timestamp is invented for these source events.</p>{% if unresolved %}<div class="vertical-timeline">{% for entry in unresolved %}{% include "timeline/_entry.html" %}{% endfor %}</div>{% else %}<p class="section-empty">No unresolved-time events match these filters.</p>{% endif %}</section>
+<div class="phase-notice"><strong>Interpretation boundary</strong><p>Timeline organization preserves sequence and provenance but does not independently prove an attack, identity, or intent.</p></div>
+{% endif %}
+{% endblock %}

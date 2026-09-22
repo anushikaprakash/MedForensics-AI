@@ -1,0 +1,141 @@
+{
+  "count_features": {
+    "device_changes_same_device_30m": {
+      "maximum": 0.0,
+      "minimum": 0.0
+    },
+    "distinct_categories_same_host_15m": {
+      "maximum": 1.9459101490553132,
+      "minimum": 0.0
+    },
+    "distinct_hostnames_same_ip_10m": {
+      "maximum": 1.0986122886681098,
+      "minimum": 0.0
+    },
+    "distinct_ips_same_identity_15m": {
+      "maximum": 0.6931471805599453,
+      "minimum": 0.0
+    },
+    "ehr_access_events_same_identity_10m": {
+      "maximum": 2.1972245773362196,
+      "minimum": 0.0
+    },
+    "events_same_host_5m": {
+      "maximum": 2.0794415416798357,
+      "minimum": 0.0
+    },
+    "events_same_identity_15m": {
+      "maximum": 2.0794415416798357,
+      "minimum": 0.0
+    },
+    "events_same_identity_1m": {
+      "maximum": 1.6094379124341003,
+      "minimum": 0.0
+    },
+    "events_same_ip_5m": {
+      "maximum": 2.302585092994046,
+      "minimum": 0.0
+    },
+    "file_change_events_same_host_5m": {
+      "maximum": 2.1972245773362196,
+      "minimum": 0.0
+    },
+    "recent_system_failures_15m": {
+      "maximum": 2.995732273553991,
+      "minimum": 0.0
+    },
+    "same_identity_auth_failures_15m": {
+      "maximum": 2.0794415416798357,
+      "minimum": 0.0
+    },
+    "same_ip_network_events_10m": {
+      "maximum": 2.1972245773362196,
+      "minimum": 0.0
+    },
+    "same_source_system_events_10m": {
+      "maximum": 3.2188758248682006,
+      "minimum": 0.6931471805599453
+    },
+    "source_diversity_related_15m": {
+      "maximum": 1.791759469228055,
+      "minimum": 0.0
+    }
+  },
+  "count_transform": "log1p then min-max; inference clipped to [0,1]",
+  "feature_count": 41,
+  "fitted_on": "TRAIN only",
+  "missing_policy": "feature extraction provides explicit zero/default values",
+  "nonfinite_policy": "fail closed",
+  "ordered_features": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "after_hours",
+    "weekend",
+    "category_authentication",
+    "category_network",
+    "category_file_activity",
+    "category_medical_device",
+    "category_ehr_access",
+    "category_system",
+    "category_configuration_change",
+    "username_present",
+    "ip_address_present",
+    "hostname_present",
+    "device_id_present",
+    "authentication_failure_indicator",
+    "authentication_success_indicator",
+    "connection_blocked_indicator",
+    "scheduled_authorized_context",
+    "configuration_change_indicator",
+    "availability_failure_indicator",
+    "same_identity_auth_failures_15m",
+    "same_ip_network_events_10m",
+    "distinct_hostnames_same_ip_10m",
+    "ehr_access_events_same_identity_10m",
+    "file_change_events_same_host_5m",
+    "same_source_system_events_10m",
+    "events_same_identity_1m",
+    "events_same_identity_15m",
+    "distinct_ips_same_identity_15m",
+    "events_same_host_5m",
+    "distinct_categories_same_host_15m",
+    "events_same_ip_5m",
+    "device_changes_same_device_30m",
+    "source_diversity_related_15m",
+    "prior_auth_failure_then_current_network_30m",
+    "prior_auth_or_network_then_file_30m",
+    "recent_system_failures_15m",
+    "first_seen_identity_ip"
+  ],
+  "passthrough_features": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "after_hours",
+    "weekend",
+    "category_authentication",
+    "category_network",
+    "category_file_activity",
+    "category_medical_device",
+    "category_ehr_access",
+    "category_system",
+    "category_configuration_change",
+    "username_present",
+    "ip_address_present",
+    "hostname_present",
+    "device_id_present",
+    "authentication_failure_indicator",
+    "authentication_success_indicator",
+    "connection_blocked_indicator",
+    "scheduled_authorized_context",
+    "configuration_change_indicator",
+    "availability_failure_indicator",
+    "prior_auth_failure_then_current_network_30m",
+    "prior_auth_or_network_then_file_30m",
+    "first_seen_identity_ip"
+  ],
+  "version": "3.0.0"
+}

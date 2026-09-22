@@ -1,0 +1,10 @@
+{
+  "baseline_comparison_identical": true,
+  "confidence_bins_identical": true,
+  "confusion_matrix_identical": true,
+  "error_taxonomy_identical": true,
+  "metrics_identical": true,
+  "passed": true,
+  "predictions_identical": true,
+  "probabilities_identical": true
+}

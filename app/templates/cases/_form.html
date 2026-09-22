@@ -1,0 +1,51 @@
+{{ form.hidden_tag() }}
+
+<div class="form-grid">
+    <div class="form-field form-field-wide">
+        {{ form.title.label }}
+        {{ form.title(class="input", maxlength="150", placeholder="Synthetic incident case title") }}
+        {% for error in form.title.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="form-field form-field-wide">
+        {{ form.hospital_name.label }}
+        {{ form.hospital_name(class="input", maxlength="150", placeholder="Synthetic healthcare organization") }}
+        {% for error in form.hospital_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="form-field">
+        {{ form.incident_type.label }}
+        {{ form.incident_type(class="input") }}
+        {% for error in form.incident_type.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="form-field">
+        {{ form.status.label }}
+        {{ form.status(class="input") }}
+        {% for error in form.status.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="form-field">
+        {{ form.priority.label }}
+        {{ form.priority(class="input") }}
+        {% for error in form.priority.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="form-field">
+        {{ form.investigator_name.label }}
+        {{ form.investigator_name(class="input", maxlength="120", placeholder="Optional") }}
+        {% for error in form.investigator_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="form-field form-field-wide">
+        {{ form.description.label }}
+        {{ form.description(class="input textarea", maxlength="4000", rows="7", placeholder="Describe the synthetic incident scope and objective.") }}
+        <p class="field-help">Optional. Maximum 4,000 characters. Do not include patient information.</p>
+        {% for error in form.description.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+</div>
+
+<div class="form-actions">
+    {{ form.submit(class="button button-primary") }}
+    <a class="button button-secondary" href="{{ cancel_url }}">Cancel</a>
+</div>

@@ -1,0 +1,9 @@
+<section class="mf-panel recent-cases">
+<div class="panel-title"><h2>{{ icon('folder') }}Recent Cases</h2><a href="{{ url_for('cases.list_cases') }}">View All {{ icon('arrow') }}</a></div>
+{% if dashboard.recent_cases %}
+<div class="case-table"><table><thead><tr><th>Case ID</th><th>Title</th><th>Type</th><th>Status</th><th>Last Updated</th><th><span class="sr-only">Open case</span></th></tr></thead><tbody>
+{% for case in dashboard.recent_cases[:4] %}<tr><td><a href="{{ url_for('cases.detail',case_id=case.id) }}">{{ case.case_number }}</a></td><td><a href="{{ url_for('cases.detail',case_id=case.id) }}">{{ case.title }}</a></td><td>{{ case.incident_type }}</td><td><span class="case-status status-{{ case.status|lower|replace(' ','-') }}">{{ case.status }}</span></td><td><time>{{ case.updated_at.strftime('%b %d, %Y') }}</time></td><td><a class="case-open" href="{{ url_for('cases.detail',case_id=case.id) }}" aria-label="Open {{ case.case_number }}">›</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">No authorized cases yet. Create an investigation or request a case assignment.</p>{% endif %}
+</section>
+

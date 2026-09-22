@@ -1,0 +1,35 @@
+{
+  "architecture_version": "1.0.0",
+  "candidate_status": "trained Phase 9 candidate; not production release",
+  "candidate_version": "1.0.0-phase9-candidate",
+  "hidden_widths": [
+    32,
+    16
+  ],
+  "input_features": 40,
+  "layers": [
+    {
+      "activation": "relu",
+      "input_size": 40,
+      "name": "dense_1",
+      "output_size": 32
+    },
+    {
+      "activation": "relu",
+      "input_size": 32,
+      "name": "dense_2",
+      "output_size": 16
+    },
+    {
+      "activation": null,
+      "input_size": 16,
+      "name": "dense_output",
+      "output_size": 7
+    }
+  ],
+  "model_name": "MFAI-Core Event Classifier",
+  "output_classes": 7,
+  "test_evaluated": false,
+  "trained": true,
+  "training_config_hash": "59abb48ef2c9d8bcb9d0f8c65249eddef0e5b0679c5acf2b5809a03b2124fcf9"
+}

@@ -1,0 +1,71 @@
+{
+  "bins": [
+    {
+      "bin": "[0.0, 0.5)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.0,
+      "mean_softmax_score": null,
+      "upper": 0.5
+    },
+    {
+      "bin": "[0.5, 0.6)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.5,
+      "mean_softmax_score": null,
+      "upper": 0.6
+    },
+    {
+      "bin": "[0.6, 0.7)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.6,
+      "mean_softmax_score": null,
+      "upper": 0.7
+    },
+    {
+      "bin": "[0.7, 0.8)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.7,
+      "mean_softmax_score": null,
+      "upper": 0.8
+    },
+    {
+      "bin": "[0.8, 0.9)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.8,
+      "mean_softmax_score": null,
+      "upper": 0.9
+    },
+    {
+      "bin": "[0.9, 1.0]",
+      "correct_count": 2090,
+      "count": 2090,
+      "empirical_accuracy": 1.0,
+      "gap": 6.669698382710809e-05,
+      "incorrect_count": 0,
+      "lower": 0.9,
+      "mean_softmax_score": 0.9999333030161729,
+      "upper": 1.0
+    }
+  ],
+  "expected_calibration_error": 6.669698382710809e-05
+}

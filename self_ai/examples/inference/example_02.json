@@ -1,0 +1,52 @@
+{
+  "demo_theme": "authentication failure sequence",
+  "event": {
+    "actor": null,
+    "context_scope_id": "SYN-DEMO-002",
+    "description": "Synthetic login attempt failed.",
+    "device_id": null,
+    "event_action": "login_failed",
+    "event_category": "Authentication",
+    "event_timestamp": "2026-08-19T09:02:00Z",
+    "hostname": "synthetic-auth-01",
+    "ip_address": "10.20.0.21",
+    "severity": "High",
+    "source_event_id": "SYN-DEMO-002-E003",
+    "source_system": "Synthetic Authentication",
+    "username": "synthetic.user02"
+  },
+  "fixture_schema_version": "1.0.0",
+  "prior_events": [
+    {
+      "actor": null,
+      "context_scope_id": "SYN-DEMO-002",
+      "description": "Synthetic login attempt failed.",
+      "device_id": null,
+      "event_action": "login_failed",
+      "event_category": "Authentication",
+      "event_timestamp": "2026-08-19T09:00:00Z",
+      "hostname": "synthetic-auth-01",
+      "ip_address": "10.20.0.21",
+      "severity": "Low",
+      "source_event_id": "SYN-DEMO-002-E001",
+      "source_system": "Synthetic Authentication",
+      "username": "synthetic.user02"
+    },
+    {
+      "actor": null,
+      "context_scope_id": "SYN-DEMO-002",
+      "description": "Synthetic login attempt denied.",
+      "device_id": null,
+      "event_action": "login_denied",
+      "event_category": "Authentication",
+      "event_timestamp": "2026-08-19T09:01:00Z",
+      "hostname": "synthetic-auth-01",
+      "ip_address": "10.20.0.21",
+      "severity": "Medium",
+      "source_event_id": "SYN-DEMO-002-E002",
+      "source_system": "Synthetic Authentication",
+      "username": "synthetic.user02"
+    }
+  ],
+  "synthetic": true
+}

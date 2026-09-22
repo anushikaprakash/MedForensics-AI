@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edge Device Lab · MedForensics AI{% endblock %}
+{% block content %}
+<header class="page-header page-header-actions">
+  <div><p class="eyebrow">Phase 15 · Optional local hardware lab</p><h1>Synthetic Edge Devices</h1><p>Monitor virtual or USB-serial cybersecurity telemetry sources. This interface cannot control, configure, reboot, or update a device.</p></div>
+  <div class="action-row"><a class="button button-secondary" href="{{ url_for('edge.setup') }}">Setup guide</a>{% if current_user.role == 'Administrator' %}<a class="button button-primary" href="{{ url_for('edge.new_device') }}">Provision device</a>{% endif %}</div>
+</header>
+<div class="flash flash-error"><strong>Synthetic source warning:</strong> No real patient, clinical, medication, diagnosis, or hospital-control data is accepted. Physical Hardware Validation: PENDING.</div>
+<section class="metric-grid edge-metrics" aria-label="Edge status summary">
+  <article><span>Provisioned</span><strong>{{ totals.provisioned }}</strong></article><article><span>Connected</span><strong>{{ totals.connected }}</strong></article><article><span>Idle</span><strong>{{ totals.idle }}</strong></article><article><span>Offline</span><strong>{{ totals.offline }}</strong></article><article><span>Revoked</span><strong>{{ totals.revoked }}</strong></article><article><span>Events received</span><strong>{{ totals.received }}</strong></article><article><span>Rejected</span><strong>{{ totals.rejected }}</strong></article>
+</section>
+<section class="table-shell"><div class="panel-heading"><div><p class="eyebrow">Synthetic Edge Device Connection Status</p><h2>Provisioned sources</h2></div></div><div class="table-wrap"><table><thead><tr><th>Device</th><th>Hardware</th><th>Transport</th><th>Status</th><th>Last seen</th><th>Case</th><th>Validation</th></tr></thead><tbody>{% for device in devices %}<tr><td><a href="{{ url_for('edge.device_detail', device_id=device.id) }}"><strong>{{ device.edge_reference }}</strong><br><small>{{ device.display_name }}</small></a></td><td>{{ device.hardware_type }}</td><td>{{ device.transport }}</td><td><span class="badge">{{ statuses[device.id] }}</span></td><td>{{ device.last_seen_at or 'Never' }}</td><td><a href="{{ url_for('cases.detail', case_id=device.assigned_case_id) }}">{{ device.assigned_case.case_number }}</a></td><td>{{ device.validation_status }}</td></tr>{% else %}<tr><td colspan="7">No accessible edge devices have been provisioned.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

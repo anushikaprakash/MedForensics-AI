@@ -1,0 +1,12 @@
+{
+  "batch_size": 128,
+  "class_weight_strategy": "balanced TRAIN-only",
+  "early_stopping": "validation weighted loss",
+  "learning_rate": 0.035,
+  "locked_test_evaluated": false,
+  "max_epochs": 300,
+  "minimum_delta": 1e-05,
+  "optimizer": "from-scratch mini-batch gradient descent",
+  "patience": 35,
+  "seed": 260903
+}

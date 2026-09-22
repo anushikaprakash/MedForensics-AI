@@ -1,0 +1,110 @@
+{
+  "all_processed_inputs_compatible": true,
+  "architecture_name": "MFAI-Core Event Classifier",
+  "architecture_valid": true,
+  "architecture_version": "1.0.0",
+  "baseline_parameters_copied": false,
+  "baseline_weights_loaded": false,
+  "bias_parameter_count": 55,
+  "bias_shapes": {
+    "dense_1": [
+      32
+    ],
+    "dense_2": [
+      16
+    ],
+    "dense_output": [
+      7
+    ]
+  },
+  "different_seed_changes_weights": true,
+  "finite_parameters": true,
+  "hidden_layer_widths": [
+    32,
+    16
+  ],
+  "initialization_formula": "W ~ Normal(0, sqrt(2 / fan_in)); b = 0",
+  "initialization_method": "He normal",
+  "initialization_seed_for_diagnostic": 260816,
+  "initialization_statistics": [
+    {
+      "element_count": 1280,
+      "expected_he_scale": 0.22360679774997896,
+      "finite": true,
+      "finite_count": 1280,
+      "layer_name": "dense_1",
+      "mean": -0.0038495751256192685,
+      "shape": [
+        40,
+        32
+      ],
+      "standard_deviation": 0.21983098749133714
+    },
+    {
+      "element_count": 512,
+      "expected_he_scale": 0.25,
+      "finite": true,
+      "finite_count": 512,
+      "layer_name": "dense_2",
+      "mean": 0.002737663142230933,
+      "shape": [
+        32,
+        16
+      ],
+      "standard_deviation": 0.2582785831396002
+    },
+    {
+      "element_count": 112,
+      "expected_he_scale": 0.3535533905932738,
+      "finite": true,
+      "finite_count": 112,
+      "layer_name": "dense_output",
+      "mean": -0.04437254431373411,
+      "shape": [
+        16,
+        7
+      ],
+      "standard_deviation": 0.3933470277712722
+    }
+  ],
+  "input_width": 40,
+  "label_output_compatible": true,
+  "locked_test_labels_read": false,
+  "numerical_dtype": "float64",
+  "output_width": 7,
+  "processed_locked_test_input_compatible": true,
+  "processed_matrix_shapes": {
+    "test": [
+      2060,
+      40
+    ],
+    "train": [
+      9850,
+      40
+    ],
+    "validation": [
+      2090,
+      40
+    ]
+  },
+  "processed_training_input_compatible": true,
+  "processed_validation_input_compatible": true,
+  "same_seed_identical": true,
+  "total_parameter_count": 1959,
+  "training_performed": false,
+  "weight_parameter_count": 1904,
+  "weight_shapes": {
+    "dense_1": [
+      40,
+      32
+    ],
+    "dense_2": [
+      32,
+      16
+    ],
+    "dense_output": [
+      16,
+      7
+    ]
+  }
+}

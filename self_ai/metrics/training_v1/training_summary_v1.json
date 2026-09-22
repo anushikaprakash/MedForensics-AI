@@ -1,0 +1,41 @@
+{
+  "best_epoch": 252,
+  "candidate_artifact_hashes": {
+    "README.md": "e0222e5f35a29b9804714cae15d6d53bee2609961ad406462cb321c44cd352c9",
+    "model_config.json": "e57eec6a261fb34f6df1b0e6dbd6278793a00ebd0ecd9c13271dcf4a01c9f11b",
+    "training_history.json": "a1eccd498e9d8123ee911875457dfeece60edc7533ac2f346e8fe1b79a7b31dd",
+    "training_manifest.json": "94ce2337b3eef9b04b1b84a0c352c9ac95361d8c5142e4bfbc2c1073bd346e38",
+    "validation_metrics.json": "377272e3459e2264637cdf99a9321de828ad63e87c94578a625e05ae7abfd1c9",
+    "weights.npz": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3"
+  },
+  "candidate_root": "C:\\Users\\Anushika Prakash\\OneDrive\\Documents\\med forensic\\MedForensics-AI\\self_ai\\models\\model_v1_candidate",
+  "epochs_completed": 282,
+  "initial_parameter_hash": "1021d39831e4dcc7d2af1b6bfda2a48855d5aaff429abdf94a218f5242909078",
+  "plots": [
+    "C:\\Users\\Anushika Prakash\\OneDrive\\Documents\\med forensic\\MedForensics-AI\\self_ai\\metrics\\training_v1\\loss_curve.png",
+    "C:\\Users\\Anushika Prakash\\OneDrive\\Documents\\med forensic\\MedForensics-AI\\self_ai\\metrics\\training_v1\\accuracy_curve.png",
+    "C:\\Users\\Anushika Prakash\\OneDrive\\Documents\\med forensic\\MedForensics-AI\\self_ai\\metrics\\training_v1\\validation_macro_f1_curve.png"
+  ],
+  "reproducibility": {
+    "batch_order_identical": true,
+    "best_epoch_identical": true,
+    "epoch_history_identical": true,
+    "final_weights_identical": true,
+    "initial_parameters_identical": true,
+    "stopping_epoch_identical": true,
+    "trained_weights_artifact_hash_identical": true,
+    "training_history_artifact_hash_identical": true,
+    "validation_metrics_artifact_hash_identical": true,
+    "validation_metrics_identical": true,
+    "validation_predictions_identical": true
+  },
+  "status": "PASS",
+  "stopping_epoch": 282,
+  "test_evaluated": false,
+  "trained_parameter_hash": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3",
+  "training_accuracy": 1.0,
+  "training_loss": 5.890820155309138e-05,
+  "validation_accuracy": 1.0,
+  "validation_loss": 6.672033095699426e-05,
+  "validation_macro_f1": 1.0
+}

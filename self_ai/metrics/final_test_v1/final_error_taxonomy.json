@@ -1,0 +1,7 @@
+{
+  "normal_to_suspicious": 0,
+  "overall_error_rate": 0.0,
+  "suspicious_to_normal": 0,
+  "suspicious_to_wrong_suspicious": 0,
+  "total_test_errors": 0
+}

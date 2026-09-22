@@ -1,0 +1,72 @@
+{
+  "provenance_is_model_input": false,
+  "provenance_role": "hard_negative",
+  "subtype_source": "synthetic observable event_action for records explicitly marked hard_negative",
+  "subtypes": [
+    {
+      "correct_normal_count": 26,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 26,
+      "subtype": "alert_validation"
+    },
+    {
+      "correct_normal_count": 23,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 23,
+      "subtype": "bulk_file_change"
+    },
+    {
+      "correct_normal_count": 20,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 20,
+      "subtype": "bulk_record_view"
+    },
+    {
+      "correct_normal_count": 13,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 13,
+      "subtype": "config_change"
+    },
+    {
+      "correct_normal_count": 21,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 21,
+      "subtype": "connection_blocked"
+    },
+    {
+      "correct_normal_count": 24,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 24,
+      "subtype": "login_failed"
+    },
+    {
+      "correct_normal_count": 25,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 25,
+      "subtype": "scheduled_restart"
+    },
+    {
+      "correct_normal_count": 18,
+      "false_positive_count": 0,
+      "false_positive_percentage": 0.0,
+      "most_common_wrong_class": null,
+      "sample_count": 18,
+      "subtype": "service_unavailable"
+    }
+  ],
+  "total_hard_negative_count": 170
+}

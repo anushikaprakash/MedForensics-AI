@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ evidence.evidence_number }} | MedForensics AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div><p class="eyebrow">{{ evidence.evidence_number }}</p><h1>Edit evidence metadata</h1></div>
+    <p>The original file, hash, evidence number, case, and storage metadata cannot be changed.</p>
+</section>
+<section class="form-panel">
+    <div class="locked-fields"><span>Original file</span><strong>{{ evidence.original_filename }}</strong><span>Recorded SHA-256</span><code>{{ evidence.sha256_hash }}</code></div>
+    <form method="post" novalidate>
+        {% include "evidence/_metadata_form.html" %}
+        <div class="form-actions">{{ form.submit(class="button button-primary") }}<a class="button button-secondary" href="{{ url_for('evidence.detail', evidence_id=evidence.id) }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

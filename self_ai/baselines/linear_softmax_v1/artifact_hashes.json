@@ -1,0 +1,10 @@
+{
+  "self_hash": "not stored; avoids circular self-hash",
+  "sha256": {
+    "config.json": "ac1cbaa9636da7b344b30e0c9ff8e8ea166e48272a109b692e9cba6562cb2b14",
+    "training_history.json": "98578737ee36db81aa5ccb3dbef0737397b9db04448f31a6ce8890f7d84ad799",
+    "training_manifest.json": "a38539b5f61fc77d307e2cd0b0449282b9e6e0961d667901e615cee3b65359a4",
+    "validation_metrics.json": "3ef496f3f1f9fc93da0d85c65637294f2e856abf8e12c8f53b10c2bcc3d3d89c",
+    "weights.npz": "173db803a44c59fb6267a458a2a010f3bd63c4b5997e2bf06ef09966dec6ba89"
+  }
+}

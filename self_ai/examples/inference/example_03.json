@@ -1,0 +1,52 @@
+{
+  "demo_theme": "blocked network activity sequence",
+  "event": {
+    "actor": null,
+    "context_scope_id": "SYN-DEMO-003",
+    "description": "Synthetic network connection was blocked.",
+    "device_id": null,
+    "event_action": "connection_blocked",
+    "event_category": "Network",
+    "event_timestamp": "2026-08-19T10:03:00Z",
+    "hostname": "synthetic-host-c",
+    "ip_address": "10.20.0.31",
+    "severity": "High",
+    "source_event_id": "SYN-DEMO-003-E003",
+    "source_system": "Synthetic Firewall",
+    "username": null
+  },
+  "fixture_schema_version": "1.0.0",
+  "prior_events": [
+    {
+      "actor": null,
+      "context_scope_id": "SYN-DEMO-003",
+      "description": "Synthetic network connection was denied.",
+      "device_id": null,
+      "event_action": "connection_denied",
+      "event_category": "Network",
+      "event_timestamp": "2026-08-19T10:01:00Z",
+      "hostname": "synthetic-host-a",
+      "ip_address": "10.20.0.31",
+      "severity": "Medium",
+      "source_event_id": "SYN-DEMO-003-E001",
+      "source_system": "Synthetic Firewall",
+      "username": null
+    },
+    {
+      "actor": null,
+      "context_scope_id": "SYN-DEMO-003",
+      "description": "Synthetic network connection was blocked.",
+      "device_id": null,
+      "event_action": "connection_blocked",
+      "event_category": "Network",
+      "event_timestamp": "2026-08-19T10:02:00Z",
+      "hostname": "synthetic-host-b",
+      "ip_address": "10.20.0.31",
+      "severity": "Medium",
+      "source_event_id": "SYN-DEMO-003-E002",
+      "source_system": "Synthetic Firewall",
+      "username": null
+    }
+  ],
+  "synthetic": true
+}

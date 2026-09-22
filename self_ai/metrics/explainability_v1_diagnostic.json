@@ -1,0 +1,249 @@
+{
+  "bundle_integrity_valid": true,
+  "correct_examples": 6,
+  "corruption_test_results": {
+    "corrupted_architecture_rejected": true,
+    "corrupted_feature_order_rejected": true,
+    "corrupted_feature_schema_rejected": true,
+    "corrupted_label_map_rejected": true,
+    "corrupted_preprocessing_rejected": true,
+    "corrupted_weights_rejected": true,
+    "passed": true,
+    "valid_bundle_accepted": true
+  },
+  "corruption_tests_passed": true,
+  "example_artifact_hashes": {
+    "explanation_01.json": "2b68dca54b48cac333894413301b6e8d2f2a31eed17ef59d80c30ec63d7aa6bf",
+    "explanation_02.json": "95acc8fb9943d126f80bea44078c79cad29dae374508b3fc2173495f7841dc8e",
+    "explanation_03.json": "10fdb91f58981a544302006118ac81ca72aa17ce8cc3d09e1ba529a936863140",
+    "explanation_04.json": "3c4c3ad88c52b278498a891f6615620adeec3d45f6795735d77c701cd644110f",
+    "explanation_05.json": "55891c1362db546392a09846557d2627af9ab01037661e6d5275e6e35e50eac2",
+    "explanation_06.json": "709f6b21e449b21a71fda07c5d25841735ca87a579e5ca8a49047920f2a44367"
+  },
+  "explanation_config_hash": "3a0b28f9631cb6371b1f0fb1e82ee49c239af4f5f013ac6d05c28e1314676c60",
+  "explanation_version": "1.0.0-input-logit-attribution",
+  "gradient_x_input_finite": true,
+  "incorrect_examples": 0,
+  "inputs_unchanged": true,
+  "manual_attribution_verification": {
+    "actual_gradient": [
+      0.5,
+      -2.0
+    ],
+    "actual_gradient_x_input": [
+      1.0,
+      6.0
+    ],
+    "actual_occlusion_effect": 1.0,
+    "expected_gradient": [
+      0.5,
+      -2.0
+    ],
+    "expected_gradient_x_input": [
+      1.0,
+      6.0
+    ],
+    "expected_occlusion_effect": 1.0,
+    "input": [
+      2.0,
+      -3.0
+    ],
+    "occlusion_ablated_score": 6.1,
+    "occlusion_original_score": 7.1,
+    "passed": true
+  },
+  "mean_stability_jaccard": 1.0,
+  "mean_top_k_jaccard": 0.7936507936507936,
+  "mean_top_k_overlap": 4.333333333333333,
+  "median_stability_jaccard": 1.0,
+  "median_top_k_jaccard": 0.8333333333333333,
+  "median_top_k_overlap": 4.5,
+  "model_weight_hash": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+  "occlusion_finite": true,
+  "parameter_updates_performed": false,
+  "parameters_unchanged": true,
+  "selection_rule": {
+    "deduplicate_examples": true,
+    "highest_score_correct": 3,
+    "highest_score_incorrect": 3,
+    "lowest_score_correct": 3,
+    "lowest_score_incorrect": 3,
+    "stable_tie_breaker": "validation_matrix_index"
+  },
+  "stability_epsilon": 1e-06,
+  "stability_results": [
+    {
+      "binary_or_one_hot_perturbed": false,
+      "continuous_features_only": true,
+      "epsilon": 1e-06,
+      "jaccard_similarity": 1.0,
+      "original_top_entities": [
+        "scheduled_authorized_context",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "ip_address_present"
+      ],
+      "overlap_count": 5,
+      "overlapping_entities": [
+        "group:severity",
+        "hostname_present",
+        "ip_address_present",
+        "ip_is_private",
+        "scheduled_authorized_context"
+      ],
+      "perturbed_top_entities": [
+        "scheduled_authorized_context",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "ip_address_present"
+      ]
+    },
+    {
+      "binary_or_one_hot_perturbed": false,
+      "continuous_features_only": true,
+      "epsilon": 1e-06,
+      "jaccard_similarity": 1.0,
+      "original_top_entities": [
+        "scheduled_authorized_context",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "distinct_hostnames_same_ip_10m"
+      ],
+      "overlap_count": 5,
+      "overlapping_entities": [
+        "distinct_hostnames_same_ip_10m",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "scheduled_authorized_context"
+      ],
+      "perturbed_top_entities": [
+        "scheduled_authorized_context",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "distinct_hostnames_same_ip_10m"
+      ]
+    },
+    {
+      "binary_or_one_hot_perturbed": false,
+      "continuous_features_only": true,
+      "epsilon": 1e-06,
+      "jaccard_similarity": 1.0,
+      "original_top_entities": [
+        "scheduled_authorized_context",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "ip_address_present"
+      ],
+      "overlap_count": 5,
+      "overlapping_entities": [
+        "group:severity",
+        "hostname_present",
+        "ip_address_present",
+        "ip_is_private",
+        "scheduled_authorized_context"
+      ],
+      "perturbed_top_entities": [
+        "scheduled_authorized_context",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "ip_address_present"
+      ]
+    },
+    {
+      "binary_or_one_hot_perturbed": false,
+      "continuous_features_only": true,
+      "epsilon": 1e-06,
+      "jaccard_similarity": 1.0,
+      "original_top_entities": [
+        "scheduled_authorized_context",
+        "authentication_failure_indicator",
+        "hostname_present",
+        "group:severity",
+        "ip_address_present"
+      ],
+      "overlap_count": 5,
+      "overlapping_entities": [
+        "authentication_failure_indicator",
+        "group:severity",
+        "hostname_present",
+        "ip_address_present",
+        "scheduled_authorized_context"
+      ],
+      "perturbed_top_entities": [
+        "scheduled_authorized_context",
+        "authentication_failure_indicator",
+        "hostname_present",
+        "group:severity",
+        "ip_address_present"
+      ]
+    },
+    {
+      "binary_or_one_hot_perturbed": false,
+      "continuous_features_only": true,
+      "epsilon": 1e-06,
+      "jaccard_similarity": 1.0,
+      "original_top_entities": [
+        "group:severity",
+        "ip_is_private",
+        "hostname_present",
+        "device_id_present",
+        "username_present"
+      ],
+      "overlap_count": 5,
+      "overlapping_entities": [
+        "device_id_present",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "username_present"
+      ],
+      "perturbed_top_entities": [
+        "group:severity",
+        "ip_is_private",
+        "hostname_present",
+        "device_id_present",
+        "username_present"
+      ]
+    },
+    {
+      "binary_or_one_hot_perturbed": false,
+      "continuous_features_only": true,
+      "epsilon": 1e-06,
+      "jaccard_similarity": 1.0,
+      "original_top_entities": [
+        "scheduled_authorized_context",
+        "hostname_present",
+        "authentication_failure_indicator",
+        "group:severity",
+        "ip_address_present"
+      ],
+      "overlap_count": 5,
+      "overlapping_entities": [
+        "authentication_failure_indicator",
+        "group:severity",
+        "hostname_present",
+        "ip_address_present",
+        "scheduled_authorized_context"
+      ],
+      "perturbed_top_entities": [
+        "scheduled_authorized_context",
+        "hostname_present",
+        "authentication_failure_indicator",
+        "group:severity",
+        "ip_address_present"
+      ]
+    }
+  ],
+  "test_evaluated": false,
+  "test_explanations_generated": false,
+  "test_predictions_generated": false,
+  "training_performed": false,
+  "validation_examples_analyzed": 6
+}

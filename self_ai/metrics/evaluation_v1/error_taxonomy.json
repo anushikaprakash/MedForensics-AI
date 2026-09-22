@@ -1,0 +1,101 @@
+{
+  "false_negatives": [
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "most_common_wrong_class": null,
+      "predicted_normal_count": 0
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "most_common_wrong_class": null,
+      "predicted_normal_count": 0
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "most_common_wrong_class": null,
+      "predicted_normal_count": 0
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "most_common_wrong_class": null,
+      "predicted_normal_count": 0
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "most_common_wrong_class": null,
+      "predicted_normal_count": 0
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "most_common_wrong_class": null,
+      "predicted_normal_count": 0
+    }
+  ],
+  "false_positives": {
+    "false_positive_rate_among_normal": 0.0,
+    "most_frequent_suspicious_false_alarm": null,
+    "normal_sample_count": 405,
+    "normal_to_suspicious_count": 0,
+    "per_suspicious_class": [
+      {
+        "count": 0,
+        "percentage_of_normal": 0.0,
+        "predicted_class": "AUTHENTICATION_ANOMALY",
+        "predicted_class_id": 1
+      },
+      {
+        "count": 0,
+        "percentage_of_normal": 0.0,
+        "predicted_class": "NETWORK_ANOMALY",
+        "predicted_class_id": 2
+      },
+      {
+        "count": 0,
+        "percentage_of_normal": 0.0,
+        "predicted_class": "SUSPICIOUS_EHR_ACCESS",
+        "predicted_class_id": 3
+      },
+      {
+        "count": 0,
+        "percentage_of_normal": 0.0,
+        "predicted_class": "FILE_RANSOMWARE_ACTIVITY",
+        "predicted_class_id": 4
+      },
+      {
+        "count": 0,
+        "percentage_of_normal": 0.0,
+        "predicted_class": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+        "predicted_class_id": 5
+      },
+      {
+        "count": 0,
+        "percentage_of_normal": 0.0,
+        "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+        "predicted_class_id": 6
+      }
+    ]
+  },
+  "normal_to_suspicious": 0,
+  "overall_error_rate": 0.0,
+  "suspicious_to_normal": 0,
+  "suspicious_to_wrong_suspicious": 0,
+  "total_validation_errors": 0
+}

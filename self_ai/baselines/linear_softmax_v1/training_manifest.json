@@ -1,0 +1,210 @@
+{
+  "Matplotlib_version": "3.11.1",
+  "NumPy_version": "2.5.1",
+  "Python_version": "3.14.4",
+  "baseline_name": "linear_softmax",
+  "baseline_version": "1.0.0",
+  "bias_initialization": "zeros",
+  "dataset_version": "1.0.0",
+  "early_stopping_enabled": false,
+  "early_stopping_patience": null,
+  "epochs_completed": 250,
+  "epochs_requested": 250,
+  "external_AI_used": false,
+  "external_dataset_used": false,
+  "feature_order_version": "1.0.0",
+  "feature_schema_version": "1.0.0",
+  "generated_at_utc": "2026-08-16T16:10:46.010819+00:00",
+  "gradient_check": {
+    "epsilon": 1e-05,
+    "maximum_absolute_error": 1.4656331703832848e-11,
+    "maximum_relative_error": 1.8134921054393342e-10,
+    "parameters_checked": 12,
+    "passed": true,
+    "tolerance": 1e-07
+  },
+  "input_features": 40,
+  "label_map_version": "1.0.0",
+  "learning_rate": 0.1,
+  "output_classes": 7,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "pretrained_model_used": false,
+  "pretrained_weights_used": false,
+  "processed_artifact_hashes": {
+    "feature_order_v1.json": "b5f05840c2451ebb83a5faebc080a930119249b8c7da907b795f804892e01a89",
+    "preprocessing_state_v1.json": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+    "test_matrix_v1.npz": "d323ab8861d6fb226f090ab0f0a0af585b04a8ef6199de0e19948ef4afe93524",
+    "train_matrix_v1.npz": "7341b1ae7e030ff7f5eab4320ba62de9b2f5e7398d4b1bc4d97b6e61a4aec933",
+    "validation_matrix_v1.npz": "bc4e30a601e64939ed33b06343ae622c647f96057651507599319c5a25a58835"
+  },
+  "processed_dataset_manifest_hash": "8175c73eae197d63ac940102015df978ec74f2b6ae37ea2a0c4bf7390536e601",
+  "random_seed": 260816,
+  "reproducibility": {
+    "biases_identical": true,
+    "first_weights_hash": "173db803a44c59fb6267a458a2a010f3bd63c4b5997e2bf06ef09966dec6ba89",
+    "second_weights_hash": "173db803a44c59fb6267a458a2a010f3bd63c4b5997e2bf06ef09966dec6ba89",
+    "training_history_hash_identical": true,
+    "training_history_identical": true,
+    "validation_metrics_hash_identical": true,
+    "validation_metrics_identical": true,
+    "validation_predictions_identical": true,
+    "weights_artifact_hash_identical": true,
+    "weights_identical": true
+  },
+  "source_code_revision": "unavailable; workspace is not a Git worktree",
+  "test_evaluated": false,
+  "test_labels_read": false,
+  "train_sample_count": 9850,
+  "training_loss_final": 0.22859604446190604,
+  "validation_loss_best": 0.23306072874419573,
+  "validation_metrics": {
+    "accuracy": 0.9904306220095693,
+    "confusion_matrix": [
+      [
+        385,
+        7,
+        0,
+        0,
+        0,
+        0,
+        13
+      ],
+      [
+        0,
+        275,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        275,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        265,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        300,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        275,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        295
+      ]
+    ],
+    "confusion_matrix_convention": "rows=true labels; columns=predicted labels",
+    "macro_f1": 0.9915081924347915,
+    "macro_precision": 0.9904242161081067,
+    "macro_recall": 0.9929453262786596,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "NORMAL",
+        "f1": 0.9746835443037974,
+        "false_negative_rate": 0.04938271604938271,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.9506172839506173,
+        "support": 405
+      },
+      {
+        "class_id": 1,
+        "class_name": "AUTHENTICATION_ANOMALY",
+        "f1": 0.9874326750448834,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.003856749311294766,
+        "precision": 0.975177304964539,
+        "recall": 1.0,
+        "support": 275
+      },
+      {
+        "class_id": 2,
+        "class_name": "NETWORK_ANOMALY",
+        "f1": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 275
+      },
+      {
+        "class_id": 3,
+        "class_name": "SUSPICIOUS_EHR_ACCESS",
+        "f1": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 265
+      },
+      {
+        "class_id": 4,
+        "class_name": "FILE_RANSOMWARE_ACTIVITY",
+        "f1": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 300
+      },
+      {
+        "class_id": 5,
+        "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+        "f1": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 275
+      },
+      {
+        "class_id": 6,
+        "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+        "f1": 0.9784411276948589,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0072423398328690805,
+        "precision": 0.9577922077922078,
+        "recall": 1.0,
+        "support": 295
+      }
+    ],
+    "weighted_f1": 0.9903975855264903,
+    "zero_division_policy": "return 0.0 and record the affected class/metric",
+    "zero_divisions": []
+  },
+  "validation_sample_count": 2090,
+  "weight_initialization": "NumPy default_rng(seed).normal(mean=0, standard_deviation=0.01)",
+  "weight_origin": "randomly initialized locally"
+}

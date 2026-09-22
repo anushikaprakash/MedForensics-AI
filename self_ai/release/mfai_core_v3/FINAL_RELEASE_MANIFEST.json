@@ -1,0 +1,30 @@
+{
+  "files": {
+    "EVALUATION_PROTOCOL.json": "19dca974e9f20a22f90c14880900234f207bc43ff0a86e368a87dc1b9dc60c4e",
+    "FINAL_MODEL_CARD.md": "443a90eaccb5fc7604ff04fcf4b9a33e4967fa046b44957d6acf63d3374dfe98",
+    "FINAL_RELEASE_FREEZE.json": "c6f2705f72133160f4f968f2ccc82bf9fa9fb41b8e8de40d47e8b6967fcddf6d",
+    "LOCKED_TEST_FINAL_REPORT.json": "79104ea93c02e9a5f41ad3e288c330c3611bdeb4aa88d94e9b9f3975ecfd8539",
+    "MODEL_BUNDLE_MANIFEST.json": "b2343213ecf588a5df2a58161eb2ef2e64bbcd8cc8943963035796d3fbd2cfc1",
+    "MODEL_CARD.md": "1c226f444ff02789b201886ba284d7226fb7de8846e4d16971c44acfec2d933d",
+    "architecture.json": "4aa6f5406fcd02a0b943931e6a5e377c9f0463d48634b883a52d8903d2da95d7",
+    "calibration_v3.json": "804fbc0f9750db1453a58590d42fcbdfc8cda08a2c9028dd9fbc173c610c6f31",
+    "candidate_comparison.json": "2d80d24875aafc81828ecdec203c76a0fdc5164400082622a2ac136bcffd372c",
+    "confidence_policy_v3.json": "b147d78e7af383c209ee09497792996829c05593a74a9389499bd49a15f3f18b",
+    "feature_contract_v3.json": "93ceaac38cd5878442446ea12aeb6fa6b0a07535443730887562b14fbb271b88",
+    "label_map_v3.json": "43c3114874675cee9be2750021c23d8c493998eacea6912db84eeb58554c5fba",
+    "preprocessing_v3.json": "ae8a9119c164bd7986c8180e0a06231dc91982e88ebab2e5a54928bbf31b9128",
+    "robustness_metrics.json": "b9d0df20d18c8d91594579b357f6587d1e42d73837ae2c1936182e33ca18802a",
+    "selected_configuration.json": "654322e8d496479d8f84d8010c9419e5194ca83c7b7f45f28b12137709810dd2",
+    "training_config.json": "ffe044dd2abc3fcc0ad86992fd1aa4a12a94477d93d85749dc714de5fa2d5fed",
+    "validation_metrics.json": "e099f7915b2118e7228ab67595ee4f0b1d0018c3d08fd7e5340eb9d0f78cae46",
+    "weights.json": "d1afae10c75f7880cdeb8cb8c2de91485b2391adfdadb8fe2133b46d1c0c544a"
+  },
+  "locked_test": {
+    "access_count": 1,
+    "evaluation_count": 1,
+    "post_test_tuning": "NONE",
+    "report_sha256": "79104ea93c02e9a5f41ad3e288c330c3611bdeb4aa88d94e9b9f3975ecfd8539"
+  },
+  "model_identity_sha256": "e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7",
+  "release": "MFAI-Core v3.0.0 final research build"
+}

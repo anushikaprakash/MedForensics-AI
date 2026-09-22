@@ -1,0 +1,154 @@
+{
+  "anomaly_families": {
+    "AUTHENTICATION_ANOMALY": [
+      "repeated-login-failures",
+      "failure-then-success",
+      "account-spread",
+      "new-source-context",
+      "service-identity-misuse",
+      "privileged-context",
+      "one-source-many-identities",
+      "one-identity-many-sources"
+    ],
+    "FILE_RANSOMWARE_ACTIVITY": [
+      "rapid-file-writes",
+      "extension-change-burst",
+      "rename-volume",
+      "directory-spread",
+      "archive-access-sequence",
+      "backup-store-access",
+      "workstation-file-burst",
+      "file-and-service-impact"
+    ],
+    "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": [
+      "unexpected-setting-change",
+      "new-management-source",
+      "outside-service-window",
+      "repeated-setting-updates",
+      "gateway-setting-change",
+      "firmware-sequence",
+      "parameter-change-sequence",
+      "post-login-setting-change"
+    ],
+    "NETWORK_ANOMALY": [
+      "connection-sweep",
+      "denied-connection-burst",
+      "unusual-service-port",
+      "unexpected-endpoint-pair",
+      "periodic-connection-pattern",
+      "dns-volume-pattern",
+      "segment-boundary-access",
+      "outbound-volume-pattern",
+      "allowed-after-denials",
+      "distributed-connection-attempts"
+    ],
+    "SUSPICIOUS_EHR_ACCESS": [
+      "record-volume-spike",
+      "role-context-mismatch",
+      "cross-department-access",
+      "after-hours-record-activity",
+      "broad-record-enumeration",
+      "rapid-record-sequence",
+      "unrelated-record-groups",
+      "export-like-record-activity"
+    ],
+    "SYSTEM_AVAILABILITY_INCIDENT": [
+      "service-unavailable",
+      "application-failure",
+      "resource-pressure",
+      "unexpected-restart",
+      "crash-recovery-cycle",
+      "dependency-loss",
+      "database-unavailable",
+      "gateway-unavailable"
+    ]
+  },
+  "dataset_version": "3.0.0",
+  "generator_version": "meridian-dataset-lab-3.0.0",
+  "hospital_catalog": {
+    "clinical_control": false,
+    "departments": [
+      "Emergency",
+      "ICU",
+      "General Ward",
+      "Pharmacy",
+      "Radiology",
+      "Laboratory",
+      "Administration",
+      "Billing",
+      "Records Department",
+      "IT / SOC",
+      "Biomedical Engineering"
+    ],
+    "devices": [
+      "infusion-pump-simulator",
+      "bedside-monitor-simulator",
+      "ventilator-simulator",
+      "imaging-workstation-simulator"
+    ],
+    "name": "Meridian Care Hospital Digital Twin",
+    "roles": [
+      "doctor",
+      "nurse",
+      "pharmacist",
+      "laboratory staff",
+      "radiology staff",
+      "administrator",
+      "billing staff",
+      "records staff",
+      "IT staff",
+      "security analyst",
+      "biomedical engineer",
+      "service account"
+    ],
+    "synthetic_only": true,
+    "systems": [
+      "identity-service",
+      "ehr-service",
+      "file-service",
+      "app-service",
+      "pharmacy-service",
+      "laboratory-service",
+      "edge-firewall",
+      "device-gateway",
+      "workstation-fleet",
+      "backup-service",
+      "availability-monitor"
+    ]
+  },
+  "master_seed": 421337,
+  "no_training": true,
+  "normal_families": [
+    "routine-shift",
+    "password-correction",
+    "authorized-ehr-batch",
+    "scheduled-backup",
+    "approved-monitoring",
+    "software-rollout",
+    "biomedical-maintenance",
+    "planned-service-window",
+    "night-clinical-shift",
+    "emergency-volume-surge",
+    "ambiguous-single-observation",
+    "conflicting-context-explained"
+  ],
+  "partition_plan": {
+    "locked_test": {
+      "anomaly_groups_per_class": 3,
+      "normal_groups": 6
+    },
+    "robustness": {
+      "anomaly_groups_per_class": 2,
+      "normal_groups": 4
+    },
+    "train": {
+      "anomaly_groups_per_class": 15,
+      "normal_groups": 31
+    },
+    "validation": {
+      "anomaly_groups_per_class": 4,
+      "normal_groups": 8
+    }
+  },
+  "run_size": 200
+}

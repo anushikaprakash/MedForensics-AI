@@ -1,0 +1,30 @@
+{
+  "all_candidates_started_from_random_weights": true,
+  "architecture": [
+    40,
+    24,
+    12,
+    7
+  ],
+  "batch_size": 64,
+  "best_epoch": 252,
+  "candidate_config_hash": "c0fb4e74b0365b0affc6c9fe7d42ca2aa36bb62cc97405a7b312da82d9a25284",
+  "epochs_completed": 282,
+  "external_AI_used": false,
+  "external_dataset_used": false,
+  "initial_parameter_content_hash": "9c6e61439bb8c3d6e26230856b58935a0b73fd4d029aee580b613ab7c77c33e3",
+  "initialization_seed": 260816,
+  "learning_rate": 0.05,
+  "our_training_engine_used": true,
+  "phase11_experiment_config_hash": "4bd54179dfe2c032de59bddb62280d45e444adf1dda0512d4dc04f2cb585b5a3",
+  "pretrained_model_used": false,
+  "pretrained_weights_used": false,
+  "shuffle_seed": 260816,
+  "source_candidate_id": "A4",
+  "stopping_epoch": 282,
+  "test_evaluated": false,
+  "total_parameters": 1375,
+  "trained_parameter_content_hash": "11df37829501b5e933bbe9822974a5ca61fe21da716845d21f4e08bcb295d44a",
+  "training_phase": 11,
+  "weight_file_hash": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4"
+}

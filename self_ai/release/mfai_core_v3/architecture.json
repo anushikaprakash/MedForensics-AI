@@ -1,0 +1,11 @@
+{
+  "activation": "ReLU hidden / softmax output",
+  "architecture": [
+    41,
+    32,
+    16,
+    8,
+    7
+  ],
+  "parameter_count": 2071
+}

@@ -1,0 +1,253 @@
+{
+  "all_candidates_started_from_random_weights": true,
+  "automated_hyperparameter_search_used": false,
+  "candidate_ids": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+  ],
+  "candidate_summaries": [
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "batch_size": 64,
+      "best_epoch": 252,
+      "candidate_id": "A0",
+      "epochs_completed": 282,
+      "initial_parameter_content_hash": "1021d39831e4dcc7d2af1b6bfda2a48855d5aaff429abdf94a218f5242909078",
+      "learning_rate": 0.05,
+      "total_parameters": 1959,
+      "trained_parameter_content_hash": "2b01cf52696801d5e87f652e4e83eb79716594b98be6c716136477b4488c9848",
+      "validation_accuracy": 1.0,
+      "validation_loss": 6.672033095699426e-05,
+      "validation_macro_f1": 1.0,
+      "weight_file_hash": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3"
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "batch_size": 64,
+      "best_epoch": 299,
+      "candidate_id": "A1",
+      "epochs_completed": 300,
+      "initial_parameter_content_hash": "ac1576b5be5f3b02397ac048746acc88e17a66fb3cac371833dffc1d7236ef67",
+      "learning_rate": 0.01,
+      "total_parameters": 1959,
+      "trained_parameter_content_hash": "d530f0f69be1688bcf291c6b863b7404278c0889df8b8e45c4479e03bc5b36a5",
+      "validation_accuracy": 1.0,
+      "validation_loss": 0.00036576388757537237,
+      "validation_macro_f1": 1.0,
+      "weight_file_hash": "0d0bf215ecb34da978d90be0becdcd6539b8a93119dff3ca03bf6d561eb21d4a"
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "batch_size": 64,
+      "best_epoch": 182,
+      "candidate_id": "A2",
+      "epochs_completed": 212,
+      "initial_parameter_content_hash": "ac1576b5be5f3b02397ac048746acc88e17a66fb3cac371833dffc1d7236ef67",
+      "learning_rate": 0.1,
+      "total_parameters": 1959,
+      "trained_parameter_content_hash": "514c57ef333298a38af4d746da7b9f0ee050b877b44af97fb245f756b81e9ea7",
+      "validation_accuracy": 1.0,
+      "validation_loss": 4.367027966918377e-05,
+      "validation_macro_f1": 1.0,
+      "weight_file_hash": "329d3ffc349b2d529fc0e66d6c7a95cd9663e53effd94fed4918f40f43c4db67"
+    },
+    {
+      "architecture": [
+        40,
+        48,
+        24,
+        7
+      ],
+      "batch_size": 64,
+      "best_epoch": 250,
+      "candidate_id": "A3",
+      "epochs_completed": 280,
+      "initial_parameter_content_hash": "a6de493395fa1e272770569663602d6985f1abe5cddbb04a93a6d5e752514a32",
+      "learning_rate": 0.05,
+      "total_parameters": 3319,
+      "trained_parameter_content_hash": "35b19f79da791b95166a1cb7d03ab31ecf23b710bf60997bb1ce8ececfaec95b",
+      "validation_accuracy": 1.0,
+      "validation_loss": 7.02461459218323e-05,
+      "validation_macro_f1": 1.0,
+      "weight_file_hash": "cf2a25d49946e88c0fb57c4a3f22303f135d2317603497c662cb0d6b29315e44"
+    },
+    {
+      "architecture": [
+        40,
+        24,
+        12,
+        7
+      ],
+      "batch_size": 64,
+      "best_epoch": 252,
+      "candidate_id": "A4",
+      "epochs_completed": 282,
+      "initial_parameter_content_hash": "9c6e61439bb8c3d6e26230856b58935a0b73fd4d029aee580b613ab7c77c33e3",
+      "learning_rate": 0.05,
+      "total_parameters": 1375,
+      "trained_parameter_content_hash": "11df37829501b5e933bbe9822974a5ca61fe21da716845d21f4e08bcb295d44a",
+      "validation_accuracy": 1.0,
+      "validation_loss": 6.67682270771508e-05,
+      "validation_macro_f1": 1.0,
+      "weight_file_hash": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4"
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "batch_size": 32,
+      "best_epoch": 158,
+      "candidate_id": "A5",
+      "epochs_completed": 188,
+      "initial_parameter_content_hash": "ac1576b5be5f3b02397ac048746acc88e17a66fb3cac371833dffc1d7236ef67",
+      "learning_rate": 0.05,
+      "total_parameters": 1959,
+      "trained_parameter_content_hash": "5169f80330da9c6614b98abdaac705a65c201e61095121592c438c0b08cf5366",
+      "validation_accuracy": 1.0,
+      "validation_loss": 5.1269216014596306e-05,
+      "validation_macro_f1": 1.0,
+      "weight_file_hash": "b69f43f758b52a8be9056fa919a731a556762f5317c3953d6f2a9ede05648f9b"
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "batch_size": 128,
+      "best_epoch": 299,
+      "candidate_id": "A6",
+      "epochs_completed": 300,
+      "initial_parameter_content_hash": "ac1576b5be5f3b02397ac048746acc88e17a66fb3cac371833dffc1d7236ef67",
+      "learning_rate": 0.05,
+      "total_parameters": 1959,
+      "trained_parameter_content_hash": "d5742896df9fb666cd681c9b2e0857cf60b56b0b85408b70ad96b0dbf2dd4284",
+      "validation_accuracy": 1.0,
+      "validation_loss": 0.00012312829511758653,
+      "validation_macro_f1": 1.0,
+      "weight_file_hash": "94d65b52b8cc6a4ddf0e0880061f4fa6498fc425ea7d0e62489059b62614b344"
+    }
+  ],
+  "dataset_version": "1.0.0",
+  "date": "2026-08-18",
+  "experiment_version": "1.0.0",
+  "external_AI_used": false,
+  "external_dataset_used": false,
+  "feature_order_hash": "b5f05840c2451ebb83a5faebc080a930119249b8c7da907b795f804892e01a89",
+  "feature_schema_version": "1.0.0",
+  "label_map_version": "1.0.0",
+  "new_candidate_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+  ],
+  "our_training_engine_used": true,
+  "phase10_gate_passed": true,
+  "plot_hashes": {
+    "parameter_count_vs_macro_f1.png": "b20005d659a43bad08e50da5da031051714b8762e41d3d008f50606ce711fc9e",
+    "per_class_f1_comparison.png": "48829fa84ca031e275476cad8352b25af8bed3046311fa87e89b7c49273c4c7e",
+    "validation_accuracy_by_candidate.png": "bfb5357d8ed29644e352792eabd9f7e49d18f5ee06c35a9cbd422dccbc2887e6",
+    "validation_loss_by_candidate.png": "236fb0cd13550cf187ffedc6e7eaec2eb075e13a730a47bdc9d3ea27dbbdb396",
+    "validation_macro_f1_by_candidate.png": "1c40e4501c433c1cc3ff9ac68a05700184865dc5495e9697a93076667b89aa59"
+  },
+  "predeclared_candidate_config_hash": "4bd54179dfe2c032de59bddb62280d45e444adf1dda0512d4dc04f2cb585b5a3",
+  "preprocessing_state_hash": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+  "pretrained_model_used": false,
+  "pretrained_weights_used": false,
+  "promotion": {
+    "artifact_hashes": {
+      "README.md": "4d94d63118d5995d09842d21b5d3451644b46b90ab6618923a05f21aaa929910",
+      "model_config.json": "9592a9ee90bf6f9c8ab14c27539a6d463b6dc34d28d9100ae0262f6986fe1314",
+      "selection_manifest.json": "76cfa4ad2db922f5c580b1c933cb42ed7b0501e37ea956107d269875790e7eab",
+      "training_history.json": "b2638f9b5c5917a9d2bf32cc1c5f2430f0031000d643196c1feaafa2d49ce2f5",
+      "training_manifest.json": "ee271db9afd4c21dc65693bc36eb1595aef869257b16da8651aae9120ff35742",
+      "validation_metrics.json": "c782598ef75037ab241e7b843fd489366abe0f0e6e1b053827774bf04bd1954d",
+      "weights.npz": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4"
+    },
+    "root": "C:\\Users\\Anushika Prakash\\OneDrive\\Documents\\med forensic\\MedForensics-AI\\self_ai\\models\\model_v1_optimized_candidate",
+    "selection_manifest_hash": "76cfa4ad2db922f5c580b1c933cb42ed7b0501e37ea956107d269875790e7eab",
+    "training_manifest_hash": "ee271db9afd4c21dc65693bc36eb1595aef869257b16da8651aae9120ff35742",
+    "weight_hash": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4"
+  },
+  "real_patient_data_used": false,
+  "reference_modified": false,
+  "reference_weight_hash_after": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3",
+  "reference_weight_hash_before": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3",
+  "report_hash": "79f764e074ff3f96621e76a8299d7ed4fbb55d0c1e02817fb4999a304b7d3dc9",
+  "selected_candidate_id": "A4",
+  "selected_reproducibility": {
+    "artifact_hashes_identical": true,
+    "best_epoch_identical": true,
+    "passed": true,
+    "primary_core_hash": "8519bf12fa50a8845c69867e80e98d5ff21193f29ce198570bb4c0e6cda9f5b2",
+    "repeated_core_hash": "8519bf12fa50a8845c69867e80e98d5ff21193f29ce198570bb4c0e6cda9f5b2",
+    "stopping_epoch_identical": true,
+    "training_history_identical": true,
+    "validation_metrics_identical": true,
+    "validation_predictions_identical": true,
+    "weights_identical": true
+  },
+  "selection_decision": {
+    "maximum_validation_macro_f1": 1.0,
+    "practical_f1_tolerance": 0.002,
+    "practically_equivalent_candidate_ids": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "rule_applied": "highest validation macro F1; candidates within practical tolerance are equivalent; then fewest parameters; then lower validation loss; then stable candidate ID",
+    "selected_candidate_id": "A4",
+    "selected_total_parameters": 1375,
+    "selected_using_validation_only": true,
+    "selected_validation_loss": 6.67682270771508e-05,
+    "selected_validation_macro_f1": 1.0,
+    "test_evaluated": false
+  },
+  "selection_policy": {
+    "accuracy_only_selection_prohibited": true,
+    "complexity_rule": "Within the practically equivalent pool, choose the candidate with the fewest total parameters.",
+    "confidence_only_selection_prohibited": true,
+    "final_tie_breaker": "lexicographically lowest stable candidate ID",
+    "practical_equivalence_rule": "Candidates within 0.002 of the highest validation macro F1 are treated as practically equivalent.",
+    "practical_f1_tolerance": 0.002,
+    "primary_direction": "higher_is_better",
+    "primary_metric": "validation_macro_f1",
+    "test_metric_in_selection": false,
+    "tie_breaker_direction": "lower_is_better",
+    "tie_breaker_metric": "validation_loss"
+  },
+  "test_evaluated": false,
+  "train_hash": "7341b1ae7e030ff7f5eab4320ba62de9b2f5e7398d4b1bc4d97b6e61a4aec933",
+  "validation_hash": "bc4e30a601e64939ed33b06343ae622c647f96057651507599319c5a25a58835"
+}

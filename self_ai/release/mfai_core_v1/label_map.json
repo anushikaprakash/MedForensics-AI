@@ -1,0 +1,14 @@
+{
+  "schema_name": "MFAI-Core Event Classifier Label Map",
+  "schema_version": "1.0.0",
+  "task": "single_normalized_event_classification",
+  "labels": [
+    {"id": 0, "name": "NORMAL", "description": "Routine or benign event without event-level evidence meeting an anomaly category."},
+    {"id": 1, "name": "AUTHENTICATION_ANOMALY", "description": "Abnormal authentication event participating in repeated failure, suspicious success, or unauthorized-access behavior."},
+    {"id": 2, "name": "NETWORK_ANOMALY", "description": "Abnormal network event participating in blocked-volume, scan-like, or unusual connection behavior."},
+    {"id": 3, "name": "SUSPICIOUS_EHR_ACCESS", "description": "EHR access event showing controlled synthetic abnormal, high-volume, or after-hours access behavior."},
+    {"id": 4, "name": "FILE_RANSOMWARE_ACTIVITY", "description": "File or malware event showing rapid encryption-like, rename, extension-change, or ransom-note behavior."},
+    {"id": 5, "name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY", "description": "Medical-device event showing an unauthorized or suspicious configuration, firmware, calibration, mode, or access-control change."},
+    {"id": 6, "name": "SYSTEM_AVAILABILITY_INCIDENT", "description": "Event reporting an unscheduled service stop, unavailability, offline state, connection loss, or device disconnection."}
+  ]
+}

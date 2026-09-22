@@ -1,0 +1,71 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest_temp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.json
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+*.local
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+!sample_data/**/*.log
+*.tmp
+*.temp
+tmp/
+
+# Local runtime data
+instance/
+uploads/
+outputs/
+!instance/
+instance/*
+!instance/.gitkeep
+!uploads/
+uploads/*
+!uploads/.gitkeep
+
+# Generated reports; retain directory documentation if added later
+reports/*
+!reports/.gitkeep
+generated_reports/
+backups/
+research_data/
+investigation_packages/
+forensic_workspaces/
+# Workstation-installed forensic binaries/images are never web-deployment inputs.
+tools/forensic_runtime/
+forensic_worker_handoffs/
+*.db
+*.sqlite
+*.sqlite3

@@ -1,0 +1,4 @@
+# Main app and Meridian runtime, plus the supported shared limiter backend.
+-r requirements.txt
+Flask-Limiter[redis]>=4.1,<5
+psycopg[binary]>=3.2,<4

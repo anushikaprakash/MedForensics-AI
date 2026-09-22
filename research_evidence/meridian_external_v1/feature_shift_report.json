@@ -1,0 +1,10 @@
+{
+  "evaluated_vectors": 985,
+  "features_outside_training_range": {
+    "ehr_access_events_same_identity_10m": 56,
+    "same_identity_auth_failures_15m": 28,
+    "same_source_system_events_10m": 544
+  },
+  "out_of_range_rate": 0.015939086294416243,
+  "out_of_range_values": 628
+}

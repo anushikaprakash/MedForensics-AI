@@ -1,0 +1,69 @@
+{
+  "evaluation_config_name": "MFAI-Core Phase 10 Validation Evaluation Configuration",
+  "evaluation_config_version": "1.0.0",
+  "evaluation_version": "1.0.0",
+  "candidate_version": "1.0.0-phase9-candidate",
+  "evaluation_partitions": [
+    "train",
+    "validation"
+  ],
+  "primary_partition": "validation",
+  "confidence_bin_edges": [
+    0.0,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "confidence_bin_policy": "left-inclusive/right-exclusive except final bin includes 1.0",
+  "high_confidence_error_count": 10,
+  "low_confidence_correct_count": 10,
+  "representative_error_count": 10,
+  "low_margin_threshold": 0.1,
+  "metric_tolerance": 1e-12,
+  "essentially_unchanged_f1_tolerance": 0.005,
+  "minimum_subgroup_sample_count": 30,
+  "operational_subgroups": [
+    {
+      "feature": "after_hours",
+      "zero_name": "normal_hours",
+      "one_name": "after_hours"
+    },
+    {
+      "feature": "weekend",
+      "zero_name": "weekday",
+      "one_name": "weekend"
+    },
+    {
+      "feature": "ip_is_private",
+      "zero_name": "non_private_or_absent_ip",
+      "one_name": "private_ip"
+    },
+    {
+      "feature": "scheduled_authorized_context",
+      "zero_name": "not_scheduled_authorized",
+      "one_name": "scheduled_authorized"
+    }
+  ],
+  "shortcut_features": [
+    "authentication_failure_indicator",
+    "connection_blocked_indicator",
+    "category_ehr_access",
+    "category_file_activity",
+    "category_malware",
+    "configuration_change_indicator",
+    "availability_failure_indicator"
+  ],
+  "selected_observable_fields": [
+    "event_category",
+    "event_action",
+    "severity"
+  ],
+  "hard_negative_role": "hard_negative",
+  "model_updates_allowed": false,
+  "training_allowed": false,
+  "test_evaluation_allowed": false,
+  "frozen_before_primary_evaluation": true
+}

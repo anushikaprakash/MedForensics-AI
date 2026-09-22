@@ -1,0 +1,7 @@
+timestamp,username,ip_address,hostname,event_action,event_category,severity,source_system,description
+2026-07-15T10:15:00Z,nurse_04,192.168.10.45,clinical-ws-04,login_failed,authentication,warning,Meridian Identity Gateway,Synthetic failed login attempt 1
+2026-07-15T10:17:00Z,nurse_04,192.168.10.45,clinical-ws-04,login_failed,authentication,warning,Meridian Identity Gateway,Synthetic failed login attempt 2
+2026-07-15T10:19:00Z,nurse_04,192.168.10.45,clinical-ws-04,login_failed,authentication,warning,Meridian Identity Gateway,Synthetic failed login attempt 3
+2026-07-15T10:21:00Z,nurse_04,192.168.10.45,clinical-ws-04,login_failed,authentication,warning,Meridian Identity Gateway,Synthetic failed login attempt 4
+2026-07-15T10:22:00Z,nurse_04,192.168.10.45,clinical-ws-04,login_failed,authentication,high,Meridian Identity Gateway,Synthetic failed login attempt 5
+2026-07-15T10:32:00Z,nurse_04,192.168.10.45,clinical-ws-04,login_success,authentication,high,Meridian Identity Gateway,Synthetic successful login after repeated failures

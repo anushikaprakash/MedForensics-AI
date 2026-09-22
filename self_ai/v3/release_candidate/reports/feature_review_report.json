@@ -1,0 +1,550 @@
+{
+  "feature_count": 40,
+  "features": {
+    "actor_present": {
+      "constant": true,
+      "maximum": 1.0,
+      "mean": 1.0,
+      "minimum": 1.0,
+      "nearly_constant_rate": 1.0,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 3040,
+        "FILE_RANSOMWARE_ACTIVITY": 3040,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 3040,
+        "NETWORK_ANOMALY": 3040,
+        "NORMAL": 12360,
+        "SUSPICIOUS_EHR_ACCESS": 3040,
+        "SYSTEM_AVAILABILITY_INCIDENT": 3040
+      },
+      "positive_label_dominance": 0.403921568627451
+    },
+    "after_hours": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.2880718954248366,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.7119281045751634,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1209,
+        "FILE_RANSOMWARE_ACTIVITY": 1216,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 737,
+        "NETWORK_ANOMALY": 813,
+        "NORMAL": 3118,
+        "SUSPICIOUS_EHR_ACCESS": 1027,
+        "SYSTEM_AVAILABILITY_INCIDENT": 695
+      },
+      "positive_label_dominance": 0.3537152580828134
+    },
+    "authentication_failure_indicator": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.08892156862745099,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.9110784313725491,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1819,
+        "NORMAL": 902
+      },
+      "positive_label_dominance": 0.6685042263873576
+    },
+    "authentication_success_indicator": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.06199346405228758,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.9380065359477124,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 605,
+        "NORMAL": 1292
+      },
+      "positive_label_dominance": 0.6810753821823933
+    },
+    "availability_failure_indicator": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.013333333333333334,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.9866666666666667,
+      "positive_label_counts": {
+        "NORMAL": 408
+      },
+      "positive_label_dominance": 1.0
+    },
+    "category_authentication": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.17104575163398691,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8289542483660131,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 3040,
+        "NORMAL": 2194
+      },
+      "positive_label_dominance": 0.580817730225449
+    },
+    "category_configuration_change": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.07084967320261439,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.9291503267973856,
+      "positive_label_counts": {
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1526,
+        "NORMAL": 642
+      },
+      "positive_label_dominance": 0.7038745387453874
+    },
+    "category_ehr_access": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.18529411764705883,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8147058823529412,
+      "positive_label_counts": {
+        "NORMAL": 2630,
+        "SUSPICIOUS_EHR_ACCESS": 3040
+      },
+      "positive_label_dominance": 0.5361552028218695
+    },
+    "category_file_activity": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.12980392156862744,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8701960784313726,
+      "positive_label_counts": {
+        "FILE_RANSOMWARE_ACTIVITY": 3040,
+        "NORMAL": 932
+      },
+      "positive_label_dominance": 0.7653575025176234
+    },
+    "category_malware": {
+      "constant": true,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "minimum": 0.0,
+      "nearly_constant_rate": 1.0,
+      "positive_label_counts": {},
+      "positive_label_dominance": 0.0
+    },
+    "category_medical_device": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.07401960784313726,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.9259803921568628,
+      "positive_label_counts": {
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1514,
+        "NORMAL": 751
+      },
+      "positive_label_dominance": 0.6684326710816777
+    },
+    "category_network": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.19754901960784313,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8024509803921569,
+      "positive_label_counts": {
+        "NETWORK_ANOMALY": 3040,
+        "NORMAL": 3005
+      },
+      "positive_label_dominance": 0.5028949545078577
+    },
+    "category_other": {
+      "constant": true,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "minimum": 0.0,
+      "nearly_constant_rate": 1.0,
+      "positive_label_counts": {},
+      "positive_label_dominance": 0.0
+    },
+    "category_system": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.17143790849673202,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.828562091503268,
+      "positive_label_counts": {
+        "NORMAL": 2206,
+        "SYSTEM_AVAILABILITY_INCIDENT": 3040
+      },
+      "positive_label_dominance": 0.5794891345787266
+    },
+    "configuration_change_indicator": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.11101307189542484,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8889869281045751,
+      "positive_label_counts": {
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 2278,
+        "NORMAL": 1119
+      },
+      "positive_label_dominance": 0.6705916985575507
+    },
+    "connection_blocked_indicator": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.062058823529411763,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.9379411764705883,
+      "positive_label_counts": {
+        "NETWORK_ANOMALY": 1198,
+        "NORMAL": 701
+      },
+      "positive_label_dominance": 0.630858346498157
+    },
+    "device_id_present": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.14486928104575164,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8551307189542484,
+      "positive_label_counts": {
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 3040,
+        "NORMAL": 1393
+      },
+      "positive_label_dominance": 0.6857658470561696
+    },
+    "distinct_hostnames_same_ip_10m": {
+      "constant": false,
+      "maximum": 2.0,
+      "mean": 0.1938888888888889,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8061764705882353,
+      "positive_label_counts": {
+        "NETWORK_ANOMALY": 2994,
+        "NORMAL": 2937
+      },
+      "positive_label_dominance": 0.5048052604957005
+    },
+    "ehr_access_events_same_identity_10m": {
+      "constant": false,
+      "maximum": 8.0,
+      "mean": 0.5733333333333334,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8202614379084967,
+      "positive_label_counts": {
+        "NORMAL": 2555,
+        "SUSPICIOUS_EHR_ACCESS": 2945
+      },
+      "positive_label_dominance": 0.5354545454545454
+    },
+    "file_change_events_same_host_5m": {
+      "constant": false,
+      "maximum": 8.0,
+      "mean": 0.4219934640522876,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8727124183006536,
+      "positive_label_counts": {
+        "FILE_RANSOMWARE_ACTIVITY": 2978,
+        "NORMAL": 917
+      },
+      "positive_label_dominance": 0.7645699614890886
+    },
+    "hostname_present": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.98,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.98,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 2977,
+        "FILE_RANSOMWARE_ACTIVITY": 2978,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 2974,
+        "NETWORK_ANOMALY": 2979,
+        "NORMAL": 12113,
+        "SUSPICIOUS_EHR_ACCESS": 2980,
+        "SYSTEM_AVAILABILITY_INCIDENT": 2987
+      },
+      "positive_label_dominance": 0.4039282379618514
+    },
+    "hour_cos": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": -0.00616842198865136,
+      "minimum": -1.0,
+      "nearly_constant_rate": 0.08349673202614379,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1753,
+        "FILE_RANSOMWARE_ACTIVITY": 1948,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1428,
+        "NETWORK_ANOMALY": 1420,
+        "NORMAL": 5892,
+        "SUSPICIOUS_EHR_ACCESS": 1389,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1355
+      },
+      "positive_label_dominance": 0.38801448798156074
+    },
+    "hour_sin": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.0022173054254903445,
+      "minimum": -1.0,
+      "nearly_constant_rate": 0.08601307189542484,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1489,
+        "FILE_RANSOMWARE_ACTIVITY": 1826,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1620,
+        "NETWORK_ANOMALY": 1532,
+        "NORMAL": 5603,
+        "SUSPICIOUS_EHR_ACCESS": 1822,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1492
+      },
+      "positive_label_dominance": 0.3642095683827353
+    },
+    "ip_address_present": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.985,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.985,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 2995,
+        "FILE_RANSOMWARE_ACTIVITY": 2998,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 2994,
+        "NETWORK_ANOMALY": 2994,
+        "NORMAL": 12168,
+        "SUSPICIOUS_EHR_ACCESS": 2998,
+        "SYSTEM_AVAILABILITY_INCIDENT": 2994
+      },
+      "positive_label_dominance": 0.4037025977903852
+    },
+    "ip_is_private": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.985,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.985,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 2995,
+        "FILE_RANSOMWARE_ACTIVITY": 2998,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 2994,
+        "NETWORK_ANOMALY": 2994,
+        "NORMAL": 12168,
+        "SUSPICIOUS_EHR_ACCESS": 2998,
+        "SYSTEM_AVAILABILITY_INCIDENT": 2994
+      },
+      "positive_label_dominance": 0.4037025977903852
+    },
+    "same_identity_auth_failures_15m": {
+      "constant": false,
+      "maximum": 7.0,
+      "mean": 0.29571895424836603,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8717320261437909,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 2685,
+        "NORMAL": 1240
+      },
+      "positive_label_dominance": 0.6840764331210191
+    },
+    "same_ip_network_events_10m": {
+      "constant": false,
+      "maximum": 8.0,
+      "mean": 0.6101307189542484,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.8056209150326797,
+      "positive_label_counts": {
+        "NETWORK_ANOMALY": 2994,
+        "NORMAL": 2954
+      },
+      "positive_label_dominance": 0.5033624747814391
+    },
+    "same_source_system_events_10m": {
+      "constant": false,
+      "maximum": 24.0,
+      "mean": 11.29251633986928,
+      "minimum": 1.0,
+      "nearly_constant_rate": 0.11127450980392156,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 3040,
+        "FILE_RANSOMWARE_ACTIVITY": 3040,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 3040,
+        "NETWORK_ANOMALY": 3040,
+        "NORMAL": 12360,
+        "SUSPICIOUS_EHR_ACCESS": 3040,
+        "SYSTEM_AVAILABILITY_INCIDENT": 3040
+      },
+      "positive_label_dominance": 0.403921568627451
+    },
+    "scheduled_authorized_context": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.33444444444444443,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.6655555555555556,
+      "positive_label_counts": {
+        "NORMAL": 9008,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1226
+      },
+      "positive_label_dominance": 0.8802032440883331
+    },
+    "severity_critical": {
+      "constant": true,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "minimum": 0.0,
+      "nearly_constant_rate": 1.0,
+      "positive_label_counts": {},
+      "positive_label_dominance": 0.0
+    },
+    "severity_high": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.298921568627451,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.701078431372549,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1019,
+        "FILE_RANSOMWARE_ACTIVITY": 1008,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1019,
+        "NETWORK_ANOMALY": 1013,
+        "NORMAL": 3057,
+        "SUSPICIOUS_EHR_ACCESS": 1009,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1022
+      },
+      "positive_label_dominance": 0.33420793702853396
+    },
+    "severity_informational": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.09954248366013072,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.9004575163398693,
+      "positive_label_counts": {
+        "NORMAL": 3046
+      },
+      "positive_label_dominance": 1.0
+    },
+    "severity_low": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.3015686274509804,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.6984313725490197,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 999,
+        "FILE_RANSOMWARE_ACTIVITY": 1037,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1010,
+        "NETWORK_ANOMALY": 1001,
+        "NORMAL": 3144,
+        "SUSPICIOUS_EHR_ACCESS": 1024,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1013
+      },
+      "positive_label_dominance": 0.34070221066319895
+    },
+    "severity_medium": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.2999673202614379,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.7000326797385621,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1022,
+        "FILE_RANSOMWARE_ACTIVITY": 995,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1011,
+        "NETWORK_ANOMALY": 1026,
+        "NORMAL": 3113,
+        "SUSPICIOUS_EHR_ACCESS": 1007,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1005
+      },
+      "positive_label_dominance": 0.33914369757054147
+    },
+    "severity_unknown": {
+      "constant": true,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "minimum": 0.0,
+      "nearly_constant_rate": 1.0,
+      "positive_label_counts": {},
+      "positive_label_dominance": 0.0
+    },
+    "timestamp_missing": {
+      "constant": true,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "minimum": 0.0,
+      "nearly_constant_rate": 1.0,
+      "positive_label_counts": {},
+      "positive_label_dominance": 0.0
+    },
+    "username_present": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.97,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.97,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 2946,
+        "FILE_RANSOMWARE_ACTIVITY": 2944,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 2956,
+        "NETWORK_ANOMALY": 2948,
+        "NORMAL": 11993,
+        "SUSPICIOUS_EHR_ACCESS": 2945,
+        "SYSTEM_AVAILABILITY_INCIDENT": 2950
+      },
+      "positive_label_dominance": 0.4040495923455293
+    },
+    "weekday_cos": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.02955491239710788,
+      "minimum": -0.9009688679024191,
+      "nearly_constant_rate": 0.16156862745098038,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1852,
+        "FILE_RANSOMWARE_ACTIVITY": 1039,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1084,
+        "NETWORK_ANOMALY": 1120,
+        "NORMAL": 5871,
+        "SUSPICIOUS_EHR_ACCESS": 1083,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1600
+      },
+      "positive_label_dominance": 0.4301414023005348
+    },
+    "weekday_sin": {
+      "constant": false,
+      "maximum": 0.9749279121818236,
+      "mean": -0.026775649839036526,
+      "minimum": -0.9749279121818236,
+      "nearly_constant_rate": 0.16156862745098038,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1280,
+        "FILE_RANSOMWARE_ACTIVITY": 1440,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1120,
+        "NETWORK_ANOMALY": 1704,
+        "NORMAL": 4601,
+        "SUSPICIOUS_EHR_ACCESS": 960,
+        "SYSTEM_AVAILABILITY_INCIDENT": 1440
+      },
+      "positive_label_dominance": 0.36675966520526104
+    },
+    "weekend": {
+      "constant": false,
+      "maximum": 1.0,
+      "mean": 0.30944444444444447,
+      "minimum": 0.0,
+      "nearly_constant_rate": 0.6905555555555556,
+      "positive_label_counts": {
+        "AUTHENTICATION_ANOMALY": 1440,
+        "FILE_RANSOMWARE_ACTIVITY": 800,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1120,
+        "NETWORK_ANOMALY": 828,
+        "NORMAL": 3500,
+        "SUSPICIOUS_EHR_ACCESS": 1301,
+        "SYSTEM_AVAILABILITY_INCIDENT": 480
+      },
+      "positive_label_dominance": 0.3696272045622558
+    }
+  },
+  "recommendation": "Retain the current 40-feature contract as a baseline candidate; Phase 5 should review context-rate, role relationship, source-diversity, maintenance-context, and cross-source features using TRAIN only.",
+  "scope": "TRAIN and VALIDATION only; LOCKED_TEST rows were not used for feature review.",
+  "suspicious_near_deterministic_features": [
+    "severity_informational",
+    "availability_failure_indicator"
+  ],
+  "training_performed": false
+}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · MedForensics AI{% endblock %}
+{% block content %}<section class="page-section narrow-section"><p class="eyebrow">Administration</p><h1>{{ heading }}</h1>
+<form method="post" novalidate class="case-form scope-card">{{ form.hidden_tag() }}
+{% for field in form if field.name not in ('csrf_token', 'submit') %}<label>{{ field.label }}{{ field() }}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>{% endfor %}
+{{ form.submit(class="button button-primary") }}</form></section>{% endblock %}

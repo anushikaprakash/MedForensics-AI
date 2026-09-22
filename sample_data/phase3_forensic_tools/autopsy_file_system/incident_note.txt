@@ -1,0 +1,1 @@
+Synthetic Autopsy fixture. No patient data.

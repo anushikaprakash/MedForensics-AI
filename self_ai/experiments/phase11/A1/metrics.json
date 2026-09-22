@@ -1,0 +1,279 @@
+{
+  "all_gradients_finite": true,
+  "all_parameters_finite": true,
+  "architecture": [
+    40,
+    32,
+    16,
+    7
+  ],
+  "architecture_text": "40 -> 32 -> 16 -> 7",
+  "architecture_version": "phase11-a1-v1",
+  "batch_size": 64,
+  "best_checkpoint_restored": true,
+  "best_epoch": 299,
+  "bias_count": 55,
+  "candidate_config_hash": "8ff5cd21f5a07c2670530b8d3440c673f0b33f768a9ce7f5a2a54746c81cfc44",
+  "candidate_id": "A1",
+  "confidence": {
+    "expected_calibration_error": 0.00036518754847469914,
+    "mean_prediction_margin": 0.9993701326780269,
+    "mean_top_score_correct": 0.9996348124515253,
+    "mean_top_score_error": null,
+    "mean_top_softmax_score": 0.9996348124515253
+  },
+  "confusion_matrix": [
+    [
+      405,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      275,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      275,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      265,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      300,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      275,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      295
+    ]
+  ],
+  "controlled_change": "learning_rate_only",
+  "epochs_completed": 300,
+  "error_taxonomy": {
+    "normal_to_suspicious": 0,
+    "overall_error_rate": 0.0,
+    "suspicious_to_normal": 0,
+    "suspicious_to_wrong_suspicious": 0,
+    "total_validation_errors": 0
+  },
+  "external_AI_used": false,
+  "external_dataset_used": false,
+  "hard_negative": {
+    "provenance_is_model_input": false,
+    "provenance_role": "hard_negative",
+    "subtype_source": "synthetic observable event_action for records explicitly marked hard_negative",
+    "subtypes": [
+      {
+        "correct_normal_count": 25,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 25,
+        "subtype": "alert_validation"
+      },
+      {
+        "correct_normal_count": 24,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 24,
+        "subtype": "bulk_file_change"
+      },
+      {
+        "correct_normal_count": 29,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 29,
+        "subtype": "bulk_record_view"
+      },
+      {
+        "correct_normal_count": 20,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 20,
+        "subtype": "config_change"
+      },
+      {
+        "correct_normal_count": 19,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 19,
+        "subtype": "connection_blocked"
+      },
+      {
+        "correct_normal_count": 17,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 17,
+        "subtype": "login_failed"
+      },
+      {
+        "correct_normal_count": 29,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 29,
+        "subtype": "scheduled_restart"
+      },
+      {
+        "correct_normal_count": 22,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 22,
+        "subtype": "service_unavailable"
+      }
+    ],
+    "total_hard_negative_count": 185
+  },
+  "initial_parameter_content_hash": "ac1576b5be5f3b02397ac048746acc88e17a66fb3cac371833dffc1d7236ef67",
+  "initialization_seed": 260816,
+  "learning_rate": 0.01,
+  "maximum_epochs": 300,
+  "minimum_delta": 1e-05,
+  "patience": 30,
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "NORMAL",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 405
+    },
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 265
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 300
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 295
+    }
+  ],
+  "pretrained_model_used": false,
+  "pretrained_weights_used": false,
+  "shuffle_seed": 260816,
+  "source": "fresh Phase 11 random initialization",
+  "stopped_due_to_patience": false,
+  "stopping_epoch": 300,
+  "test_evaluated": false,
+  "total_parameters": 1959,
+  "train_validation_gap": {
+    "accuracy_train_minus_validation": 0.0,
+    "loss_validation_minus_train": 3.5890300458226994e-05,
+    "macro_f1_train_minus_validation": 0.0
+  },
+  "trained_parameter_content_hash": "d530f0f69be1688bcf291c6b863b7404278c0889df8b8e45c4479e03bc5b36a5",
+  "training_accuracy": 1.0,
+  "training_duration_seconds": 41.36090570000033,
+  "training_loss": 0.0003298735871171454,
+  "training_macro_f1": 1.0,
+  "validation_accuracy": 1.0,
+  "validation_loss": 0.00036576388757537237,
+  "validation_macro_f1": 1.0,
+  "validation_macro_precision": 1.0,
+  "validation_macro_recall": 1.0,
+  "validation_prediction_hash": "4924f0abad7324f941efe3d43086ee82ca3a6751ccefec59e3e026adaa13a8b1",
+  "validation_probability_hash": "6c726a4ce183d15627c2a4c2c57686588c9296d5c3b04c5d0285c9acb25b3401",
+  "validation_weighted_f1": 1.0,
+  "weight_count": 1904,
+  "weight_file_hash": "0d0bf215ecb34da978d90be0becdcd6539b8a93119dff3ca03bf6d561eb21d4a"
+}

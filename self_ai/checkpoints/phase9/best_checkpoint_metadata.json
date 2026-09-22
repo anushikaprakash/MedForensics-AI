@@ -1,0 +1,12 @@
+{
+  "architecture_version": "1.0.0",
+  "checkpoint_type": "best_validation_loss",
+  "dataset_version": "1.0.0",
+  "epoch": 252,
+  "feature_schema_version": "1.0.0",
+  "label_map_version": "1.0.0",
+  "parameter_file": "best_checkpoint.npz",
+  "parameter_file_sha256": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3",
+  "training_config_hash": "59abb48ef2c9d8bcb9d0f8c65249eddef0e5b0679c5acf2b5809a03b2124fcf9",
+  "validation_loss": 6.672033095699426e-05
+}

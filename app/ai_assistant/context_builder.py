@@ -1,0 +1,12 @@
+from flask import current_app
+from app.extensions import db
+from app.models import DetectionRun,ForensicFinding,NormalizedEvent,TimelineEntry,TimelineRun
+from .redaction import redact
+def build_context(case):
+ events=db.session.scalars(db.select(NormalizedEvent).where(NormalizedEvent.case_id==case.id).order_by(NormalizedEvent.event_timestamp,NormalizedEvent.id).limit(current_app.config["AI_MAX_EVENTS"]+1)).all();truncated=len(events)>current_app.config["AI_MAX_EVENTS"];events=events[:current_app.config["AI_MAX_EVENTS"]]
+ run=db.session.scalar(db.select(TimelineRun).where(TimelineRun.case_id==case.id,TimelineRun.is_current.is_(True)));entries=list(run.entries[:current_app.config["AI_MAX_TIMELINE_ENTRIES"]]) if run else []
+ dr=db.session.scalar(db.select(DetectionRun).where(DetectionRun.case_id==case.id,DetectionRun.is_current.is_(True)));findings=list(dr.findings[:current_app.config["AI_MAX_FINDINGS"]]) if dr else []
+ context={"case":{"case_number":case.case_number,"title":case.title,"hospital":case.hospital_name,"incident_type":case.incident_type,"status":case.status,"priority":case.priority,"description":case.description},"evidence":[{"evidence_number":e.evidence_number,"type":e.evidence_type,"source_system":e.source_system,"filename":e.original_filename,"integrity":e.integrity_status} for e in case.evidence_items],"events":[{"event_number":e.event_number,"timestamp":e.event_timestamp,"category":e.event_category,"action":e.event_action,"username":e.username,"ip":e.ip_address,"device":e.device_id,"hostname":e.hostname,"source":e.source_system,"severity":e.severity,"description":e.description[:500],"confidence":e.confidence,"evidence_number":e.evidence.evidence_number} for e in events],"timeline":[{"entry_id":e.id,"sequence":e.sequence_number,"timestamp":e.displayed_timestamp,"timestamp_status":e.timestamp_status,"label":e.event_label,"event_number":e.normalized_event.event_number,"evidence_number":e.normalized_event.evidence.evidence_number,"importance":e.importance} for e in entries],"findings":[{"finding_number":f.finding_number,"rule_id":f.rule_id,"rule_name":f.rule_name,"category":f.category,"severity":f.severity,"confidence":f.confidence,"summary":f.summary,"explanation":f.explanation,"supporting_events":[l.normalized_event.event_number for l in f.event_links],"status":f.status} for f in findings]}
+ import json
+ raw,applied=redact(json.dumps(context,default=str));context=json.loads(raw)
+ return context,["Context was truncated to configured limits."] if truncated else [],applied

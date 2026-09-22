@@ -1,0 +1,13 @@
+{
+  "activation": "ReLU hidden / softmax output",
+  "architecture": [
+    40,
+    32,
+    16,
+    7
+  ],
+  "candidate_id": "A2_WEIGHTED",
+  "dtype": "float64",
+  "initialization": "deterministic He normal",
+  "parameter_count": 1959
+}

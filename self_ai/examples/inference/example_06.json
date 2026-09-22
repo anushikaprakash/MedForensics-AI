@@ -1,0 +1,21 @@
+{
+  "demo_theme": "unscheduled medical-device configuration activity",
+  "event": {
+    "actor": "synthetic.technician",
+    "context_scope_id": "SYN-DEMO-006",
+    "description": "Synthetic firmware_change was recorded without scheduled maintenance context.",
+    "device_id": "synthetic-device-06",
+    "event_action": "firmware_change",
+    "event_category": "Medical Device",
+    "event_timestamp": "2026-08-19T12:00:00Z",
+    "hostname": "synthetic-device-host-06",
+    "ip_address": "10.20.0.61",
+    "severity": "Critical",
+    "source_event_id": "SYN-DEMO-006-E001",
+    "source_system": "Synthetic Device Audit",
+    "username": null
+  },
+  "fixture_schema_version": "1.0.0",
+  "prior_events": [],
+  "synthetic": true
+}

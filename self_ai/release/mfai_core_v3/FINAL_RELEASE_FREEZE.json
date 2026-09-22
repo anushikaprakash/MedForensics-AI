@@ -1,0 +1,17 @@
+{
+  "frozen_model_identity_sha256": "e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7",
+  "locked_access_count": 1,
+  "locked_evaluation_count": 1,
+  "locked_report_sha256": "79104ea93c02e9a5f41ad3e288c330c3611bdeb4aa88d94e9b9f3975ecfd8539",
+  "model_freeze_sha256": "0f0b4ddcbae2568ccbde9f17462515070e52372eb77b0842fd7a34ce96ce412e",
+  "post_test_tuning": "NONE",
+  "runtime_source_hashes_at_freeze": {
+    "calibration.py": "562ca215933b84efdc2ca1ac77ef9fb5d5a9d1ad4912497dd2b2657277e97255",
+    "feature_contract.py": "6f324900585308f07b4d024598951984b4cffdb370921f4182687a135b7bce7c",
+    "inference.py": "8e41dae7b2c4e3a14ffe6d2069120ac87e3f16b4da4eaebdd00f85c22bed5df1",
+    "locked_evaluation.py": "9e227245c93357c6dee9d7becdc0f7dd8dae1f5f7a0d0450a1042cdb065900df",
+    "preprocessing.py": "5641bf5373bd16ed083d17149545a13d447bc7ed6f2861b701227c2840cd9769",
+    "training.py": "5be4e6b0e3152a7b520c69e0803f4de33c8b8b6603127546e5ed328390f3fd63"
+  },
+  "status": "FINAL RESEARCH RELEASE"
+}

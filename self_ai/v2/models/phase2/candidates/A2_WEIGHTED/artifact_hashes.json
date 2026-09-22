@@ -1,0 +1,12 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "architecture.json": "22a4d21be18f87a414bc0d4199098cf49b857c4b8751290844f4302db351aa41",
+    "class_weights.json": "d9d48ef6be274d0e9d109d8a4bab403998ebaf280f6032232d24e169794aff30",
+    "contracts.json": "9f462a8432dc3239ebc7c9222bbf4d2e0097b2499ccd9d8733fce3eb65b57426",
+    "training_config.json": "85c71502034581e89c921e49dc8cf00edcd3c0bad8aa429a5dcddfcc9eba0418",
+    "training_history.json": "aa82d4c274de2b8c3045e5c0b777094578271a82d5c062baf5bc56546f9c3070",
+    "validation_metrics.json": "e7d9bdaec34434a586219d3ea11f1a1a445b466afd4e0ee5685c90be87465f26",
+    "weights.json": "3dcad4b3635130d20961bdc12bcdf5d11728fa069e0397479eb676234c70d182"
+  }
+}

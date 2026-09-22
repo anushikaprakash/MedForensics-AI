@@ -1,0 +1,27 @@
+{
+  "overlap": {
+    "train_vs_locked_test": {
+      "actor": 0,
+      "device_id": 0,
+      "hostname": 0,
+      "ip_address": 0,
+      "username": 0
+    },
+    "train_vs_validation": {
+      "actor": 0,
+      "device_id": 0,
+      "hostname": 0,
+      "ip_address": 0,
+      "username": 0
+    },
+    "validation_vs_locked_test": {
+      "actor": 0,
+      "device_id": 0,
+      "hostname": 0,
+      "ip_address": 0,
+      "username": 0
+    }
+  },
+  "passed": true,
+  "strategy": "Partition-specific fictional identity, host, device, and RFC1918 pools."
+}

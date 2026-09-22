@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About MedForensics AI v{{ app_version }}{% endblock %}
+{% block content %}
+<section class="page-header"><div><p class="eyebrow">Release information</p><h1>About MedForensics AI</h1><p>AI-Assisted Healthcare Digital Forensic Investigation Platform</p></div></section>
+<section class="detail-layout">
+    <article class="detail-card">
+        <p class="eyebrow">Application version</p><h2>MedForensics AI v{{ app_version }}</h2>
+        <p>MedForensics AI is a professional, local investigation workspace that organizes synthetic healthcare cybersecurity evidence into traceable events, deterministic timelines, explainable findings, grounded AI assistance, claim assessments, versioned forensic reports, and integrity-verifiable investigation packages.</p>
+        <div class="phase-notice"><strong>Human review is required.</strong><p>The platform assists an authorized investigator. It does not create original evidence, determine guilt or intent, make clinical decisions, or provide regulatory certification.</p></div>
+    </article>
+    <aside class="workflow-card"><h2>Complete workflow</h2><ol class="compact-steps"><li>Authorized case management</li><li>Evidence preservation and SHA-256 integrity</li><li>Parsing and normalized events</li><li>Timeline and explainable rule detection</li><li>Human-reviewed findings</li><li>Optional grounded AI assistance</li><li>Deterministic claim verification</li><li>Reports, lineage, package export, and audit</li></ol></aside>
+</section>
+<section class="dashboard-layout"><article class="dashboard-panel"><h2>Synthetic Hospital Digital Twin</h2><p>A deterministic cybersecurity-telemetry source for controlled research. It is not a clinical twin and performs no hospital or medical-device communication.</p></article><article class="dashboard-panel"><h2>Virtual / Optional Edge</h2><p>Virtual MF-EDGE telemetry is the complete software path. ESP32 is optional, not a medical device, and physical validation remains PENDING.</p></article><article class="dashboard-panel"><h2>Research Evaluation</h2><p>Independent synthetic ground truth supports measured parser, timeline, detection, claim, grounding, performance, and traceability experiments. Unmeasured values remain explicit.</p></article><article class="dashboard-panel"><h2>Security Model</h2><p>Administrator-issued accounts, role and case authorization, CSRF, secure downloads, audit records, local backups, and production preflight checks surround the workflow.</p></article></section>
+<section class="phase-notice"><strong>Important limitations</strong><p>Synthetic-data validation is not real-hospital, clinical, legal, regulatory, privacy, penetration-test, or production validation. Generic parsers, deterministic rules, claim scoring, and optional AI may be incomplete or wrong. No patient data, diagnosis, medical decision, guilt decision, device control, or public deployment is authorized.</p><a class="text-link" href="{{ url_for('investigation.system_architecture') }}">View the complete system architecture</a></section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Security status · MedForensics AI{% endblock %}
+{% block content %}
+<section class="page-header"><p class="eyebrow">System Health / Deployment posture</p><h1>{{ 'System Health' if internal_health else 'Security status' }}</h1><p>Internal application checks, not external hospital monitoring. Configuration values are summarized without displaying secrets or credentials.</p></section>
+<section class="readiness-overview"><h2>Readiness overview</h2><p>{{ checks|selectattr('2')|list|length }} of {{ checks|length }} checks passing · review each status before deployment.</p></section>
+<section class="readiness-rows" aria-label="Readiness checks">{% for label,value,healthy in checks %}<article><h2>{{ label }}</h2><p>{{ value }}</p><span class="badge {{ 'status-pass' if healthy else 'status-warning' }}">{{ 'PASS' if healthy else 'REVIEW' }}</span></article>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Edge Device Updated · MedForensics AI{% endblock %}
+{% block content %}<section class="narrow-section page-section"><p class="eyebrow">Edge access updated</p><h1>{{ device.edge_reference }}</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('edge.device_detail', device_id=device.id) }}">Return to device</a></section>{% endblock %}

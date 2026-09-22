@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Provision Edge Device · MedForensics AI{% endblock %}
+{% block content %}
+<header class="page-header page-header-actions"><div><p class="eyebrow">Administrator-controlled enrollment</p><h1>Provision synthetic edge source</h1><p>The generated bearer token is shown once and stored only as a SHA-256 digest.</p></div><a class="button button-secondary" href="{{ url_for('edge.devices') }}">Back to devices</a></header>
+{% if error %}<div class="flash flash-error">{{ error }}</div>{% endif %}
+<form method="post" class="case-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-grid">
+  <label>Display name<input class="input" name="display_name" maxlength="160" required value="{{ values.get('display_name','') }}"></label>
+  <label>Device type<input class="input" name="device_type" maxlength="80" value="{{ values.get('device_type','Synthetic IoMT Telemetry Generator') }}"></label>
+  <label>Hardware type<select class="input" name="hardware_type" required><option value="Virtual Device">Virtual Device</option><option value="ESP32 Synthetic IoMT Device"{% if values.get('hardware_type') == 'ESP32 Synthetic IoMT Device' %} selected{% endif %}>ESP32 Synthetic IoMT Device</option></select></label>
+  <label>Transport<select class="input" name="transport" required><option value="Virtual">Virtual</option><option value="USB Serial"{% if values.get('transport') == 'USB Serial' %} selected{% endif %}>USB Serial</option></select></label>
+  <label>Assigned synthetic case<select class="input" name="assigned_case_id" required><option value="">Select a synthetic case</option>{% for case in cases %}<option value="{{ case.id }}"{% if values.get('assigned_case_id')|string == case.id|string %} selected{% endif %}>{{ case.case_number }} · {{ case.title }}</option>{% endfor %}</select></label>
+  <label>Optional digital-twin device<select class="input" name="digital_twin_device_id"><option value="">No mapping</option>{% for twin in twin_devices %}<option value="{{ twin.id }}"{% if values.get('digital_twin_device_id')|string == twin.id|string %} selected{% endif %}>{{ twin.device_reference }} · {{ twin.device_name }}</option>{% endfor %}</select></label>
+  <label>Firmware label<input class="input" name="firmware_label" maxlength="80" placeholder="Optional label only" value="{{ values.get('firmware_label','') }}"></label>
+</div><div class="phase-notice"><strong>Monitoring only.</strong><p>Provisioning authorizes synthetic telemetry ingestion. It does not enable remote control, configuration writing, firmware upload, command execution, or a real clinical connection.</p></div><div class="form-actions"><button class="button button-primary" type="submit">Provision and show token once</button></div></form>
+{% endblock %}

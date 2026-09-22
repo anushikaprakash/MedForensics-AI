@@ -1,0 +1,45 @@
+{
+  "architecture_version": "phase11-a5-v1",
+  "baseline_weights_loaded": false,
+  "bias_count": 55,
+  "candidate": {
+    "architecture": [
+      40,
+      32,
+      16,
+      7
+    ],
+    "batch_size": 32,
+    "candidate_id": "A5",
+    "controlled_change": "batch_size_only",
+    "initialization_seed": 260816,
+    "learning_rate": 0.05,
+    "maximum_epochs": 300,
+    "minimum_delta": 1e-05,
+    "patience": 30,
+    "shuffle_seed": 260816
+  },
+  "candidate_config_hash": "486c8cf37bc6c0f9837da02686440c9de27268593ea7775025beb9ad83cd25ff",
+  "dataset_controls": {
+    "dataset_version": "1.0.0",
+    "early_stopping_direction": "lower_is_better",
+    "early_stopping_metric": "validation_loss",
+    "feature_order_hash": "b5f05840c2451ebb83a5faebc080a930119249b8c7da907b795f804892e01a89",
+    "feature_schema_version": "1.0.0",
+    "gradient_clipping": false,
+    "initialization_method": "He normal",
+    "label_map_version": "1.0.0",
+    "optimizer": "plain mini-batch gradient descent",
+    "preprocessing_state_hash": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+    "train_matrix_hash": "7341b1ae7e030ff7f5eab4320ba62de9b2f5e7398d4b1bc4d97b6e61a4aec933",
+    "validation_matrix_hash": "bc4e30a601e64939ed33b06343ae622c647f96057651507599319c5a25a58835"
+  },
+  "initialization_origin": "fresh local seeded He-normal random parameters",
+  "other_candidate_weights_loaded": false,
+  "reference_weights_loaded": false,
+  "test_evaluated": false,
+  "total_parameters": 1959,
+  "transfer_learning": false,
+  "warm_start": false,
+  "weight_count": 1904
+}

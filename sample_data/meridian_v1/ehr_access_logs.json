@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "events": [
+    {
+      "timestamp": "2026-07-15T10:40:00Z",
+      "username": "nurse_04",
+      "ip_address": "192.168.10.45",
+      "hostname": "ehr-app-01",
+      "event_action": "bulk_record_access",
+      "event_category": "ehr access",
+      "severity": "high",
+      "source_system": "Meridian Synthetic EHR",
+      "description": "Synthetic abnormal bulk EHR access indicator; no patient or clinical content is present"
+    }
+  ]
+}

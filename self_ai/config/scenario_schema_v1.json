@@ -1,0 +1,117 @@
+{
+  "schema_name": "MFAI-Core Synthetic Scenario Family Schema",
+  "schema_version": "1.0.0",
+  "split_unit": "scenario_instance_id",
+  "families": [
+    {
+      "id": "SF-BENIGN-OPERATIONS",
+      "purpose": "Routine hospital authentication, EHR viewing, device heartbeat/review, internal networking, and scheduled system tasks.",
+      "grounded_in": ["SIM-NORMAL-001", "SCN-BENIGN-001 performance heartbeats"],
+      "expected_event_types": ["Authentication", "EHR Access", "Medical Device", "Network", "System"],
+      "possible_labels": ["NORMAL"],
+      "characteristic": "benign",
+      "variation_parameters": ["seed", "time", "synthetic identity", "asset", "normal action", "activity rate"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["missing optional identity", "normal event at night", "isolated failed login"]
+    },
+    {
+      "id": "SF-BENIGN-MAINTENANCE",
+      "purpose": "Authorized maintenance that resembles configuration, restart, or administrative activity and tests false positives.",
+      "grounded_in": ["SCN-BENIGN-001"],
+      "expected_event_types": ["Authentication", "Other", "System", "Medical Device", "Configuration Change"],
+      "possible_labels": ["NORMAL"],
+      "characteristic": "benign",
+      "variation_parameters": ["seed", "maintenance window", "authorized actor", "asset", "change/restart action"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["authorized configuration change", "scheduled restart", "maintenance after hours"]
+    },
+    {
+      "id": "SF-AUTHENTICATION-SEQUENCE",
+      "purpose": "Repeated failures and failed-then-success sequences alongside benign authentication context.",
+      "grounded_in": ["SIM-AUTH-001", "SCN-AUTH-001", "SCN-RANSOM-001", "SIM-RANSOM-001"],
+      "expected_event_types": ["Authentication"],
+      "possible_labels": ["NORMAL", "AUTHENTICATION_ANOMALY"],
+      "characteristic": "mixed",
+      "variation_parameters": ["seed", "failure count", "interval", "identity continuity", "source continuity", "success outcome"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["single failure", "success without failures", "failures from different identities"]
+    },
+    {
+      "id": "SF-NETWORK-ACTIVITY",
+      "purpose": "Routine connections, isolated blocks, and scan-like blocked connection volume across hosts.",
+      "grounded_in": ["SIM-NETWORK-001", "SIM-NORMAL-001", "SIM-RANSOM-001"],
+      "expected_event_types": ["Network", "System"],
+      "possible_labels": ["NORMAL", "NETWORK_ANOMALY"],
+      "characteristic": "mixed",
+      "variation_parameters": ["seed", "source IP", "blocked count", "host breadth", "time window", "allowed/blocked outcome"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["one blocked connection", "many benign health checks", "repeated events to one host"]
+    },
+    {
+      "id": "SF-EHR-ACCESS",
+      "purpose": "Normal EHR views and controlled abnormal high-volume or after-hours EHR access.",
+      "grounded_in": ["SIM-EHR-001", "SIM-NORMAL-001", "SCN-AUTH-001", "SCN-ACCESS-001"],
+      "expected_event_types": ["Authentication", "EHR Access"],
+      "possible_labels": ["NORMAL", "SUSPICIOUS_EHR_ACCESS"],
+      "characteristic": "mixed",
+      "variation_parameters": ["seed", "hour", "access count", "interval", "identity", "action"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["single after-hours view", "high-volume daytime access", "normal login preceding access"]
+    },
+    {
+      "id": "SF-RANSOMWARE-PROGRESSION",
+      "purpose": "Safe log-only multi-stage activity containing authentication, network, file, device, and availability events.",
+      "grounded_in": ["SIM-RANSOM-001", "SCN-RANSOM-001"],
+      "expected_event_types": ["Authentication", "Network", "File Activity", "Malware", "System", "Availability", "Medical Device", "Configuration Change", "Security", "Other"],
+      "possible_labels": ["NORMAL", "AUTHENTICATION_ANOMALY", "NETWORK_ANOMALY", "SUSPICIOUS_EHR_ACCESS", "FILE_RANSOMWARE_ACTIVITY", "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY", "SYSTEM_AVAILABILITY_INCIDENT"],
+      "characteristic": "mixed",
+      "variation_parameters": ["seed", "stage inclusion", "file-event count", "interval", "affected host", "service impact"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["ordinary connection inside incident", "response note", "service outage following file activity"]
+    },
+    {
+      "id": "SF-MEDICAL-DEVICE-CONFIGURATION",
+      "purpose": "Routine device events, authorized settings review/change, and suspicious device configuration activity.",
+      "grounded_in": ["SIM-DEVICE-001", "SCN-DEVICE-001", "SCN-BENIGN-001", "SIM-NORMAL-001"],
+      "expected_event_types": ["Authentication", "Network", "Medical Device", "Configuration Change"],
+      "possible_labels": ["NORMAL", "AUTHENTICATION_ANOMALY", "NETWORK_ANOMALY", "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY"],
+      "characteristic": "mixed",
+      "variation_parameters": ["seed", "authorization context", "device", "change type", "actor", "warning/reconnect follow-up"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["authorized configuration change", "settings access without change", "device warning after change"]
+    },
+    {
+      "id": "SF-SYSTEM-AVAILABILITY",
+      "purpose": "Unscheduled service stops/unavailability and benign scheduled restart or recovery controls.",
+      "grounded_in": ["SIM-RANSOM-001", "SCN-RANSOM-001", "SCN-BENIGN-001", "SIM-NORMAL-001"],
+      "expected_event_types": ["System", "Availability", "Medical Device"],
+      "possible_labels": ["NORMAL", "SYSTEM_AVAILABILITY_INCIDENT"],
+      "characteristic": "mixed",
+      "variation_parameters": ["seed", "system count", "stop/failure/recovery action", "scheduled context", "duration"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["scheduled restart", "recovery event", "one disconnected device"]
+    },
+    {
+      "id": "SF-INCOMPLETE-EVIDENCE",
+      "purpose": "Sparse events, missing timestamps, and deliberately absent sources for missing-data behavior.",
+      "grounded_in": ["SIM-INCOMPLETE-001", "SCN-INCOMPLETE-001"],
+      "expected_event_types": ["Authentication", "Medical Device", "Other"],
+      "possible_labels": ["NORMAL", "AUTHENTICATION_ANOMALY"],
+      "characteristic": "uncertain",
+      "variation_parameters": ["seed", "missing fields", "missing sources", "timestamp availability", "corroboration count"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["isolated suspicious event remains NORMAL unless event-level criteria are met", "unknown time"]
+    },
+    {
+      "id": "SF-CONFLICTING-EVIDENCE",
+      "purpose": "Retain contradictory synthetic identity, address, or time observations without silently resolving them.",
+      "grounded_in": ["SCN-CONFLICT-001"],
+      "expected_event_types": ["Authentication", "Other"],
+      "possible_labels": ["NORMAL", "AUTHENTICATION_ANOMALY"],
+      "characteristic": "uncertain",
+      "variation_parameters": ["seed", "conflicting field", "source", "timestamp presence", "identity pair"],
+      "allowed_splits": ["train", "validation", "test"],
+      "edge_cases": ["conflict is metadata/context, not automatically an anomaly target", "unresolved note"]
+    }
+  ]
+}

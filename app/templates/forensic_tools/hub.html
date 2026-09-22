@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Forensic Tools | MedForensics AI{% endblock %}
+{% block content %}
+<header class="page-header page-header-actions"><div><p class="eyebrow">Verified external capability</p><h1>Forensic Tools</h1><p>MedForensics preserves and coordinates evidence. Specialist applications perform specialist analysis; only captured results count as completed runs.</p></div></header>
+<section class="case-summary-grid" aria-label="Tool availability">{% for tool_id, item in availability.items() %}<article><span>{{ display_names[tool_id] }}</span><strong>{{ item.version or ('Detected' if item.detected else 'Not installed') }}</strong><small>{{ item.invocation_type }} · {{ item.detail }}</small></article>{% endfor %}</section>
+<section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Truthful status</p><h2>Recent authorized runs</h2></div></div>{% if recent %}<div class="activity-list">{% for run in recent %}<a href="{{ url_for('forensic_tools.run_detail',run_id=run.id) }}"><span class="badge">{{ run.status }}</span><strong>{{ run.run_reference }} · {{ run.tool_name }}</strong><small>{{ run.case.case_number }} · {{ run.evidence.evidence_number }} · {{ run.started_at.strftime('%d %b %Y, %H:%M UTC') }}</small></a>{% endfor %}</div>{% else %}<p class="section-empty">No external-tool runs are visible to your authorized cases.</p>{% endif %}</section>
+{% endblock %}

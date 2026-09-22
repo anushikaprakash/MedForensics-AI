@@ -1,0 +1,109 @@
+{
+  "samples": [
+    {
+      "class": "NORMAL",
+      "model_record_sha256": "b19978826e6e717d984229cac698541230ef39aeadb887b6267c8c222f06101a",
+      "observable_category": "Authentication",
+      "parser": "Generic CSV Parser 1.0",
+      "sample_id": "M3-ce49af9d0aba16cdbe1a7621",
+      "trace": [
+        "SIM-2027-000001",
+        "MERIDIAN-PKG-SIM-2027-000001",
+        "ART-SIM-2027-000001-AUTHENTICATION",
+        "ART-SIM-2027-000001-AUTHENTICATION:CSV row 2",
+        "M3-ce49af9d0aba16cdbe1a7621"
+      ],
+      "verified": true
+    },
+    {
+      "class": "AUTHENTICATION_ANOMALY",
+      "model_record_sha256": "9316be3f70e8476fa2a5ecdcd8ce94b832dfe7273fce1aeeedf3396183f28116",
+      "observable_category": "Authentication",
+      "parser": "Generic CSV Parser 1.0",
+      "sample_id": "M3-effa922053ebb5ce7f4b7135",
+      "trace": [
+        "SIM-2027-000002",
+        "MERIDIAN-PKG-SIM-2027-000002",
+        "ART-SIM-2027-000002-AUTHENTICATION",
+        "ART-SIM-2027-000002-AUTHENTICATION:CSV row 2",
+        "M3-effa922053ebb5ce7f4b7135"
+      ],
+      "verified": true
+    },
+    {
+      "class": "NETWORK_ANOMALY",
+      "model_record_sha256": "8bf38a6b6bb2097813a8f01b22da61afe97cdbdd856a651d47917bb0456659c9",
+      "observable_category": "Network",
+      "parser": "Generic CSV Parser 1.0",
+      "sample_id": "M3-e80c0f17caf066809a58d900",
+      "trace": [
+        "SIM-2027-000013",
+        "MERIDIAN-PKG-SIM-2027-000013",
+        "ART-SIM-2027-000013-FIREWALL_NETWORK",
+        "ART-SIM-2027-000013-FIREWALL_NETWORK:CSV row 2",
+        "M3-e80c0f17caf066809a58d900"
+      ],
+      "verified": true
+    },
+    {
+      "class": "SUSPICIOUS_EHR_ACCESS",
+      "model_record_sha256": "4eb0c0a99248ee90934d65bb31c6b2635afdaaa9dedf082676c6b87c8967292e",
+      "observable_category": "EHR Access",
+      "parser": "Generic JSON Parser 1.0",
+      "sample_id": "M3-0c4ae9943914471eea6954e7",
+      "trace": [
+        "SIM-2027-000018",
+        "MERIDIAN-PKG-SIM-2027-000018",
+        "ART-SIM-2027-000018-EHR_AUDIT",
+        "ART-SIM-2027-000018-EHR_AUDIT:JSON record 1",
+        "M3-0c4ae9943914471eea6954e7"
+      ],
+      "verified": true
+    },
+    {
+      "class": "FILE_RANSOMWARE_ACTIVITY",
+      "model_record_sha256": "11cabdfa8932e1581a63ed3621ef38e793605f98b998788cb91e8911a983dd7f",
+      "observable_category": "File Activity",
+      "parser": "Generic Synthetic Log Parser 1.0",
+      "sample_id": "M3-cccfc3c5c686337e7eb84122",
+      "trace": [
+        "SIM-2027-000004",
+        "MERIDIAN-PKG-SIM-2027-000004",
+        "ART-SIM-2027-000004-FILE_ACTIVITY",
+        "ART-SIM-2027-000004-FILE_ACTIVITY:LOG line 1",
+        "M3-cccfc3c5c686337e7eb84122"
+      ],
+      "verified": true
+    },
+    {
+      "class": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "model_record_sha256": "46198950c3f77979acb5cf829d534dc0cebfa5f794abb0c5219b8e91a7cb0832",
+      "observable_category": "Medical Device",
+      "parser": "Generic JSON Parser 1.0",
+      "sample_id": "M3-4ac3bb8d8678c59852820790",
+      "trace": [
+        "SIM-2027-000001",
+        "MERIDIAN-PKG-SIM-2027-000001",
+        "ART-SIM-2027-000001-DEVICE_TELEMETRY",
+        "ART-SIM-2027-000001-DEVICE_TELEMETRY:JSON record 1",
+        "M3-4ac3bb8d8678c59852820790"
+      ],
+      "verified": true
+    },
+    {
+      "class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "model_record_sha256": "d16b486de53cd9038c02af6195b3afdb1fe4121f29e1fe09b69a07c0ef2949e4",
+      "observable_category": "System",
+      "parser": "Generic Synthetic Log Parser 1.0",
+      "sample_id": "M3-5f2057098d3e9d65c9e37a7e",
+      "trace": [
+        "SIM-2027-000005",
+        "MERIDIAN-PKG-SIM-2027-000005",
+        "ART-SIM-2027-000005-SYSTEM_APPLICATION",
+        "ART-SIM-2027-000005-SYSTEM_APPLICATION:LOG line 1",
+        "M3-5f2057098d3e9d65c9e37a7e"
+      ],
+      "verified": true
+    }
+  ]
+}

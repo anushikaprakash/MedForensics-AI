@@ -1,0 +1,49 @@
+{
+  "deterministic_claims_unchanged": true,
+  "deterministic_findings_unchanged": true,
+  "evidence_and_deterministic_state_unchanged": true,
+  "evidence_hashes_after": [
+    "a79888410d189a5f6677b7aac0e553980e095046b0b3bdd775ccaf831da80d63",
+    "6e9156ee591692ddb460753517cf8f349cc3b6d15fce288278e2c990ed8ad32a",
+    "002f394c3e4c1e82fa70555415fa42815a8539d78eb344530db0b83b0a9cd7a2",
+    "74cf328dc872e44d7b926ce1f10460a49cbfcd0297535699aacc212f647fdc3d",
+    "60b575dc8493c72735a5f5ce2d661f8dda14511eaaf9e88c11c7c6c930de5478",
+    "d233bbfbfc4039538d5913c5d35d54c9cff938a3fc32ccf84b2a4080ef8d2dbc",
+    "418e10daf8bc4a33904e8e44fe74a0eba6a88f77b51b97e3e995ae034206112b"
+  ],
+  "evidence_hashes_before": [
+    "a79888410d189a5f6677b7aac0e553980e095046b0b3bdd775ccaf831da80d63",
+    "6e9156ee591692ddb460753517cf8f349cc3b6d15fce288278e2c990ed8ad32a",
+    "002f394c3e4c1e82fa70555415fa42815a8539d78eb344530db0b83b0a9cd7a2",
+    "74cf328dc872e44d7b926ce1f10460a49cbfcd0297535699aacc212f647fdc3d",
+    "60b575dc8493c72735a5f5ce2d661f8dda14511eaaf9e88c11c7c6c930de5478",
+    "d233bbfbfc4039538d5913c5d35d54c9cff938a3fc32ccf84b2a4080ef8d2dbc",
+    "418e10daf8bc4a33904e8e44fe74a0eba6a88f77b51b97e3e995ae034206112b"
+  ],
+  "failure_isolation": {
+    "corrupted_bundle_detected": true,
+    "deterministic_output_remained_available": true,
+    "no_fabricated_mfai_prediction": true,
+    "reason_code": "BUNDLE_INTEGRITY_FAILURE"
+  },
+  "release_hash_entries_checked": 40,
+  "release_hash_mismatches": [],
+  "synthetic_demo": {
+    "case_reference": "MF-2026-0001",
+    "event_reference": "EN-2026-000022",
+    "hospital": "Meridian Care Hospital (Synthetic)",
+    "integrity_status": "VERIFIED",
+    "mfai_available": true,
+    "model_version": "1.0.0-phase11-optimized-candidate",
+    "report_generated": true,
+    "report_mfai_records": 10
+  },
+  "synthetic_inference_safety": {
+    "clinical_diagnosis": false,
+    "forensic_proof": false,
+    "investigator_assistance_only": true,
+    "legal_conclusion": false
+  },
+  "verification_version": "1.0.0",
+  "verified_bundle_loaded": true
+}

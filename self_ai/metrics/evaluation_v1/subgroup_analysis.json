@@ -1,0 +1,161 @@
+{
+  "subgroups": [
+    {
+      "accuracy": 1.0,
+      "class_count_present": 7,
+      "class_ids_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "error_rate": 0.0,
+      "feature": "after_hours",
+      "feature_value": 0,
+      "group": "normal_hours",
+      "macro_f1": 1.0,
+      "macro_f1_warning": null,
+      "sample_count": 1489,
+      "sufficient_sample_count": true
+    },
+    {
+      "accuracy": 1.0,
+      "class_count_present": 7,
+      "class_ids_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "error_rate": 0.0,
+      "feature": "after_hours",
+      "feature_value": 1,
+      "group": "after_hours",
+      "macro_f1": 1.0,
+      "macro_f1_warning": null,
+      "sample_count": 601,
+      "sufficient_sample_count": true
+    },
+    {
+      "accuracy": 1.0,
+      "class_count_present": 7,
+      "class_ids_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "error_rate": 0.0,
+      "feature": "weekend",
+      "feature_value": 0,
+      "group": "weekday",
+      "macro_f1": 1.0,
+      "macro_f1_warning": null,
+      "sample_count": 1424,
+      "sufficient_sample_count": true
+    },
+    {
+      "accuracy": 1.0,
+      "class_count_present": 7,
+      "class_ids_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "error_rate": 0.0,
+      "feature": "weekend",
+      "feature_value": 1,
+      "group": "weekend",
+      "macro_f1": 1.0,
+      "macro_f1_warning": null,
+      "sample_count": 666,
+      "sufficient_sample_count": true
+    },
+    {
+      "accuracy": 1.0,
+      "class_count_present": 3,
+      "class_ids_present": [
+        0,
+        4,
+        6
+      ],
+      "error_rate": 0.0,
+      "feature": "ip_is_private",
+      "feature_value": 0,
+      "group": "non_private_or_absent_ip",
+      "macro_f1": 0.42857142857142855,
+      "macro_f1_warning": "macro F1 uses all canonical classes; absent true classes contribute zero, so interpret it with accuracy and class coverage",
+      "sample_count": 641,
+      "sufficient_sample_count": true
+    },
+    {
+      "accuracy": 1.0,
+      "class_count_present": 5,
+      "class_ids_present": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "error_rate": 0.0,
+      "feature": "ip_is_private",
+      "feature_value": 1,
+      "group": "private_ip",
+      "macro_f1": 0.7142857142857143,
+      "macro_f1_warning": "macro F1 uses all canonical classes; absent true classes contribute zero, so interpret it with accuracy and class coverage",
+      "sample_count": 1449,
+      "sufficient_sample_count": true
+    },
+    {
+      "accuracy": 1.0,
+      "class_count_present": 7,
+      "class_ids_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "error_rate": 0.0,
+      "feature": "scheduled_authorized_context",
+      "feature_value": 0,
+      "group": "not_scheduled_authorized",
+      "macro_f1": 1.0,
+      "macro_f1_warning": null,
+      "sample_count": 1852,
+      "sufficient_sample_count": true
+    },
+    {
+      "accuracy": 1.0,
+      "class_count_present": 1,
+      "class_ids_present": [
+        0
+      ],
+      "error_rate": 0.0,
+      "feature": "scheduled_authorized_context",
+      "feature_value": 1,
+      "group": "scheduled_authorized",
+      "macro_f1": 0.14285714285714285,
+      "macro_f1_warning": "macro F1 uses all canonical classes; absent true classes contribute zero, so interpret it with accuracy and class coverage",
+      "sample_count": 238,
+      "sufficient_sample_count": true
+    }
+  ],
+  "terminology": "operational subgroups; not human demographic fairness groups"
+}

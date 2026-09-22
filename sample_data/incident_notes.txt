@@ -1,0 +1,12 @@
+Synthetic Incident Notes - Meridian Care Hospital
+Date: 2026-07-18
+
+This file describes a fictional ransomware investigation for software testing.
+At 02:22 UTC, synthetic firewall alerts correlated with activity from private IP address 10.24.1.31.
+The fictional accounts admin_test, nurse_04, and service_backup are test identifiers only.
+No real hospital, patient, credential, or clinical record is represented.
+2026-07-18T02:11:04Z INFO investigator_test observed suspicious login attempts from 10.24.8.14.
+2026-07-18T02:19:52Z WARN investigator_test recorded abnormal EHR access by admin_test.
+2026-07-18T02:34:11Z CRITICAL investigator_test recorded synthetic ransomware file activity.
+2026-07-18T02:41:09Z ERROR investigator_test recorded medical-device configuration disruption.
+2026-07-18T02:46:00Z CRITICAL investigator_test recorded hospital systems becoming unavailable.

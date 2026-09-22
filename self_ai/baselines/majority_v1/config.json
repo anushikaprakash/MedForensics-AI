@@ -1,0 +1,17 @@
+{
+  "baseline": "majority_class",
+  "fitted_on": "training partition only",
+  "majority_class_id": 0,
+  "majority_class_name": "NORMAL",
+  "tie_policy": "lowest canonical class ID",
+  "training_class_counts": {
+    "AUTHENTICATION_ANOMALY": 1292,
+    "FILE_RANSOMWARE_ACTIVITY": 1440,
+    "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1320,
+    "NETWORK_ANOMALY": 1320,
+    "NORMAL": 1790,
+    "SUSPICIOUS_EHR_ACCESS": 1272,
+    "SYSTEM_AVAILABILITY_INCIDENT": 1416
+  },
+  "version": "1.0.0"
+}

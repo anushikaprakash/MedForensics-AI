@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MFAI Synthetic Forensic Event Dataset Record",
+  "schema_version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sample_id", "features", "target", "provenance", "split", "versions"],
+  "properties": {
+    "sample_id": {"type": "string", "pattern": "^MFAI-EVT-[0-9]{8}$", "description": "Opaque sequential identifier that must not encode class or scenario."},
+    "features": {"type": "object", "description": "Exactly the ordered model-input values defined by feature_schema_v1.json; provenance and target fields are forbidden here.", "additionalProperties": {"type": "number"}},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label_id", "label_name", "annotation_basis"],
+      "properties": {
+        "label_id": {"type": "integer", "minimum": 0, "maximum": 6},
+        "label_name": {"type": "string", "enum": ["NORMAL", "AUTHENTICATION_ANOMALY", "NETWORK_ANOMALY", "SUSPICIOUS_EHR_ACCESS", "FILE_RANSOMWARE_ACTIVITY", "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY", "SYSTEM_AVAILABILITY_INCIDENT"]},
+        "annotation_basis": {"type": "string", "description": "Versioned event-level ground-truth rule; never a model feature."}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["synthetic", "scenario_family_id", "scenario_instance_id", "source_event_id", "generation_seed"],
+      "properties": {
+        "synthetic": {"const": true},
+        "scenario_family_id": {"type": "string"},
+        "scenario_instance_id": {"type": "string", "description": "Atomic grouping key for split assignment."},
+        "source_scenario_code": {"type": "string"},
+        "source_event_id": {"type": "string"},
+        "normalized_event_reference": {"type": ["string", "null"]},
+        "source_evidence_reference": {"type": ["string", "null"]},
+        "generation_seed": {"type": "integer"},
+        "generator_version": {"type": "string"},
+        "source_record_hash": {"type": ["string", "null"], "description": "Real SHA-256 only after the source record exists."}
+      }
+    },
+    "split": {"type": "string", "enum": ["train", "validation", "test"], "description": "Assigned once at scenario-instance level; test remains locked."},
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset", "feature_schema", "label_schema", "scenario_schema"],
+      "properties": {
+        "dataset": {"type": "string"},
+        "feature_schema": {"const": "1.0.0"},
+        "label_schema": {"const": "1.0.0"},
+        "scenario_schema": {"const": "1.0.0"}
+      }
+    }
+  },
+  "separation_invariant": "Only features is supplied to the model. target, provenance, split, and versions are excluded from model input."
+}

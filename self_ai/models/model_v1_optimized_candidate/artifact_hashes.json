@@ -1,0 +1,13 @@
+{
+  "algorithm": "SHA-256",
+  "self_hash": "not stored; avoids circular self-hash",
+  "sha256": {
+    "README.md": "4d94d63118d5995d09842d21b5d3451644b46b90ab6618923a05f21aaa929910",
+    "model_config.json": "9592a9ee90bf6f9c8ab14c27539a6d463b6dc34d28d9100ae0262f6986fe1314",
+    "selection_manifest.json": "76cfa4ad2db922f5c580b1c933cb42ed7b0501e37ea956107d269875790e7eab",
+    "training_history.json": "b2638f9b5c5917a9d2bf32cc1c5f2430f0031000d643196c1feaafa2d49ce2f5",
+    "training_manifest.json": "ee271db9afd4c21dc65693bc36eb1595aef869257b16da8651aae9120ff35742",
+    "validation_metrics.json": "c782598ef75037ab241e7b843fd489366abe0f0e6e1b053827774bf04bd1954d",
+    "weights.npz": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4"
+  }
+}

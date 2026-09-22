@@ -1,0 +1,8 @@
+<article class="timeline-item">
+  <span class="timeline-sequence">{{ entry.sequence_number }}</span>
+  <div><div class="action-row"><strong>{{ entry.event_label }}</strong>{% if entry.is_bookmarked %}<span class="badge">Bookmarked</span>{% endif %}<span class="badge">{{ entry.importance }}</span></div>
+  <p class="timeline-time">{% if entry.displayed_timestamp %}{{ entry.displayed_timestamp.strftime('%d %b %Y, %H:%M:%S') }}{% else %}Unresolved time{% endif %} &middot; {{ entry.timestamp_status }}</p>
+  <p>{{ entry.normalized_event.event_category }} &middot; Source Severity: {{ entry.normalized_event.severity }} &middot; {{ entry.normalized_event.source_system or 'Unknown source' }}</p>
+  <p>{{ entry.normalized_event.description|truncate(180) }}</p><small>{{ entry.normalized_event.evidence.evidence_number }} &middot; {{ entry.normalized_event.username or entry.normalized_event.actor or 'No actor recorded' }}{% if entry.normalized_event.ip_address %} &middot; {{ entry.normalized_event.ip_address }}{% endif %}</small>
+  <div><a href="{{ url_for('timeline.entry_detail', entry_id=entry.id) }}">View Details</a></div></div>
+</article>

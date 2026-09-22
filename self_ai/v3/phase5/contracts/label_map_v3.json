@@ -1,0 +1,33 @@
+{
+  "labels": [
+    {
+      "id": 0,
+      "name": "NORMAL"
+    },
+    {
+      "id": 1,
+      "name": "AUTHENTICATION_ANOMALY"
+    },
+    {
+      "id": 2,
+      "name": "NETWORK_ANOMALY"
+    },
+    {
+      "id": 3,
+      "name": "SUSPICIOUS_EHR_ACCESS"
+    },
+    {
+      "id": 4,
+      "name": "FILE_RANSOMWARE_ACTIVITY"
+    },
+    {
+      "id": 5,
+      "name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY"
+    },
+    {
+      "id": 6,
+      "name": "SYSTEM_AVAILABILITY_INCIDENT"
+    }
+  ],
+  "version": "3.0.0"
+}

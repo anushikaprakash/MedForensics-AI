@@ -1,0 +1,4 @@
+timestamp,source,event_type,user,source_ip,destination_ip,hostname,process_name,action,details
+2026-02-14T01:58:12Z,Windows Security,authentication,svc_backup,203.0.113.77,10.20.4.15,MCH-DC01,lsass.exe,failed_login,Failed authentication attempt 1 of 5
+2026-02-14T02:00:04Z,Windows Security,authentication,svc_backup,203.0.113.77,10.20.4.15,MCH-DC01,lsass.exe,failed_login,Repeated failed authentication attempt
+2026-02-14T02:03:41Z,Windows Security,authentication,svc_backup,203.0.113.77,10.20.4.15,MCH-DC01,lsass.exe,successful_login,Successful login from unusual external IP

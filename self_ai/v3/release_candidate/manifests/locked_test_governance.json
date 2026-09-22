@@ -1,0 +1,21 @@
+{
+  "access_allowed": false,
+  "access_count": 0,
+  "dataset_version": "3.0.0",
+  "evaluation_performed": false,
+  "integrity_hash_verification_is_not_row_inspection": true,
+  "partition": "LOCKED_TEST",
+  "preprocessing_fit_use": false,
+  "row_level_access_count_after_freeze": 0,
+  "selection_use": false,
+  "status": "FROZEN",
+  "training_use": false,
+  "unlock_requirements": [
+    "architecture frozen",
+    "features frozen",
+    "preprocessing frozen",
+    "model candidate frozen",
+    "thresholds frozen",
+    "evaluation plan frozen"
+  ]
+}

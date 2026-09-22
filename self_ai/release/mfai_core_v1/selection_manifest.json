@@ -1,0 +1,130 @@
+{
+  "all_candidate_results": [
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "candidate_id": "A0",
+      "total_parameters": 1959,
+      "validation_loss": 6.672033095699426e-05,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "candidate_id": "A1",
+      "total_parameters": 1959,
+      "validation_loss": 0.00036576388757537237,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "candidate_id": "A2",
+      "total_parameters": 1959,
+      "validation_loss": 4.367027966918377e-05,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "architecture": [
+        40,
+        48,
+        24,
+        7
+      ],
+      "candidate_id": "A3",
+      "total_parameters": 3319,
+      "validation_loss": 7.02461459218323e-05,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "architecture": [
+        40,
+        24,
+        12,
+        7
+      ],
+      "candidate_id": "A4",
+      "total_parameters": 1375,
+      "validation_loss": 6.67682270771508e-05,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "candidate_id": "A5",
+      "total_parameters": 1959,
+      "validation_loss": 5.1269216014596306e-05,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "architecture": [
+        40,
+        32,
+        16,
+        7
+      ],
+      "candidate_id": "A6",
+      "total_parameters": 1959,
+      "validation_loss": 0.00012312829511758653,
+      "validation_macro_f1": 1.0
+    }
+  ],
+  "complexity_rule": "fewest parameters within the practical-equivalence pool",
+  "decision": {
+    "maximum_validation_macro_f1": 1.0,
+    "practical_f1_tolerance": 0.002,
+    "practically_equivalent_candidate_ids": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "rule_applied": "highest validation macro F1; candidates within practical tolerance are equivalent; then fewest parameters; then lower validation loss; then stable candidate ID",
+    "selected_candidate_id": "A4",
+    "selected_total_parameters": 1375,
+    "selected_using_validation_only": true,
+    "selected_validation_loss": 6.67682270771508e-05,
+    "selected_validation_macro_f1": 1.0,
+    "test_evaluated": false
+  },
+  "practical_tolerance": 0.002,
+  "reference_candidate": "A0",
+  "selected_candidate_id": "A4",
+  "selected_candidate_reproducibility": {
+    "artifact_hashes_identical": true,
+    "best_epoch_identical": true,
+    "passed": true,
+    "primary_core_hash": "8519bf12fa50a8845c69867e80e98d5ff21193f29ce198570bb4c0e6cda9f5b2",
+    "repeated_core_hash": "8519bf12fa50a8845c69867e80e98d5ff21193f29ce198570bb4c0e6cda9f5b2",
+    "stopping_epoch_identical": true,
+    "training_history_identical": true,
+    "validation_metrics_identical": true,
+    "validation_predictions_identical": true,
+    "weights_identical": true
+  },
+  "selected_using_validation_only": true,
+  "selection_primary_metric": "validation_macro_f1",
+  "selection_primary_value": 1.0,
+  "selection_version": "1.0.0",
+  "test_evaluated": false,
+  "tie_breaker_metric": "validation_loss"
+}

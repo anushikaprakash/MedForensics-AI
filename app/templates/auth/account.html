@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My account · MedForensics AI{% endblock %}
+{% block content %}
+<section class="page-section">
+    <p class="eyebrow">Account</p><h1>{{ current_user.display_name }}</h1>
+    <div class="detail-grid">
+        <article class="scope-card"><h2>Identity</h2><dl>
+            <dt>Username</dt><dd>{{ current_user.username }}</dd>
+            <dt>Email</dt><dd>{{ current_user.email or 'Not set' }}</dd>
+            <dt>Application role</dt><dd>{{ current_user.role }}</dd>
+            <dt>Last sign-in</dt><dd>{{ current_user.last_login_at or 'Not recorded' }}</dd>
+        </dl><a class="button button-primary" href="{{ url_for('auth.change_password') }}">Change password</a></article>
+    </div>
+</section>
+{% endblock %}

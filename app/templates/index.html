@@ -1,0 +1,17 @@
+{% extends "dashboard/shell.html" %}
+{% block content %}
+<div class="mf-grid">
+<div class="mf-center">
+{% include 'dashboard/_hero.html' %}
+{% include 'dashboard/_metrics.html' %}
+{% include 'dashboard/_cases.html' %}
+</div>
+{% include 'dashboard/_rail.html' %}
+</div>
+<details class="dashboard-details"><summary>Investigation workspace · additional metrics</summary><div>
+<p>Verified Evidence: {{ dashboard.metrics.verified_evidence }} · Parsed Events: {{ dashboard.metrics.parsed_events }} · Active Findings: {{ dashboard.metrics.active_findings }} · Claims Awaiting Review: {{ dashboard.metrics.claims_awaiting_review }} · Generated Reports: {{ dashboard.metrics.generated_reports }}</p>
+<p>Case module shortcuts open the most recently updated authorized case. Choose another investigation from Cases.</p>
+<a href="{{ url_for('investigation.system_architecture') }}">System architecture</a>
+<p>MedForensics AI v{{ app_version }} · Synthetic evidence only · Findings require human review.</p>
+</div></details>
+{% endblock %}

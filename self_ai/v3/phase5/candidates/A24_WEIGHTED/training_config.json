@@ -1,0 +1,14 @@
+{
+  "batch_size": 256,
+  "candidate_id": "A24_WEIGHTED",
+  "hidden": [
+    24,
+    12
+  ],
+  "learning_rate": 0.03,
+  "max_epochs": 80,
+  "minimum_delta": 1e-05,
+  "patience": 12,
+  "seed": 350101,
+  "weighted": true
+}

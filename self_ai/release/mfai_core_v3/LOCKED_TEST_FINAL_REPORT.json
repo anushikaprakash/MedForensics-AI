@@ -1,0 +1,172 @@
+{
+  "calibration": {
+    "ece": 0.05250687697919768
+  },
+  "candidate_hash": "e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7",
+  "confidence_distribution": {
+    "high_confidence_count": 4037,
+    "low_confidence_count": 763,
+    "maximum": 0.9999938960522228,
+    "mean": 0.9005588096344184,
+    "median": 0.9576725180373451,
+    "minimum": 0.39261213348203644,
+    "threshold": 0.78
+  },
+  "dataset_version": "3.0.0",
+  "evaluated_at": "2026-09-21T15:07:32.592898+00:00",
+  "evaluation_protocol_hash": "19dca974e9f20a22f90c14880900234f207bc43ff0a86e368a87dc1b9dc60c4e",
+  "metrics": {
+    "accuracy": 0.8535416666666666,
+    "balanced_accuracy": 0.9398809523809524,
+    "confusion_matrix": [
+      [
+        1252,
+        42,
+        201,
+        14,
+        0,
+        206,
+        205
+      ],
+      [
+        2,
+        478,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        15,
+        0,
+        465,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        0,
+        462,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        480,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        480,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        480
+      ]
+    ],
+    "confusion_matrix_convention": "rows=true labels; columns=predicted labels",
+    "macro_f1": 0.8803142127523208,
+    "macro_precision": 0.8516086510494075,
+    "macro_recall": 0.9398809523809524,
+    "normal_false_positive_rate": 0.34791666666666665,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "NORMAL",
+        "f1": 0.7807920174618023,
+        "false_negative_rate": 0.34791666666666665,
+        "false_positive_rate": 0.012152777777777778,
+        "precision": 0.9728049728049728,
+        "recall": 0.6520833333333333,
+        "support": 1920
+      },
+      {
+        "class_id": 1,
+        "class_name": "AUTHENTICATION_ANOMALY",
+        "f1": 0.956,
+        "false_negative_rate": 0.004166666666666667,
+        "false_positive_rate": 0.009722222222222222,
+        "precision": 0.9192307692307692,
+        "recall": 0.9958333333333333,
+        "support": 480
+      },
+      {
+        "class_id": 2,
+        "class_name": "NETWORK_ANOMALY",
+        "f1": 0.8115183246073298,
+        "false_negative_rate": 0.03125,
+        "false_positive_rate": 0.04652777777777778,
+        "precision": 0.6981981981981982,
+        "recall": 0.96875,
+        "support": 480
+      },
+      {
+        "class_id": 3,
+        "class_name": "SUSPICIOUS_EHR_ACCESS",
+        "f1": 0.9665271966527197,
+        "false_negative_rate": 0.0375,
+        "false_positive_rate": 0.0032407407407407406,
+        "precision": 0.9705882352941176,
+        "recall": 0.9625,
+        "support": 480
+      },
+      {
+        "class_id": 4,
+        "class_name": "FILE_RANSOMWARE_ACTIVITY",
+        "f1": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 480
+      },
+      {
+        "class_id": 5,
+        "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+        "f1": 0.8233276157804459,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.047685185185185185,
+        "precision": 0.6997084548104956,
+        "recall": 1.0,
+        "support": 480
+      },
+      {
+        "class_id": 6,
+        "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+        "f1": 0.8240343347639485,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.047453703703703706,
+        "precision": 0.7007299270072993,
+        "recall": 1.0,
+        "support": 480
+      }
+    ],
+    "weighted_f1": 0.8504575541651653,
+    "zero_division_policy": "return 0.0 and record the affected class/metric",
+    "zero_divisions": []
+  },
+  "partition": "LOCKED_TEST",
+  "post_test_tuning": "NONE",
+  "sample_count": 4800,
+  "status": "IMMUTABLE ONE-TIME RESULT",
+  "used_for_further_model_selection": false
+}

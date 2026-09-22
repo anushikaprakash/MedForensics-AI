@@ -1,0 +1,7 @@
+[
+  {"timestamp":"2026-02-14T02:08:19Z","source":"EDR","event_type":"process_creation","user":"svc_backup","source_ip":"10.20.4.15","hostname":"MCH-FS01","process_name":"powershell.exe","action":"execute","details":"PowerShell launched with -EncodedCommand (-enc) SQBFAFgA synthetic payload"},
+  {"timestamp":"2026-02-14T02:11:03Z","source":"Proxy","event_type":"file_download","user":"svc_backup","source_ip":"10.20.4.15","destination_ip":"198.51.100.42","hostname":"MCH-FS01","process_name":"powershell.exe","action":"download","details":"Downloaded synthetic test payload update.bin"},
+  {"timestamp":"2026-02-14T02:14:22Z","source":"EDR","event_type":"defense_evasion","user":"svc_backup","hostname":"MCH-FS01","process_name":"powershell.exe","action":"disable","details":"Windows security tool Defender disabled"},
+  {"timestamp":"2026-02-14T02:18:44Z","source":"File Audit","event_type":"rapid_file_modification","user":"svc_backup","hostname":"MCH-FS01","process_name":"encryptor-demo.exe","action":"modify","details":"412 synthetic files modified within 60 seconds"},
+  {"timestamp":"2026-02-14T02:20:01Z","source":"File Audit","event_type":"ransom_note_creation","user":"svc_backup","hostname":"MCH-FS01","process_name":"encryptor-demo.exe","action":"created","details":"Ransom note README_RESTORE_SYNTHETIC.txt created"}
+]

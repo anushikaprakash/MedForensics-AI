@@ -1,0 +1,67 @@
+{
+  "demo_theme": "high-volume EHR access sequence",
+  "event": {
+    "actor": "synthetic.clinician",
+    "context_scope_id": "SYN-DEMO-004",
+    "description": "Synthetic EHR record was viewed after hours.",
+    "device_id": null,
+    "event_action": "record_viewed",
+    "event_category": "EHR Access",
+    "event_timestamp": "2026-08-19T23:04:00Z",
+    "hostname": "synthetic-ehr-01",
+    "ip_address": "10.20.0.41",
+    "severity": "High",
+    "source_event_id": "SYN-DEMO-004-E004",
+    "source_system": "Synthetic EHR Audit",
+    "username": "synthetic.clinician04"
+  },
+  "fixture_schema_version": "1.0.0",
+  "prior_events": [
+    {
+      "actor": "synthetic.clinician",
+      "context_scope_id": "SYN-DEMO-004",
+      "description": "Synthetic EHR record was viewed.",
+      "device_id": null,
+      "event_action": "record_viewed",
+      "event_category": "EHR Access",
+      "event_timestamp": "2026-08-19T23:01:00Z",
+      "hostname": "synthetic-ehr-01",
+      "ip_address": "10.20.0.41",
+      "severity": "Medium",
+      "source_event_id": "SYN-DEMO-004-E001",
+      "source_system": "Synthetic EHR Audit",
+      "username": "synthetic.clinician04"
+    },
+    {
+      "actor": "synthetic.clinician",
+      "context_scope_id": "SYN-DEMO-004",
+      "description": "Synthetic EHR record was viewed.",
+      "device_id": null,
+      "event_action": "record_viewed",
+      "event_category": "EHR Access",
+      "event_timestamp": "2026-08-19T23:02:00Z",
+      "hostname": "synthetic-ehr-01",
+      "ip_address": "10.20.0.41",
+      "severity": "Medium",
+      "source_event_id": "SYN-DEMO-004-E002",
+      "source_system": "Synthetic EHR Audit",
+      "username": "synthetic.clinician04"
+    },
+    {
+      "actor": "synthetic.clinician",
+      "context_scope_id": "SYN-DEMO-004",
+      "description": "Synthetic EHR record was viewed.",
+      "device_id": null,
+      "event_action": "record_viewed",
+      "event_category": "EHR Access",
+      "event_timestamp": "2026-08-19T23:03:00Z",
+      "hostname": "synthetic-ehr-01",
+      "ip_address": "10.20.0.41",
+      "severity": "Medium",
+      "source_event_id": "SYN-DEMO-004-E003",
+      "source_system": "Synthetic EHR Audit",
+      "username": "synthetic.clinician04"
+    }
+  ],
+  "synthetic": true
+}

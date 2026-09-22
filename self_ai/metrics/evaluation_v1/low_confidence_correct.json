@@ -1,0 +1,175 @@
+{
+  "provenance_is_model_input": false,
+  "samples": [
+    {
+      "ground_truth_event_role": "hard_negative",
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9895406025648182,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00012065",
+      "scenario_family_id": "SF-AUTHENTICATION-SEQUENCE",
+      "selected_observable_values": {
+        "event_action": "login_failed",
+        "event_category": "Authentication",
+        "severity": "Low"
+      },
+      "top_softmax_score": 0.9947681387393175,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9947681387393175
+    },
+    {
+      "ground_truth_event_role": "hard_negative",
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9914860792851147,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00000061",
+      "scenario_family_id": "SF-AUTHENTICATION-SEQUENCE",
+      "selected_observable_values": {
+        "event_action": "login_failed",
+        "event_category": "Authentication",
+        "severity": "Low"
+      },
+      "top_softmax_score": 0.9957382953433793,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9957382953433793
+    },
+    {
+      "ground_truth_event_role": "ransom_note_indicator",
+      "predicted_class": "FILE_RANSOMWARE_ACTIVITY",
+      "prediction_margin": 0.9965172351854813,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00004500",
+      "scenario_family_id": "SF-RANSOMWARE-PROGRESSION",
+      "selected_observable_values": {
+        "event_action": "note_indicator",
+        "event_category": "Malware",
+        "severity": "Critical"
+      },
+      "top_softmax_score": 0.9977602995677806,
+      "true_class": "FILE_RANSOMWARE_ACTIVITY",
+      "true_class_softmax_score": 0.9977602995677806
+    },
+    {
+      "ground_truth_event_role": "hard_negative",
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9962635092978787,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00004134",
+      "scenario_family_id": "SF-BENIGN-MAINTENANCE",
+      "selected_observable_values": {
+        "event_action": "service_unavailable",
+        "event_category": "System",
+        "severity": "Low"
+      },
+      "top_softmax_score": 0.9981229892388541,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9981229892388541
+    },
+    {
+      "ground_truth_event_role": "credential_success_after_failures",
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "prediction_margin": 0.9969976608626471,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00012051",
+      "scenario_family_id": "SF-AUTHENTICATION-SEQUENCE",
+      "selected_observable_values": {
+        "event_action": "login_success",
+        "event_category": "Authentication",
+        "severity": "High"
+      },
+      "top_softmax_score": 0.9982754315724591,
+      "true_class": "AUTHENTICATION_ANOMALY",
+      "true_class_softmax_score": 0.9982754315724591
+    },
+    {
+      "ground_truth_event_role": "ransom_note_indicator",
+      "predicted_class": "FILE_RANSOMWARE_ACTIVITY",
+      "prediction_margin": 0.9973438904181988,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00008711",
+      "scenario_family_id": "SF-RANSOMWARE-PROGRESSION",
+      "selected_observable_values": {
+        "event_action": "note_indicator",
+        "event_category": "Malware",
+        "severity": "Critical"
+      },
+      "top_softmax_score": 0.9984312738326246,
+      "true_class": "FILE_RANSOMWARE_ACTIVITY",
+      "true_class_softmax_score": 0.9984312738326246
+    },
+    {
+      "ground_truth_event_role": "credential_failure_burst",
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "prediction_margin": 0.9973032493868926,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00004555",
+      "scenario_family_id": "SF-RANSOMWARE-PROGRESSION",
+      "selected_observable_values": {
+        "event_action": "login_failed",
+        "event_category": "Authentication",
+        "severity": "Low"
+      },
+      "top_softmax_score": 0.9986370143945089,
+      "true_class": "AUTHENTICATION_ANOMALY",
+      "true_class_softmax_score": 0.9986370143945089
+    },
+    {
+      "ground_truth_event_role": "hard_negative",
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9972912628731484,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00012333",
+      "scenario_family_id": "SF-BENIGN-MAINTENANCE",
+      "selected_observable_values": {
+        "event_action": "login_failed",
+        "event_category": "Authentication",
+        "severity": "Low"
+      },
+      "top_softmax_score": 0.9986434113818279,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9986434113818279
+    },
+    {
+      "ground_truth_event_role": "ransom_note_indicator",
+      "predicted_class": "FILE_RANSOMWARE_ACTIVITY",
+      "prediction_margin": 0.9977384754204611,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00008763",
+      "scenario_family_id": "SF-RANSOMWARE-PROGRESSION",
+      "selected_observable_values": {
+        "event_action": "note_indicator",
+        "event_category": "Malware",
+        "severity": "Critical"
+      },
+      "top_softmax_score": 0.9986527149253263,
+      "true_class": "FILE_RANSOMWARE_ACTIVITY",
+      "true_class_softmax_score": 0.9986527149253263
+    },
+    {
+      "ground_truth_event_role": "credential_failure_burst",
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "prediction_margin": 0.9973981414972829,
+      "provenance_available": true,
+      "provenance_is_model_input": false,
+      "sample_id": "MFAI-EVT-00010060",
+      "scenario_family_id": "SF-RANSOMWARE-PROGRESSION",
+      "selected_observable_values": {
+        "event_action": "login_failed",
+        "event_category": "Authentication",
+        "severity": "Low"
+      },
+      "top_softmax_score": 0.9986874646962471,
+      "true_class": "AUTHENTICATION_ANOMALY",
+      "true_class_softmax_score": 0.9986874646962471
+    }
+  ]
+}

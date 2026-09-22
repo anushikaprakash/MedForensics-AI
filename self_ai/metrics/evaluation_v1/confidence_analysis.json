@@ -1,0 +1,101 @@
+{
+  "class_confidence": [
+    {
+      "class_id": 0,
+      "class_name": "NORMAL",
+      "mean_prediction_margin": 0.9998005736409261,
+      "mean_top_score": 0.9998976875687456,
+      "mean_top_score_when_correct": 0.9998976875687456,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9998976875687456,
+      "sample_count": 405
+    },
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "mean_prediction_margin": 0.9998445650215518,
+      "mean_top_score": 0.9999116485131683,
+      "mean_top_score_when_correct": 0.9999116485131683,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999116485131683,
+      "sample_count": 275
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "mean_prediction_margin": 0.9999115406029199,
+      "mean_top_score": 0.9999423877384069,
+      "mean_top_score_when_correct": 0.9999423877384069,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999423877384069,
+      "sample_count": 275
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "mean_prediction_margin": 0.9999338289026938,
+      "mean_top_score": 0.9999577567505228,
+      "mean_top_score_when_correct": 0.9999577567505228,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999577567505228,
+      "sample_count": 265
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "mean_prediction_margin": 0.9999099916428753,
+      "mean_top_score": 0.9999430625271574,
+      "mean_top_score_when_correct": 0.9999430625271574,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999430625271574,
+      "sample_count": 300
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "mean_prediction_margin": 0.9999383507093779,
+      "mean_top_score": 0.9999617293896547,
+      "mean_top_score_when_correct": 0.9999617293896547,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999617293896547,
+      "sample_count": 275
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "mean_prediction_margin": 0.9998918357305329,
+      "mean_top_score": 0.9999355253901187,
+      "mean_top_score_when_correct": 0.9999355253901187,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999355253901187,
+      "sample_count": 295
+    }
+  ],
+  "correct_margins": {
+    "count": 2090,
+    "mean": 0.9998845748846734,
+    "median": 0.9999580968174069
+  },
+  "correct_top_scores": {
+    "count": 2090,
+    "mean": 0.9999333030161729,
+    "median": 0.9999738137950862
+  },
+  "expected_calibration_error": 6.669698382710809e-05,
+  "incorrect_margins": {
+    "count": 0,
+    "mean": null,
+    "median": null
+  },
+  "incorrect_top_scores": {
+    "count": 0,
+    "mean": null,
+    "median": null
+  },
+  "low_margin_count": 0,
+  "low_margin_frequency": 0.0,
+  "low_margin_threshold": 0.1,
+  "overall_max_top_score": 0.9999999999944185,
+  "overall_min_top_score": 0.9947681387393175,
+  "softmax_interpretation": "Top softmax scores are model scores, not automatically calibrated probabilities."
+}

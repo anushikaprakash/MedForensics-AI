@@ -1,0 +1,252 @@
+{
+  "calibration_bins": [
+    {
+      "bin": "[0.0, 0.5)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.0,
+      "mean_softmax_score": null,
+      "upper": 0.5
+    },
+    {
+      "bin": "[0.5, 0.6)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.5,
+      "mean_softmax_score": null,
+      "upper": 0.6
+    },
+    {
+      "bin": "[0.6, 0.7)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.6,
+      "mean_softmax_score": null,
+      "upper": 0.7
+    },
+    {
+      "bin": "[0.7, 0.8)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.7,
+      "mean_softmax_score": null,
+      "upper": 0.8
+    },
+    {
+      "bin": "[0.8, 0.9)",
+      "correct_count": 0,
+      "count": 0,
+      "empirical_accuracy": null,
+      "gap": null,
+      "incorrect_count": 0,
+      "lower": 0.8,
+      "mean_softmax_score": null,
+      "upper": 0.9
+    },
+    {
+      "bin": "[0.9, 1.0]",
+      "correct_count": 2060,
+      "count": 2060,
+      "empirical_accuracy": 1.0,
+      "gap": 7.461765757155181e-05,
+      "incorrect_count": 0,
+      "lower": 0.9,
+      "mean_softmax_score": 0.9999253823424284,
+      "upper": 1.0
+    }
+  ],
+  "class_confidence": [
+    {
+      "class_id": 0,
+      "class_name": "NORMAL",
+      "mean_prediction_margin": 0.9997819514120827,
+      "mean_top_score": 0.9998859344347373,
+      "mean_top_score_when_correct": 0.9998859344347373,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9998859344347373,
+      "sample_count": 330
+    },
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "mean_prediction_margin": 0.9998420782599737,
+      "mean_top_score": 0.9999122415646855,
+      "mean_top_score_when_correct": 0.9999122415646855,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999122415646855,
+      "sample_count": 320
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "mean_prediction_margin": 0.9999414620069911,
+      "mean_top_score": 0.9999650636854265,
+      "mean_top_score_when_correct": 0.9999650636854265,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999650636854265,
+      "sample_count": 275
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "mean_prediction_margin": 0.9998724237045692,
+      "mean_top_score": 0.9999143093702355,
+      "mean_top_score_when_correct": 0.9999143093702355,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999143093702355,
+      "sample_count": 265
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "mean_prediction_margin": 0.9998956757950423,
+      "mean_top_score": 0.9999401529738262,
+      "mean_top_score_when_correct": 0.9999401529738262,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999401529738262,
+      "sample_count": 300
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "mean_prediction_margin": 0.9999313511497454,
+      "mean_top_score": 0.9999563113609999,
+      "mean_top_score_when_correct": 0.9999563113609999,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999563113609999,
+      "sample_count": 275
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "mean_prediction_margin": 0.9998522002758323,
+      "mean_top_score": 0.9999128676210595,
+      "mean_top_score_when_correct": 0.9999128676210595,
+      "mean_top_score_when_incorrect": null,
+      "mean_true_class_probability": 0.9999128676210595,
+      "sample_count": 295
+    }
+  ],
+  "correct_margins": {
+    "count": 2060,
+    "mean": 0.9998707896742114,
+    "median": 0.9999507819176697
+  },
+  "correct_top_scores": {
+    "count": 2060,
+    "mean": 0.9999253823424284,
+    "median": 0.999968929005475
+  },
+  "expected_calibration_error": 7.461765757155181e-05,
+  "high_confidence_errors": [],
+  "incorrect_margins": {
+    "count": 0,
+    "mean": null,
+    "median": null
+  },
+  "incorrect_top_scores": {
+    "count": 0,
+    "mean": null,
+    "median": null
+  },
+  "low_confidence_correct": [
+    {
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9953752552265247,
+      "sample_id": "MFAI-EVT-00004448",
+      "top_softmax_score": 0.9976310255999764,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9976310255999764
+    },
+    {
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9960848893750092,
+      "sample_id": "MFAI-EVT-00004446",
+      "top_softmax_score": 0.9979898512734342,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9979898512734342
+    },
+    {
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9962080153340954,
+      "sample_id": "MFAI-EVT-00002246",
+      "top_softmax_score": 0.9981036395758605,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9981036395758605
+    },
+    {
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9974450908144492,
+      "sample_id": "MFAI-EVT-00005009",
+      "top_softmax_score": 0.9987221827413753,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9987221827413753
+    },
+    {
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9975071996126874,
+      "sample_id": "MFAI-EVT-00002226",
+      "top_softmax_score": 0.9987532138710743,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9987532138710743
+    },
+    {
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "prediction_margin": 0.9982678322078032,
+      "sample_id": "MFAI-EVT-00004965",
+      "top_softmax_score": 0.9987699551250154,
+      "true_class": "AUTHENTICATION_ANOMALY",
+      "true_class_softmax_score": 0.9987699551250154
+    },
+    {
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.997621341987618,
+      "sample_id": "MFAI-EVT-00008816",
+      "top_softmax_score": 0.998810559177977,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.998810559177977
+    },
+    {
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "prediction_margin": 0.9979449509780155,
+      "sample_id": "MFAI-EVT-00008817",
+      "top_softmax_score": 0.9988333378412392,
+      "true_class": "AUTHENTICATION_ANOMALY",
+      "true_class_softmax_score": 0.9988333378412392
+    },
+    {
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "prediction_margin": 0.9979589157511106,
+      "sample_id": "MFAI-EVT-00008782",
+      "top_softmax_score": 0.9988512202762414,
+      "true_class": "AUTHENTICATION_ANOMALY",
+      "true_class_softmax_score": 0.9988512202762414
+    },
+    {
+      "predicted_class": "NORMAL",
+      "prediction_margin": 0.9978942259556792,
+      "sample_id": "MFAI-EVT-00003269",
+      "top_softmax_score": 0.9989180515749713,
+      "true_class": "NORMAL",
+      "true_class_softmax_score": 0.9989180515749713
+    }
+  ],
+  "low_margin_count": 0,
+  "low_margin_frequency": 0.0,
+  "low_margin_threshold": 0.1,
+  "overall_max_top_score": 0.999999999986859,
+  "overall_min_top_score": 0.9976310255999764,
+  "softmax_interpretation": "Top softmax scores are model scores, not automatically calibrated probabilities."
+}

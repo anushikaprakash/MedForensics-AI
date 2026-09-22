@@ -1,0 +1,254 @@
+{
+  "audit_selection_bucket": "lowest_score_correct",
+  "dataset_split": "validation",
+  "explanation": {
+    "agreement": {
+      "gradient_x_input_entities": [
+        "group:severity",
+        "ip_is_private",
+        "hostname_present",
+        "device_id_present",
+        "username_present"
+      ],
+      "interpretation": "Different methods measure different local behavior; disagreement is diagnostic, not automatically a failure.",
+      "jaccard_similarity": 1.0,
+      "occlusion_entities": [
+        "hostname_present",
+        "ip_is_private",
+        "group:severity",
+        "username_present",
+        "device_id_present"
+      ],
+      "overlap_count": 5,
+      "overlapping_entities": [
+        "device_id_present",
+        "group:severity",
+        "hostname_present",
+        "ip_is_private",
+        "username_present"
+      ],
+      "top_k": 5
+    },
+    "causal_claim": false,
+    "gradient_x_input": [
+      -0.1312364811933225,
+      0.293735506765918,
+      0.0744161784977405,
+      -0.013530463003260515,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -3.1271883758958636,
+      0.0,
+      0.0,
+      6.8855769868233665,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -1.1090004774747955,
+      0.0,
+      0.5551436043174389,
+      2.149543821532582,
+      1.243845862665521,
+      2.26408452653743,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.04043134232915718,
+      0.0,
+      0.0,
+      -0.19818967316962285,
+      0.22353718350864588,
+      -0.9745228707556076
+    ],
+    "input_gradient": [
+      -0.2624729623866451,
+      -0.33917654780370776,
+      0.07632992918543285,
+      0.06080534879436034,
+      -0.07498036125527818,
+      0.5777952586534021,
+      1.930872581621955,
+      0.8787978224235256,
+      -0.654287035450533,
+      -3.752134915069565,
+      1.3628583663178007,
+      -5.258150028175978,
+      2.0239963891413626,
+      -3.1271883758958636,
+      1.8804898443740994,
+      1.8183207441353346,
+      6.8855769868233665,
+      3.031321592656633,
+      -4.821979183191775,
+      -5.950844697752741,
+      -5.151266040126854,
+      5.078581582732522,
+      -1.1090004774747955,
+      0.19449264772344632,
+      0.5551436043174389,
+      2.149543821532582,
+      1.243845862665521,
+      2.26408452653743,
+      -2.295925442707955,
+      1.7947600962409438,
+      -0.3587842539039807,
+      8.37421486564809,
+      -1.993067220560373,
+      2.547979814405897,
+      -0.1102495196238939,
+      3.751710381061493,
+      1.0634029322651615,
+      -0.826436073177691,
+      0.6706115505259376,
+      -2.1729090514663727
+    ],
+    "method": "predicted_class_logit_gradient_x_input_plus_safe_occlusion",
+    "occlusion_unavailable": [
+      {
+        "group": "category",
+        "reason": "No scientifically defensible neutral category exists. All-zero or multi-hot perturbations would be invalid, so this group is excluded from occlusion and remains available to gradient methods."
+      }
+    ],
+    "score_target": "predicted_class_logit",
+    "top_negative_features": [
+      {
+        "description": "Event category was malware activity.",
+        "display_strength": 0.16216506301696956,
+        "feature": "category_malware",
+        "index": 13,
+        "raw_attribution": -3.1271883758958636,
+        "value": 1.0
+      },
+      {
+        "description": "A username value was present.",
+        "display_strength": 0.05750888999900091,
+        "feature": "username_present",
+        "index": 22,
+        "raw_attribution": -1.1090004774747955,
+        "value": 1.0
+      },
+      {
+        "description": "Normalized recent event count for the same source system.",
+        "display_strength": 0.05053535116901565,
+        "feature": "same_source_system_events_10m",
+        "index": 39,
+        "raw_attribution": -0.9745228707556076,
+        "value": 0.4484876484351508
+      }
+    ],
+    "top_occlusion_effects": [
+      {
+        "effect": 2.895913922813646,
+        "entity": "hostname_present"
+      },
+      {
+        "effect": 2.560329437096737,
+        "entity": "ip_is_private"
+      },
+      {
+        "effect": 1.681263832593956,
+        "entity": "group:severity"
+      },
+      {
+        "effect": -1.5514582471813299,
+        "entity": "username_present"
+      },
+      {
+        "effect": 1.5300879875293738,
+        "entity": "device_id_present"
+      }
+    ],
+    "top_positive_features": [
+      {
+        "description": "Event severity was informational.",
+        "display_strength": 0.35706196485733854,
+        "feature": "severity_informational",
+        "index": 16,
+        "raw_attribution": 6.8855769868233665,
+        "value": 1.0
+      },
+      {
+        "description": "The parsed IP address was in a private address range.",
+        "display_strength": 0.11740751300807291,
+        "feature": "ip_is_private",
+        "index": 27,
+        "raw_attribution": 2.26408452653743,
+        "value": 1.0
+      },
+      {
+        "description": "A hostname value was present.",
+        "display_strength": 0.11146783224298368,
+        "feature": "hostname_present",
+        "index": 25,
+        "raw_attribution": 2.149543821532582,
+        "value": 1.0
+      },
+      {
+        "description": "A device identifier was present.",
+        "display_strength": 0.06450150053553028,
+        "feature": "device_id_present",
+        "index": 26,
+        "raw_attribution": 1.243845862665521,
+        "value": 1.0
+      },
+      {
+        "description": "An IP address value was present.",
+        "display_strength": 0.028787807690611265,
+        "feature": "ip_address_present",
+        "index": 24,
+        "raw_attribution": 0.5551436043174389,
+        "value": 1.0
+      }
+    ]
+  },
+  "prediction": {
+    "class_id": 0,
+    "class_name": "NORMAL",
+    "predicted_class_logit": 11.972690687361805,
+    "softmax_interpretation": "Model score; not automatically a calibrated probability.",
+    "top_softmax_score": 0.9963938976779475
+  },
+  "prediction_record_hash": "aec36a7c7b56d6a8687e55629da880dbb762a45cbc3246b6aa26a3efbbe84678",
+  "provenance": {
+    "architecture_version": "phase11-a4-v1",
+    "dataset_manifest_hash": "d88e648860c6af630b1d5fa1c1f26bc270cf05ad94bd644d9fa3e29f4baf0bd3",
+    "dataset_version": "1.0.0",
+    "explanation_method_version": "1.0.0-input-logit-attribution",
+    "external_AI_used": false,
+    "feature_order_hash": "b5f05840c2451ebb83a5faebc080a930119249b8c7da907b795f804892e01a89",
+    "feature_order_version": "1.0.0",
+    "feature_schema_hash": "eca9336c5c80f95f57ab0eaf51564d6ffb865c658aed5481813cc2c1c0ad88c4",
+    "feature_schema_version": "1.0.0",
+    "label_map_hash": "4a028ae7e44711df69b9553ec7cb76c3f4fcf91f8c7fb93bcda10f4200ac6c51",
+    "label_map_version": "1.0.0",
+    "locally_trained_model": true,
+    "model_name": "MFAI-Core Optimized Candidate v1",
+    "model_version": "1.0.0-phase11-optimized-candidate",
+    "model_weight_hash": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+    "prediction_id": "f186663c-79d3-56a5-b4cf-1a6c50be3712",
+    "prediction_timestamp": "2026-08-18T09:40:41.047Z",
+    "preprocessing_state_hash": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+    "preprocessing_version": "1.0.0",
+    "training_manifest_hash": "ee271db9afd4c21dc65693bc36eb1595aef869257b16da8651aae9120ff35742"
+  },
+  "safety": {
+    "causal_explanation": false,
+    "forensic_proof": false,
+    "investigator_assistance_only": true,
+    "warning": "This explains model behavior, not guilt, intent, negligence, harm, liability, diagnosis, or forensic truth."
+  },
+  "synthetic": true,
+  "validation_index": 1963
+}

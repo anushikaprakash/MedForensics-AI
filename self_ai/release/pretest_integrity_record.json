@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-08-24T13:42:04.5625668Z",
+  "phase15_gate": "PASS",
+  "phase16_pretest_tests": "38 passed, 89 deselected",
+  "phase12_to_phase15_compatibility_tests": "567 passed",
+  "core_python_source_file_count": 97,
+  "core_python_source_aggregate_sha256": "6ecc40c8f2b2687c971a45b7eb673732b1cd2b47f636b7086b11075bd77d6d05",
+  "final_freeze_manifest_sha256": "d052f1eb18415094cfce390a07500cf7dea35e901e6b4d00e83f04edeed65984",
+  "model_weight_sha256": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+  "preprocessing_state_sha256": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+  "test_unlocked": false,
+  "test_labels_read": false,
+  "test_predictions_generated": false,
+  "test_performance_calculated": false,
+  "model_training_closed": true,
+  "candidate_selection_closed": true
+}

@@ -1,0 +1,120 @@
+{
+  "class_counts": {
+    "AUTHENTICATION_ANOMALY": 1887,
+    "FILE_RANSOMWARE_ACTIVITY": 2040,
+    "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1870,
+    "NETWORK_ANOMALY": 1870,
+    "NORMAL": 2525,
+    "SUSPICIOUS_EHR_ACCESS": 1802,
+    "SYSTEM_AVAILABILITY_INCIDENT": 2006
+  },
+  "contains_model_metrics": false,
+  "cross_split_identical_feature_vectors": {
+    "train_test": 127,
+    "train_validation": 97,
+    "validation_test": 24
+  },
+  "cross_split_replay_overlap": {
+    "train_test": 0,
+    "train_validation": 0,
+    "validation_test": 0
+  },
+  "cross_split_scenario_overlap": {
+    "train_test": 0,
+    "train_validation": 0,
+    "validation_test": 0
+  },
+  "duplicate_sample_ids": 0,
+  "duplicate_source_ids": 0,
+  "exact_duplicate_raw_records": 0,
+  "hash_validation": true,
+  "identical_feature_vectors": 2100,
+  "invalid_labels": 0,
+  "leakage_fields_detected": [],
+  "missing_required_fields": 0,
+  "sample_count": 14000,
+  "scenario_counts": {
+    "SF-AUTHENTICATION-SEQUENCE": 1720,
+    "SF-BENIGN-MAINTENANCE": 360,
+    "SF-BENIGN-OPERATIONS": 360,
+    "SF-CONFLICTING-EVIDENCE": 340,
+    "SF-EHR-ACCESS": 1700,
+    "SF-INCOMPLETE-EVIDENCE": 340,
+    "SF-MEDICAL-DEVICE-CONFIGURATION": 1700,
+    "SF-NETWORK-ACTIVITY": 1700,
+    "SF-RANSOMWARE-PROGRESSION": 4080,
+    "SF-SYSTEM-AVAILABILITY": 1700
+  },
+  "shortcut_risk_audit": {
+    "audited_features": {
+      "authentication_failure_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.928646,
+        "label_counts": {
+          "AUTHENTICATION_ANOMALY": 1783,
+          "NORMAL": 137
+        },
+        "positive_samples": 1920
+      },
+      "availability_failure_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.929564,
+        "label_counts": {
+          "NORMAL": 152,
+          "SYSTEM_AVAILABILITY_INCIDENT": 2006
+        },
+        "positive_samples": 2158
+      },
+      "category_ehr_access": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.858504,
+        "label_counts": {
+          "NORMAL": 297,
+          "SUSPICIOUS_EHR_ACCESS": 1802
+        },
+        "positive_samples": 2099
+      },
+      "category_file_activity": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.923823,
+        "label_counts": {
+          "FILE_RANSOMWARE_ACTIVITY": 1904,
+          "NORMAL": 157
+        },
+        "positive_samples": 2061
+      },
+      "category_malware": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.532646,
+        "label_counts": {
+          "FILE_RANSOMWARE_ACTIVITY": 136,
+          "NORMAL": 155
+        },
+        "positive_samples": 291
+      },
+      "configuration_change_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.931275,
+        "label_counts": {
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 1870,
+          "NORMAL": 138
+        },
+        "positive_samples": 2008
+      },
+      "connection_blocked_indicator": {
+        "deterministic_single_label": false,
+        "dominant_label_ratio": 0.92804,
+        "label_counts": {
+          "NETWORK_ANOMALY": 1870,
+          "NORMAL": 145
+        },
+        "positive_samples": 2015
+      }
+    },
+    "deterministic_single_label_features": [],
+    "interpretation": "A deterministic single-label flag is a shortcut warning, not a model metric.",
+    "model_training_used": false
+  },
+  "synthetic_only": true,
+  "valid_schema": true
+}

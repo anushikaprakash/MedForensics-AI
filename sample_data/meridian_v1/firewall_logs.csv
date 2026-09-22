@@ -1,0 +1,4 @@
+timestamp,ip_address,hostname,event_action,event_category,severity,source_system,description
+2026-07-15T10:33:00Z,192.168.10.45,app-gateway-01,connection_allowed,network,medium,Meridian Perimeter Firewall,Synthetic internal connection allowed to application segment
+2026-07-15T10:34:00Z,192.168.10.45,backup-vault-01,connection_blocked,network,high,Meridian Perimeter Firewall,Synthetic blocked attempt to restricted backup service
+2026-07-15T10:35:00Z,192.168.10.45,admin-jump-01,connection_blocked,network,high,Meridian Perimeter Firewall,Synthetic blocked attempt to administrative segment

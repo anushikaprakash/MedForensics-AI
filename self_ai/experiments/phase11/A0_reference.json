@@ -1,0 +1,312 @@
+{
+  "architecture": [
+    40,
+    32,
+    16,
+    7
+  ],
+  "architecture_text": "40 -> 32 -> 16 -> 7",
+  "batch_size": 64,
+  "best_epoch": 252,
+  "bias_count": 55,
+  "candidate_id": "A0",
+  "confidence": {
+    "expected_calibration_error": 6.669698382710809e-05,
+    "mean_prediction_margin": 0.9998845748846734,
+    "mean_top_score_correct": 0.9999333030161729,
+    "mean_top_score_error": null,
+    "mean_top_softmax_score": 0.9999333030161729
+  },
+  "confusion_matrix": [
+    [
+      405,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      275,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      275,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      265,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      300,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      275,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      295
+    ]
+  ],
+  "epochs_completed": 282,
+  "error_taxonomy": {
+    "normal_to_suspicious": 0,
+    "overall_error_rate": 0.0,
+    "suspicious_to_normal": 0,
+    "suspicious_to_wrong_suspicious": 0,
+    "total_validation_errors": 0
+  },
+  "hard_negative": {
+    "provenance_is_model_input": false,
+    "provenance_role": "hard_negative",
+    "subtype_source": "synthetic observable event_action for records explicitly marked hard_negative",
+    "subtypes": [
+      {
+        "correct_normal_count": 25,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 25,
+        "subtype": "alert_validation"
+      },
+      {
+        "correct_normal_count": 24,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 24,
+        "subtype": "bulk_file_change"
+      },
+      {
+        "correct_normal_count": 29,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 29,
+        "subtype": "bulk_record_view"
+      },
+      {
+        "correct_normal_count": 20,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 20,
+        "subtype": "config_change"
+      },
+      {
+        "correct_normal_count": 19,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 19,
+        "subtype": "connection_blocked"
+      },
+      {
+        "correct_normal_count": 17,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 17,
+        "subtype": "login_failed"
+      },
+      {
+        "correct_normal_count": 29,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 29,
+        "subtype": "scheduled_restart"
+      },
+      {
+        "correct_normal_count": 22,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 22,
+        "subtype": "service_unavailable"
+      }
+    ],
+    "total_hard_negative_count": 185
+  },
+  "initial_parameter_content_hash": "1021d39831e4dcc7d2af1b6bfda2a48855d5aaff429abdf94a218f5242909078",
+  "learning_rate": 0.05,
+  "maximum_epochs": 300,
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "NORMAL",
+      "correct_predictions": 405,
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "incorrect_predictions": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 405,
+      "true_negatives": 1685,
+      "true_positives": 405
+    },
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "correct_predictions": 275,
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "incorrect_predictions": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275,
+      "true_negatives": 1815,
+      "true_positives": 275
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "correct_predictions": 275,
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "incorrect_predictions": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275,
+      "true_negatives": 1815,
+      "true_positives": 275
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "correct_predictions": 265,
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "incorrect_predictions": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 265,
+      "true_negatives": 1825,
+      "true_positives": 265
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "correct_predictions": 300,
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "incorrect_predictions": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 300,
+      "true_negatives": 1790,
+      "true_positives": 300
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "correct_predictions": 275,
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "incorrect_predictions": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275,
+      "true_negatives": 1815,
+      "true_positives": 275
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "correct_predictions": 295,
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "incorrect_predictions": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 295,
+      "true_negatives": 1795,
+      "true_positives": 295
+    }
+  ],
+  "source": "Phase 9 reference preserved and Phase 10 independently verified",
+  "stopping_epoch": 282,
+  "test_evaluated": false,
+  "total_parameters": 1959,
+  "train_validation_gap": {
+    "accuracy_gap_train_minus_validation": 0.0,
+    "interpretation": "No classification gap and a small loss gap on internal synthetic partitions; this is not proof of external generalization.",
+    "loss_gap_validation_minus_train": 7.812129403902875e-06,
+    "macro_f1_gap_train_minus_validation": 0.0,
+    "train_accuracy": 1.0,
+    "train_loss": 5.890820155309138e-05,
+    "train_macro_f1": 1.0,
+    "validation_accuracy": 1.0,
+    "validation_loss": 6.672033095699426e-05,
+    "validation_macro_f1": 1.0
+  },
+  "trained_parameter_content_hash": "2b01cf52696801d5e87f652e4e83eb79716594b98be6c716136477b4488c9848",
+  "training_accuracy": 1.0,
+  "training_duration_seconds": 40.52270279999357,
+  "training_loss": 5.890820155309138e-05,
+  "training_macro_f1": 1.0,
+  "validation_accuracy": 1.0,
+  "validation_loss": 6.672033095699426e-05,
+  "validation_macro_f1": 1.0,
+  "validation_macro_precision": 1.0,
+  "validation_macro_recall": 1.0,
+  "validation_prediction_hash": "4924f0abad7324f941efe3d43086ee82ca3a6751ccefec59e3e026adaa13a8b1",
+  "validation_weighted_f1": 1.0,
+  "weight_count": 1904,
+  "weight_file_hash": "03c240441fc001a6591de33b3c8240a36e729d3d4c4842b010c9ff1d74ca8fe3"
+}

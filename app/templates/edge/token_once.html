@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}One-Time Edge Token · MedForensics AI{% endblock %}
+{% block content %}
+<section class="narrow-section page-section"><p class="eyebrow">One-time credential</p><h1>{{ device.edge_reference }} provisioned</h1><div class="flash flash-error"><strong>Copy this token now.</strong> It will not be displayed again. Do not paste it into reports, logs, screenshots, source files, or chat.</div><div class="token-once" aria-label="One-time device token"><code>{{ token }}</code></div><p class="muted">Store it in the local Edge Agent environment variable described by the setup guide. The application stores only its cryptographic digest.</p><div class="action-row"><a class="button button-primary" href="{{ url_for('edge.device_detail', device_id=device.id) }}">Open device record</a><a class="button button-secondary" href="{{ url_for('edge.setup') }}">Setup guide</a></div></section>
+{% endblock %}

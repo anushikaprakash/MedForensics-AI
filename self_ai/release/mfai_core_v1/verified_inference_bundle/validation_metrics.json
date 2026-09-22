@@ -1,0 +1,237 @@
+{
+  "confidence": {
+    "expected_calibration_error": 6.674446176524462e-05,
+    "mean_prediction_margin": 0.9998831768980995,
+    "mean_top_score_correct": 0.9999332555382348,
+    "mean_top_score_error": null,
+    "mean_top_softmax_score": 0.9999332555382348
+  },
+  "confusion_matrix": [
+    [
+      405,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      275,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      275,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      265,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      300,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      275,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      295
+    ]
+  ],
+  "error_taxonomy": {
+    "normal_to_suspicious": 0,
+    "overall_error_rate": 0.0,
+    "suspicious_to_normal": 0,
+    "suspicious_to_wrong_suspicious": 0,
+    "total_validation_errors": 0
+  },
+  "hard_negative": {
+    "provenance_is_model_input": false,
+    "provenance_role": "hard_negative",
+    "subtype_source": "synthetic observable event_action for records explicitly marked hard_negative",
+    "subtypes": [
+      {
+        "correct_normal_count": 25,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 25,
+        "subtype": "alert_validation"
+      },
+      {
+        "correct_normal_count": 24,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 24,
+        "subtype": "bulk_file_change"
+      },
+      {
+        "correct_normal_count": 29,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 29,
+        "subtype": "bulk_record_view"
+      },
+      {
+        "correct_normal_count": 20,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 20,
+        "subtype": "config_change"
+      },
+      {
+        "correct_normal_count": 19,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 19,
+        "subtype": "connection_blocked"
+      },
+      {
+        "correct_normal_count": 17,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 17,
+        "subtype": "login_failed"
+      },
+      {
+        "correct_normal_count": 29,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 29,
+        "subtype": "scheduled_restart"
+      },
+      {
+        "correct_normal_count": 22,
+        "false_positive_count": 0,
+        "false_positive_percentage": 0.0,
+        "most_common_wrong_class": null,
+        "sample_count": 22,
+        "subtype": "service_unavailable"
+      }
+    ],
+    "total_hard_negative_count": 185
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "NORMAL",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 405
+    },
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 265
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 300
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 275
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "f1": 1.0,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 295
+    }
+  ],
+  "test_evaluated": false,
+  "train_validation_gap": {
+    "accuracy_train_minus_validation": 0.0,
+    "loss_validation_minus_train": 5.244717271272277e-06,
+    "macro_f1_train_minus_validation": 0.0
+  },
+  "validation_accuracy": 1.0,
+  "validation_loss": 6.67682270771508e-05,
+  "validation_macro_f1": 1.0,
+  "validation_macro_precision": 1.0,
+  "validation_macro_recall": 1.0,
+  "validation_weighted_f1": 1.0
+}

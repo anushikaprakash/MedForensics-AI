@@ -1,0 +1,12 @@
+{
+  "artifact_hashes_identical": true,
+  "best_epoch_identical": true,
+  "passed": true,
+  "primary_core_hash": "8519bf12fa50a8845c69867e80e98d5ff21193f29ce198570bb4c0e6cda9f5b2",
+  "repeated_core_hash": "8519bf12fa50a8845c69867e80e98d5ff21193f29ce198570bb4c0e6cda9f5b2",
+  "stopping_epoch_identical": true,
+  "training_history_identical": true,
+  "validation_metrics_identical": true,
+  "validation_predictions_identical": true,
+  "weights_identical": true
+}

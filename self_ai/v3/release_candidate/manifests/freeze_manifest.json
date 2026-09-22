@@ -1,0 +1,11 @@
+{
+  "dataset_manifest_sha256": "151ab9d8102286c2bbc00acb7dea28e7c23c88105720add5d2fca314dc9361a3",
+  "dataset_version": "3.0.0",
+  "hash_manifest_sha256": "aab31b47ecd17769b34fe2e4d993a8822d8dff4c75cf40a3c40a83129c503fe3",
+  "locked_features_sha256": "ab2bf6fa7e218fde33063140a788a7fea5addffcc3dd3ced45f5f8f8840ed1e9",
+  "locked_labels_sha256": "590c4e151586f94b0f99cec4aa2da1b80da736b2dfbb278d6ec6ab67894b666a",
+  "locked_test_access_count": 0,
+  "locked_test_evaluated": false,
+  "status": "FROZEN FOR PHASE 5 TRAINING",
+  "training_performed": false
+}

@@ -1,0 +1,12 @@
+{
+  "fitted_on": "VALIDATION only",
+  "not_a_class": true,
+  "semantics": {
+    "at_or_above": "HIGH_CONFIDENCE",
+    "below": "LOW_CONFIDENCE_REVIEW_REQUIRED"
+  },
+  "threshold": 0.78,
+  "validation_coverage": 0.80453125,
+  "validation_selective_accuracy": 0.9308603612351913,
+  "version": "3.0.0"
+}

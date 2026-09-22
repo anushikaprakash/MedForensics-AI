@@ -1,0 +1,6 @@
+timestamp,ip_address,hostname,event_action,event_category,severity,source_system,description
+2026-07-15T10:32:30Z,192.168.10.45,ehr-app-01,connection_opened,network,medium,Meridian Network Monitor,Synthetic connection to EHR application
+2026-07-15T10:33:30Z,192.168.10.45,file-server-01,connection_opened,network,medium,Meridian Network Monitor,Synthetic connection to file server
+2026-07-15T10:34:30Z,192.168.10.45,device-mgr-01,connection_opened,network,high,Meridian Network Monitor,Synthetic connection to medical device manager
+2026-07-15T10:35:30Z,192.168.10.45,lab-app-01,connection_opened,network,medium,Meridian Network Monitor,Synthetic connection to laboratory application
+2026-07-15T10:36:00Z,192.168.10.45,hospital-app-01,connection_opened,network,high,Meridian Network Monitor,Synthetic access to hospital application server

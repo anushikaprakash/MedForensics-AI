@@ -1,0 +1,20 @@
+{
+  "candidate": "C32_WEIGHTED",
+  "evaluation_count_limit": 1,
+  "metrics": [
+    "accuracy",
+    "macro_precision",
+    "macro_recall",
+    "macro_f1",
+    "weighted_f1",
+    "balanced_accuracy",
+    "per_class_precision_recall_f1_support",
+    "confusion_matrix",
+    "normal_false_positive_rate",
+    "ece",
+    "confidence_distribution"
+  ],
+  "post_test_tuning": "NONE",
+  "status": "FROZEN BEFORE LOCKED_TEST",
+  "version": "3.0.0"
+}

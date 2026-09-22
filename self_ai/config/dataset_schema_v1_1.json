@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MFAI Synthetic Forensic Event Dataset Record",
+  "schema_version": "1.1.0",
+  "compatible_predecessor": "dataset_schema_v1.json@1.0.0",
+  "change_reason": "Phase 3 requires raw model-observable normalized-event fields so Phase 4 can reproduce and fit features from training data only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sample_id", "observable", "features", "target", "provenance", "split", "versions"],
+  "properties": {
+    "sample_id": {"type": "string", "pattern": "^MFAI-EVT-[0-9]{8}$"},
+    "observable": {"type": "object", "description": "Synthetic normalized-event fields available for deterministic Phase 4 extraction; contains no target or scenario metadata."},
+    "features": {"type": "object", "description": "Forty non-fitted derived observables; count features remain raw counts until Phase 4."},
+    "target": {"type": "object", "required": ["label_id", "label_name", "annotation_basis"]},
+    "provenance": {"type": "object", "required": ["synthetic", "scenario_family_id", "scenario_instance_id", "replay_lineage_id", "source_event_id", "generation_seed", "annotation_rule_version", "ground_truth_event_role"]},
+    "split": {"type": "string", "enum": ["train", "validation", "test"]},
+    "versions": {"type": "object", "required": ["dataset", "feature_schema", "label_schema", "scenario_schema", "dataset_schema", "generator"]}
+  },
+  "separation_invariant": "Only observable and derived features are model-observable. target and provenance remain excluded from future model input."
+}

@@ -1,0 +1,16 @@
+Flask>=3.1,<4
+Flask-Migrate>=4.1,<5
+Flask-SQLAlchemy>=3.1,<4
+Flask-WTF>=1.2,<2
+Flask-Login>=0.6.3,<1
+Flask-Limiter>=4.1,<5
+python-dotenv>=1.1,<2
+openai>=2,<3
+reportlab>=4.2,<5
+waitress>=3.0.2,<4
+pyserial>=3.5,<4
+# Required by the existing frozen MFAI inference imports, even when disabled.
+numpy==2.5.1
+# Phase 3 read-only memory-forensics adapter. A compatible, synthetic memory
+# image is still required for an actual analysis run.
+volatility3==2.28.0

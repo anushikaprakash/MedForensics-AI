@@ -1,0 +1,74 @@
+{
+  "group_counts": {
+    "locked_test": 24,
+    "robustness": 16,
+    "train": 121,
+    "validation": 32
+  },
+  "group_key": "simulation_run",
+  "identity_isolation": {
+    "overlap": {
+      "train_vs_locked_test": {
+        "actor": 0,
+        "device_id": 0,
+        "hostname": 0,
+        "ip_address": 0,
+        "username": 0
+      },
+      "train_vs_validation": {
+        "actor": 0,
+        "device_id": 0,
+        "hostname": 0,
+        "ip_address": 0,
+        "username": 0
+      },
+      "validation_vs_locked_test": {
+        "actor": 0,
+        "device_id": 0,
+        "hostname": 0,
+        "ip_address": 0,
+        "username": 0
+      }
+    },
+    "passed": true,
+    "strategy": "Partition-specific fictional identity, host, device, and RFC1918 pools."
+  },
+  "partition_counts": {
+    "locked_test": 4800,
+    "robustness": 3200,
+    "train": 24200,
+    "validation": 6400
+  },
+  "split_isolation": {
+    "assignment": "Partition assigned before event generation; individual rows are never randomly split.",
+    "group_key": "simulation_run",
+    "overlap": {
+      "locked_test_vs_robustness": {
+        "groups": 0,
+        "seeds": 0
+      },
+      "train_vs_locked_test": {
+        "groups": 0,
+        "seeds": 0
+      },
+      "train_vs_robustness": {
+        "groups": 0,
+        "seeds": 0
+      },
+      "train_vs_validation": {
+        "groups": 0,
+        "seeds": 0
+      },
+      "validation_vs_locked_test": {
+        "groups": 0,
+        "seeds": 0
+      },
+      "validation_vs_robustness": {
+        "groups": 0,
+        "seeds": 0
+      }
+    },
+    "passed": true
+  },
+  "version": "3.0.0"
+}

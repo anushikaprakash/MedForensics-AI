@@ -1,0 +1,18 @@
+{
+  "architecture": [
+    40,
+    24,
+    12,
+    7
+  ],
+  "architecture_version": "phase11-a4-v1",
+  "input_features": 40,
+  "model_name": "MFAI-Core Optimized Candidate v1",
+  "optimized_candidate_version": "1.0.0-phase11-optimized-candidate",
+  "output_classes": 7,
+  "production_release": false,
+  "source_candidate_id": "A4",
+  "test_evaluated": false,
+  "total_parameters": 1375,
+  "trained": true
+}

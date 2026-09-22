@@ -1,0 +1,41 @@
+{
+  "architecture": [
+    40,
+    24,
+    12,
+    7
+  ],
+  "candidate_id": "A1_UNWEIGHTED",
+  "locked_test_access_count": 0,
+  "locked_test_accessed": false,
+  "manifest_version": "2.5.0",
+  "model_name": "MFAI-Core v2 Pre-Test Candidate",
+  "model_version": "2.0.0-rc1-pretest",
+  "parameter_count": 1375,
+  "post_test_modification_rule": "No architecture, weights, preprocessing, features, class weights, thresholds, or candidate-selection changes; future work requires a new version/protocol.",
+  "selected_best_epoch": 283,
+  "selection_metric": "Validation Macro F1",
+  "selection_timestamp": "2026-09-06T12:18:07.404986+00:00",
+  "sha256": {
+    "dataset_manifest": "5569cccf714a2b9c1f5fbbff4b88de5a565c508b4daea26ff632b29b854c24de",
+    "feature_schema": "812ced3697374095ca564d9dc1e353b10ff94437588a1565ed90de6656d0028a",
+    "label_map": "7b0f60ed4e7f82ac63b5392b54efc9c8fec7c39436f63d89186a10134b88fe03",
+    "locked_test": "daaec87e92668f9b9695ebd0f170093e8b1284641a294d12d1aa057e20974698",
+    "preprocessing": "2ae37836c8f6fd08d96939b1eecce9558b79f681c351881ce76bcd338b71fd97",
+    "selected_configuration": "fcbb5a8ea542366d7222231b0c6c69988f4aa6b07ad6707855ce1707aa6d1679",
+    "train": "1a472d102d545fbeb3706d97714216f229d1cd4a00705845206b587217d6a3ed",
+    "training_history": "2234e17f0a191b833255e86c1e30bdde0a7d585d4177c81a48d81bf4bdece8b8",
+    "validation": "8e56a66e1a0b986e88e6cf8e48f04624435efc439cfb68bd9e4cfff3d892cc13",
+    "validation_metrics": "5ac1547b92ba447ae3951fd80433e57c0e58dac3644e5a0677cc3a1b547004ba",
+    "weights": "af00c574712da1dc35ebd0b21b22c925eb481a5877db5ccfa78f9acc07171294"
+  },
+  "status": "IMMUTABLE PRE-LOCKED-TEST RELEASE CANDIDATE",
+  "training_seed": 260901,
+  "validation_metrics": {
+    "accuracy": 0.9934980494148244,
+    "macro_f1": 0.9790430897070735,
+    "network_recall": 0.75,
+    "normal_false_positive_rate": 0.0,
+    "weighted_f1": 0.9930461121142271
+  }
+}

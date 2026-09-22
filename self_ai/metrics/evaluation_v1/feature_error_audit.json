@@ -1,0 +1,369 @@
+{
+  "features": [
+    {
+      "binary": false,
+      "feature": "hour_sin",
+      "mean_correct": 0.04062703495209578,
+      "mean_incorrect": null
+    },
+    {
+      "binary": false,
+      "feature": "hour_cos",
+      "mean_correct": -0.05048969684249907,
+      "mean_incorrect": null
+    },
+    {
+      "binary": false,
+      "feature": "weekday_sin",
+      "mean_correct": -0.08104829262085073,
+      "mean_incorrect": null
+    },
+    {
+      "binary": false,
+      "feature": "weekday_cos",
+      "mean_correct": -0.15301532338770646,
+      "mean_incorrect": null
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "after_hours",
+      "mean_correct": 0.2875598086124402,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1489,
+      "sample_count_feature_1": 601
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "weekend",
+      "mean_correct": 0.3186602870813397,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1424,
+      "sample_count_feature_1": 666
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "timestamp_missing",
+      "mean_correct": 0.005741626794258373,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 2078,
+      "sample_count_feature_1": 12
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_authentication",
+      "mean_correct": 0.16650717703349283,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1742,
+      "sample_count_feature_1": 348
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_network",
+      "mean_correct": 0.14976076555023923,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1777,
+      "sample_count_feature_1": 313
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_file_activity",
+      "mean_correct": 0.14545454545454545,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1786,
+      "sample_count_feature_1": 304
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_medical_device",
+      "mean_correct": 0.09760765550239234,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1886,
+      "sample_count_feature_1": 204
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_ehr_access",
+      "mean_correct": 0.14784688995215312,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1781,
+      "sample_count_feature_1": 309
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_system",
+      "mean_correct": 0.10334928229665072,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1874,
+      "sample_count_feature_1": 216
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_malware",
+      "mean_correct": 0.0215311004784689,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 2045,
+      "sample_count_feature_1": 45
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_configuration_change",
+      "mean_correct": 0.0722488038277512,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1939,
+      "sample_count_feature_1": 151
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "category_other",
+      "mean_correct": 0.09569377990430622,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1890,
+      "sample_count_feature_1": 200
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "severity_informational",
+      "mean_correct": 0.11770334928229666,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1844,
+      "sample_count_feature_1": 246
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "severity_low",
+      "mean_correct": 0.05645933014354067,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1972,
+      "sample_count_feature_1": 118
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "severity_medium",
+      "mean_correct": 0.2818181818181818,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1501,
+      "sample_count_feature_1": 589
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "severity_high",
+      "mean_correct": 0.35789473684210527,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1342,
+      "sample_count_feature_1": 748
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "severity_critical",
+      "mean_correct": 0.12870813397129185,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1821,
+      "sample_count_feature_1": 269
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "severity_unknown",
+      "mean_correct": 0.05741626794258373,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1970,
+      "sample_count_feature_1": 120
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "username_present",
+      "mean_correct": 0.684688995215311,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 659,
+      "sample_count_feature_1": 1431
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "actor_present",
+      "mean_correct": 0.35311004784688993,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1352,
+      "sample_count_feature_1": 738
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "ip_address_present",
+      "mean_correct": 0.6933014354066985,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 641,
+      "sample_count_feature_1": 1449
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "hostname_present",
+      "mean_correct": 0.8555023923444977,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 302,
+      "sample_count_feature_1": 1788
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "device_id_present",
+      "mean_correct": 0.1631578947368421,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1749,
+      "sample_count_feature_1": 341
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "ip_is_private",
+      "mean_correct": 0.6933014354066985,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 641,
+      "sample_count_feature_1": 1449
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "authentication_failure_indicator",
+      "mean_correct": 0.13253588516746412,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1813,
+      "sample_count_feature_1": 277
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "authentication_success_indicator",
+      "mean_correct": 0.022488038277511963,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 2043,
+      "sample_count_feature_1": 47
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "connection_blocked_indicator",
+      "mean_correct": 0.14066985645933014,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1796,
+      "sample_count_feature_1": 294
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "scheduled_authorized_context",
+      "mean_correct": 0.11387559808612441,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1852,
+      "sample_count_feature_1": 238
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "configuration_change_indicator",
+      "mean_correct": 0.14114832535885166,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1795,
+      "sample_count_feature_1": 295
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "availability_failure_indicator",
+      "mean_correct": 0.15167464114832535,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1773,
+      "sample_count_feature_1": 317
+    },
+    {
+      "binary": false,
+      "feature": "same_identity_auth_failures_15m",
+      "mean_correct": 0.053113750821975905,
+      "mean_incorrect": null
+    },
+    {
+      "binary": false,
+      "feature": "same_ip_network_events_10m",
+      "mean_correct": 0.05933752799771312,
+      "mean_incorrect": null
+    },
+    {
+      "binary": true,
+      "error_rate_feature_0": 0.0,
+      "error_rate_feature_1": 0.0,
+      "feature": "distinct_hostnames_same_ip_10m",
+      "mean_correct": 0.16363636363636364,
+      "mean_incorrect": null,
+      "sample_count_feature_0": 1748,
+      "sample_count_feature_1": 342
+    },
+    {
+      "binary": false,
+      "feature": "ehr_access_events_same_identity_10m",
+      "mean_correct": 0.05894541128715568,
+      "mean_incorrect": null
+    },
+    {
+      "binary": false,
+      "feature": "file_change_events_same_host_5m",
+      "mean_correct": 0.0732622811656769,
+      "mean_incorrect": null
+    },
+    {
+      "binary": false,
+      "feature": "same_source_system_events_10m",
+      "mean_correct": 0.6017371101683752,
+      "mean_incorrect": null
+    }
+  ],
+  "interpretation": "Descriptive validation associations only; no causal or feature-importance claim."
+}

@@ -1,0 +1,100 @@
+{
+  "binary_features": [
+    "after_hours",
+    "weekend",
+    "timestamp_missing",
+    "category_authentication",
+    "category_network",
+    "category_file_activity",
+    "category_medical_device",
+    "category_ehr_access",
+    "category_system",
+    "category_malware",
+    "category_configuration_change",
+    "category_other",
+    "severity_informational",
+    "severity_low",
+    "severity_medium",
+    "severity_high",
+    "severity_critical",
+    "severity_unknown",
+    "username_present",
+    "actor_present",
+    "ip_address_present",
+    "hostname_present",
+    "device_id_present",
+    "ip_is_private",
+    "authentication_failure_indicator",
+    "authentication_success_indicator",
+    "connection_blocked_indicator",
+    "scheduled_authorized_context",
+    "configuration_change_indicator",
+    "availability_failure_indicator"
+  ],
+  "category_one_hot": [
+    "category_authentication",
+    "category_network",
+    "category_file_activity",
+    "category_medical_device",
+    "category_ehr_access",
+    "category_system",
+    "category_malware",
+    "category_configuration_change",
+    "category_other"
+  ],
+  "constant_feature_rule": "map normalized count feature to 0.0",
+  "count_features": {
+    "distinct_hostnames_same_ip_10m": {
+      "constant": false,
+      "train_max_after_log1p": 0.6931471805599453,
+      "train_min_after_log1p": 0.0
+    },
+    "ehr_access_events_same_identity_10m": {
+      "constant": false,
+      "train_max_after_log1p": 2.8903717578961645,
+      "train_min_after_log1p": 0.0
+    },
+    "file_change_events_same_host_5m": {
+      "constant": false,
+      "train_max_after_log1p": 2.0794415416798357,
+      "train_min_after_log1p": 0.0
+    },
+    "same_identity_auth_failures_15m": {
+      "constant": false,
+      "train_max_after_log1p": 2.995732273553991,
+      "train_min_after_log1p": 0.0
+    },
+    "same_ip_network_events_10m": {
+      "constant": false,
+      "train_max_after_log1p": 2.4849066497880004,
+      "train_min_after_log1p": 0.0
+    },
+    "same_source_system_events_10m": {
+      "constant": false,
+      "train_max_after_log1p": 3.091042453358316,
+      "train_min_after_log1p": 0.0
+    }
+  },
+  "cyclical_features": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos"
+  ],
+  "dataset_version": "1.0.0",
+  "feature_schema_version": "1.0.0",
+  "fitted_on": "training partition only",
+  "label_schema_version": "1.0.0",
+  "log_transform": "log1p",
+  "out_of_range_policy": "allow values below 0 or above 1; never refit or clip",
+  "preprocessing_version": "1.0.0",
+  "severity_one_hot": [
+    "severity_informational",
+    "severity_low",
+    "severity_medium",
+    "severity_high",
+    "severity_critical",
+    "severity_unknown"
+  ],
+  "training_sample_count": 9850
+}

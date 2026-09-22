@@ -1,0 +1,28 @@
+{
+  "access_count": 1,
+  "candidate_hash": "e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7",
+  "completed_at": "2026-09-21T15:07:32.592898+00:00",
+  "dataset": "3.0.0",
+  "evaluation_count": 1,
+  "evaluation_performed": true,
+  "evaluation_protocol_hash": "19dca974e9f20a22f90c14880900234f207bc43ff0a86e368a87dc1b9dc60c4e",
+  "history": [
+    {
+      "candidate_hash": "e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7",
+      "evaluation_protocol_hash": "19dca974e9f20a22f90c14880900234f207bc43ff0a86e368a87dc1b9dc60c4e",
+      "event": "single_evaluation_authorized",
+      "timestamp": "2026-09-21T15:07:32.592898+00:00"
+    },
+    {
+      "event": "evaluation_completed_and_locked",
+      "report_sha256": "79104ea93c02e9a5f41ad3e288c330c3611bdeb4aa88d94e9b9f3975ecfd8539",
+      "timestamp": "2026-09-21T15:07:32.592898+00:00"
+    }
+  ],
+  "partition": "LOCKED_TEST",
+  "post_test_tuning": "NONE",
+  "report": "v3\\phase5\\LOCKED_TEST_FINAL_REPORT.json",
+  "report_sha256": "79104ea93c02e9a5f41ad3e288c330c3611bdeb4aa88d94e9b9f3975ecfd8539",
+  "status": "EVALUATED_AND_PERMANENTLY_LOCKED",
+  "used_for_model_selection": false
+}

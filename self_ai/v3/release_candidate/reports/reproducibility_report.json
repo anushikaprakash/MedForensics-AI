@@ -1,0 +1,8 @@
+{
+  "observable_fingerprint_a": "5fe3e46342fbe4d1986754035c4492a1d6bdc9fa75a0a5e0a0939aca65acdb29",
+  "observable_fingerprint_b": "5fe3e46342fbe4d1986754035c4492a1d6bdc9fa75a0a5e0a0939aca65acdb29",
+  "package_sha256_a": "52260e9ecd5a3f32372fbda5956e19a04bddd1842b7e0e40e338b96b67d00677",
+  "package_sha256_b": "52260e9ecd5a3f32372fbda5956e19a04bddd1842b7e0e40e338b96b67d00677",
+  "passed": true,
+  "run_reference": "SIM-2027-000001"
+}

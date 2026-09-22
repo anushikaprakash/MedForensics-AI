@@ -1,0 +1,75 @@
+{
+  "overall": {
+    "accuracy": {
+      "difference_test_minus_validation": 0.0,
+      "test": 1.0,
+      "validation": 1.0
+    },
+    "loss": {
+      "difference_test_minus_validation": 7.864599096421945e-06,
+      "test": 7.463282617357275e-05,
+      "validation": 6.67682270771508e-05
+    },
+    "macro_f1": {
+      "difference_test_minus_validation": 0.0,
+      "test": 1.0,
+      "validation": 1.0
+    },
+    "weighted_f1": {
+      "difference_test_minus_validation": 0.0,
+      "test": 1.0,
+      "validation": 1.0
+    }
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "NORMAL",
+      "difference_test_minus_validation": 0.0,
+      "test_f1": 1.0,
+      "validation_f1": 1.0
+    },
+    {
+      "class_id": 1,
+      "class_name": "AUTHENTICATION_ANOMALY",
+      "difference_test_minus_validation": 0.0,
+      "test_f1": 1.0,
+      "validation_f1": 1.0
+    },
+    {
+      "class_id": 2,
+      "class_name": "NETWORK_ANOMALY",
+      "difference_test_minus_validation": 0.0,
+      "test_f1": 1.0,
+      "validation_f1": 1.0
+    },
+    {
+      "class_id": 3,
+      "class_name": "SUSPICIOUS_EHR_ACCESS",
+      "difference_test_minus_validation": 0.0,
+      "test_f1": 1.0,
+      "validation_f1": 1.0
+    },
+    {
+      "class_id": 4,
+      "class_name": "FILE_RANSOMWARE_ACTIVITY",
+      "difference_test_minus_validation": 0.0,
+      "test_f1": 1.0,
+      "validation_f1": 1.0
+    },
+    {
+      "class_id": 5,
+      "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+      "difference_test_minus_validation": 0.0,
+      "test_f1": 1.0,
+      "validation_f1": 1.0
+    },
+    {
+      "class_id": 6,
+      "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+      "difference_test_minus_validation": 0.0,
+      "test_f1": 1.0,
+      "validation_f1": 1.0
+    }
+  ]
+}

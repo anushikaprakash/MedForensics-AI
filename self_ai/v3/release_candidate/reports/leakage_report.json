@@ -1,0 +1,24 @@
+{
+  "finding_count": 0,
+  "findings": [],
+  "forbidden_tokens": [
+    "authentication_anomaly",
+    "network_anomaly",
+    "suspicious_ehr_access",
+    "file_ransomware_activity",
+    "medical_device_configuration_activity",
+    "system_availability_incident",
+    "ransomware",
+    "malicious",
+    "benign",
+    "ground_truth",
+    "scenario_id",
+    "scenario_code",
+    "target_label",
+    "expected_label",
+    "difficulty",
+    "generation_seed"
+  ],
+  "passed": true,
+  "scope": "All model-visible string values; protected manifests excluded by design."
+}

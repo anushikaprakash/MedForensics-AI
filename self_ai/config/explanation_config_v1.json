@@ -1,0 +1,136 @@
+{
+  "config_name": "MFAI-Core Phase 12 Explainability Configuration",
+  "config_version": "1.0.0",
+  "explanation_version": "1.0.0-input-logit-attribution",
+  "frozen_at_utc": "2026-08-18T09:40:41.047Z",
+  "frozen_before_validation_audit": true,
+  "primary_attribution_method": "gradient_x_input",
+  "secondary_attribution_method": "occlusion",
+  "supporting_attribution_method": "input_gradient",
+  "score_target": "predicted_class_logit",
+  "score_target_rationale": "The pre-softmax logit avoids softmax coupling and saturation and provides a direct local sensitivity target.",
+  "top_k_positive": 5,
+  "top_k_negative": 3,
+  "agreement_top_k": 5,
+  "display_normalization": "absolute_attribution_divided_by_total_absolute_attribution",
+  "display_values_are_probabilities": false,
+  "training_allowed": false,
+  "parameter_updates_allowed": false,
+  "test_evaluation_allowed": false,
+  "causal_claim_allowed": false,
+  "validation_audit_policy": {
+    "highest_score_correct": 3,
+    "lowest_score_correct": 3,
+    "highest_score_incorrect": 3,
+    "lowest_score_incorrect": 3,
+    "stable_tie_breaker": "validation_matrix_index",
+    "deduplicate_examples": true
+  },
+  "stability_diagnostic": {
+    "epsilon": 1e-06,
+    "top_k": 5,
+    "continuous_features": [
+      "same_identity_auth_failures_15m",
+      "same_ip_network_events_10m",
+      "distinct_hostnames_same_ip_10m",
+      "ehr_access_events_same_identity_10m",
+      "file_change_events_same_host_5m",
+      "same_source_system_events_10m"
+    ]
+  },
+  "individual_occlusion": {
+    "binary_reference": 0.0,
+    "normalized_count_reference": 0.0,
+    "exclude_group_members": true,
+    "interpretation": "Zero represents absence for eligible binary indicators and normalized sequential-count features. One-hot and cyclical dimensions are never individually occluded."
+  },
+  "feature_groups": [
+    {
+      "name": "hour",
+      "features": ["hour_sin", "hour_cos"],
+      "occlusion_suitable": true,
+      "reference_values": [0.0, 1.0],
+      "reference_interpretation": "Valid paired encoding for the documented reference hour 00:00; this is a comparison point, not a neutral absence of time."
+    },
+    {
+      "name": "weekday",
+      "features": ["weekday_sin", "weekday_cos"],
+      "occlusion_suitable": true,
+      "reference_values": [0.0, 1.0],
+      "reference_interpretation": "Valid paired encoding for weekday index 0; this is a comparison point, not a neutral absence of weekday."
+    },
+    {
+      "name": "category",
+      "features": [
+        "category_authentication",
+        "category_network",
+        "category_file_activity",
+        "category_medical_device",
+        "category_ehr_access",
+        "category_system",
+        "category_malware",
+        "category_configuration_change",
+        "category_other"
+      ],
+      "occlusion_suitable": false,
+      "reference_values": null,
+      "reference_interpretation": "No scientifically defensible neutral category exists. All-zero or multi-hot perturbations would be invalid, so this group is excluded from occlusion and remains available to gradient methods."
+    },
+    {
+      "name": "severity",
+      "features": [
+        "severity_informational",
+        "severity_low",
+        "severity_medium",
+        "severity_high",
+        "severity_critical",
+        "severity_unknown"
+      ],
+      "occlusion_suitable": true,
+      "reference_values": [0.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+      "reference_interpretation": "Valid canonical severity_unknown one-hot representation."
+    }
+  ],
+  "feature_descriptions": {
+    "hour_sin": "Sine component of the event hour encoding.",
+    "hour_cos": "Cosine component of the event hour encoding.",
+    "weekday_sin": "Sine component of the event weekday encoding.",
+    "weekday_cos": "Cosine component of the event weekday encoding.",
+    "after_hours": "Event occurred during the defined after-hours window.",
+    "weekend": "Event occurred on a configured weekend day.",
+    "timestamp_missing": "A usable event timestamp was absent.",
+    "category_authentication": "Event category was authentication.",
+    "category_network": "Event category was network activity.",
+    "category_file_activity": "Event category was file activity.",
+    "category_medical_device": "Event category was medical-device activity.",
+    "category_ehr_access": "Event category was EHR access.",
+    "category_system": "Event category was system activity.",
+    "category_malware": "Event category was malware activity.",
+    "category_configuration_change": "Event category was configuration change.",
+    "category_other": "Event category used the canonical other category.",
+    "severity_informational": "Event severity was informational.",
+    "severity_low": "Event severity was low.",
+    "severity_medium": "Event severity was medium.",
+    "severity_high": "Event severity was high.",
+    "severity_critical": "Event severity was critical.",
+    "severity_unknown": "Event severity was unavailable or unknown.",
+    "username_present": "A username value was present.",
+    "actor_present": "An actor value was present.",
+    "ip_address_present": "An IP address value was present.",
+    "hostname_present": "A hostname value was present.",
+    "device_id_present": "A device identifier was present.",
+    "ip_is_private": "The parsed IP address was in a private address range.",
+    "authentication_failure_indicator": "Authentication failure behavior was observed.",
+    "authentication_success_indicator": "Authentication success behavior was observed.",
+    "connection_blocked_indicator": "Blocked or denied connection behavior was observed.",
+    "scheduled_authorized_context": "Scheduled, approved, authorized, or routine context was observed.",
+    "configuration_change_indicator": "Configuration, firmware, calibration, mode, or access-control change behavior was observed.",
+    "availability_failure_indicator": "Unscheduled unavailable, offline, disconnected, or stopped-service behavior was observed.",
+    "same_identity_auth_failures_15m": "Normalized recent authentication-failure count for the same identity context.",
+    "same_ip_network_events_10m": "Normalized recent network-event count for the same IP address.",
+    "distinct_hostnames_same_ip_10m": "Normalized recent distinct-hostname count for the same IP address.",
+    "ehr_access_events_same_identity_10m": "Normalized recent EHR-access count for the same identity.",
+    "file_change_events_same_host_5m": "Normalized recent file-change count for the same host.",
+    "same_source_system_events_10m": "Normalized recent event count for the same source system."
+  }
+}

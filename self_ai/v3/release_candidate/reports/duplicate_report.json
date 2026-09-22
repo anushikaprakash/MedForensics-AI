@@ -1,0 +1,46 @@
+{
+  "cross_partition": {
+    "train_vs_locked_test": {
+      "feature_vector_hashes": 381,
+      "group_keys": 0,
+      "model_record_hashes": 0,
+      "sample_ids": 0
+    },
+    "train_vs_validation": {
+      "feature_vector_hashes": 404,
+      "group_keys": 0,
+      "model_record_hashes": 0,
+      "sample_ids": 0
+    },
+    "validation_vs_locked_test": {
+      "feature_vector_hashes": 108,
+      "group_keys": 0,
+      "model_record_hashes": 0,
+      "sample_ids": 0
+    }
+  },
+  "feature_vector_note": "Numerically identical 40-feature vectors are reported, not hidden. They are not duplicate samples when source observables, identities, time, and group lineage differ.",
+  "passed": true,
+  "within_partition": {
+    "locked_test": {
+      "feature_vector_repetitions": 1135,
+      "model_record_duplicates": 0,
+      "sample_id_duplicates": 0
+    },
+    "robustness": {
+      "feature_vector_repetitions": 806,
+      "model_record_duplicates": 0,
+      "sample_id_duplicates": 0
+    },
+    "train": {
+      "feature_vector_repetitions": 6758,
+      "model_record_duplicates": 0,
+      "sample_id_duplicates": 0
+    },
+    "validation": {
+      "feature_vector_repetitions": 1535,
+      "model_record_duplicates": 0,
+      "sample_id_duplicates": 0
+    }
+  }
+}

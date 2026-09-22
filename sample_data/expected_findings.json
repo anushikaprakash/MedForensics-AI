@@ -1,0 +1,1 @@
+[{"claim":"PowerShell was used to execute a suspicious encoded command.","expected":"Supported"},{"claim":"Patient records were exfiltrated to an external server.","expected":"Insufficient Evidence"},{"claim":"A ransom note was created on the affected endpoint.","expected":"Supported"}]

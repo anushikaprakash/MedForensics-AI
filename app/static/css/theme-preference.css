@@ -1,0 +1,29 @@
+/* Preference correction only: dark colors retain the approved layout/assets. */
+html[data-theme=dark]{color-scheme:dark;--mf-bg:#081723;--mf-panel:#102a3deb;--mf-panel-soft:#163348;--mf-border:#35556d;--mf-text:#e4f3ff;--mf-muted:#b0c7db;--mf-text-secondary:#bfd6ea;--navy-950:#081723;--navy-900:#102a3d;--navy-800:#163348;--text:var(--mf-text);--muted:var(--mf-muted);--panel:var(--mf-panel);--surface:var(--mf-panel-soft);--line:var(--mf-border);--border:var(--mf-border)}
+html[data-theme=dark] body{background:#081723;color:var(--mf-text)}
+html[data-theme=dark] :is(.mf-header,.mf-sidebar,.sidebar-footer,.sidebar-brand,.mf-search){background:#102a3deb;color:var(--mf-text);border-color:var(--mf-border)}
+html[data-theme=dark] :is(.user-copy,.user-copy small,.sidebar-version,.sidebar-brand small,.icon-button,.mf-search input,.mf-search input::placeholder,.mf-search .icon,.panel-title h2,.panel-title>a){color:var(--mf-text)}
+html[data-theme=dark] .workspace-page :is(h1,h2,h3,h4,strong,label,p,li,dd,.muted,.section-intro,.eyebrow,.stat-card span,.readiness-rows p){color:var(--mf-text)}
+html[data-theme=dark] :is(.workspace-page,.dashboard-page) :is(td,th,.case-table time){color:var(--mf-text)!important;border-color:var(--mf-border)}
+html[data-theme=dark] .workspace-page :is(input,select,textarea,.button-secondary,.badge){background:var(--mf-panel-soft);color:var(--mf-text);border-color:var(--mf-border)}
+html[data-theme=dark] :is(.mf-panel,.mf-metric,.detail-card,.workflow-card,.filter-panel,.table-shell,.metric-card,.readiness-rows,.flash){background:var(--mf-panel);color:var(--mf-text);border-color:var(--mf-border)}
+html[data-theme=dark] .login-composition{background-image:linear-gradient(#06172755,#06172755),url('../images/medforensics/login-hospital.webp')}
+html[data-theme=dark] .login-panel{background:#102a3deb;color:#e4f3ff;border-color:#7497b1}
+html[data-theme=dark] .login-panel :is(p,label,h2,a){color:#e4f3ff}
+html[data-theme=dark] .login-input{background:#163348;border-color:#7497b1}
+html[data-theme=dark] .login-input input{color:#e4f3ff}
+/* Keyboard focus also covers selects and textareas in existing workflow forms. */
+select:focus-visible, textarea:focus-visible { outline: 3px solid #078bf8; outline-offset: 3px; }
+[data-theme="dark"] select:focus-visible, [data-theme="dark"] textarea:focus-visible { outline-color: #54dafa; }
+/* Keep the wide-screen brand above, rather than over, the scrollable navigation. */
+@media(min-width:1450px){
+ html[data-theme=dark] :is(.workspace-page,.dashboard-page) .mf-sidebar{padding-top:80px;overflow:visible}
+}
+/* Existing light-theme component colors must not obscure dark-theme labels. */
+html[data-theme=dark] :is(.threat-row strong,.forensic-activity strong,.health-content li,.filter-panel label,.filter-bar label){color:#e4f3ff!important}
+html[data-theme=dark] :is(.threat-row small,.threat-row time,.forensic-activity small,.forensic-activity time,.metric-trend,.health-ring,.health-ring span){color:#b0c7db!important}
+html[data-theme=dark] .workspace-page main a:not(.button){color:#7ed9ff}
+html[data-theme=dark] .login-panel :is(.login-options,.login-options span,.login-options a){color:#bfd6ea}
+html[data-theme=dark] .workspace-page .readiness-rows .badge{color:#e4f3ff!important}
+.workspace-page .filter-bar input{display:block;box-sizing:border-box;width:100%;min-height:42px;padding:8px;border:1px solid var(--mf-border);border-radius:6px}
+html[data-theme=dark] .metric-copy small{color:#b0c7db!important}

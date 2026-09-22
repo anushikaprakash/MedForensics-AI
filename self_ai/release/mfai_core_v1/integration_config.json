@@ -1,0 +1,22 @@
+{
+  "ai_can_create_verified_claims": false,
+  "ai_can_modify_evidence": false,
+  "ai_can_override_rules": false,
+  "audit_enabled": true,
+  "comparison_mapping_version": "1.0.0",
+  "config_name": "MFAI-Core Phase 14 MedForensics Integration Configuration",
+  "context_scope": "same_case_and_evidence",
+  "failure_isolation": true,
+  "frozen_at_utc": "2026-08-19T00:00:00Z",
+  "integration_version": "1.0.0",
+  "locked_test_inference_allowed": false,
+  "max_context_minutes": 15,
+  "mfai_enabled_default": false,
+  "naive_timestamp_policy": "assume_utc_unless_status_unresolved",
+  "persist_results": false,
+  "preprocessing_refit_allowed": false,
+  "result_schema_version": "1.0.0",
+  "strict_model_integrity": true,
+  "training_allowed": false,
+  "ui_integration": false
+}

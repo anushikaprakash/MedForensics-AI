@@ -1,0 +1,52 @@
+{
+  "demo_theme": "rapid synthetic file-change sequence",
+  "event": {
+    "actor": null,
+    "context_scope_id": "SYN-DEMO-005",
+    "description": "Synthetic file content was modified.",
+    "device_id": null,
+    "event_action": "file_modified",
+    "event_category": "File Activity",
+    "event_timestamp": "2026-08-19T11:03:00Z",
+    "hostname": "synthetic-file-01",
+    "ip_address": "10.20.0.51",
+    "severity": "Critical",
+    "source_event_id": "SYN-DEMO-005-E003",
+    "source_system": "Synthetic File Audit",
+    "username": "synthetic.user05"
+  },
+  "fixture_schema_version": "1.0.0",
+  "prior_events": [
+    {
+      "actor": null,
+      "context_scope_id": "SYN-DEMO-005",
+      "description": "Synthetic file content was modified.",
+      "device_id": null,
+      "event_action": "file_modified",
+      "event_category": "File Activity",
+      "event_timestamp": "2026-08-19T11:01:00Z",
+      "hostname": "synthetic-file-01",
+      "ip_address": "10.20.0.51",
+      "severity": "High",
+      "source_event_id": "SYN-DEMO-005-E001",
+      "source_system": "Synthetic File Audit",
+      "username": "synthetic.user05"
+    },
+    {
+      "actor": null,
+      "context_scope_id": "SYN-DEMO-005",
+      "description": "Synthetic file content was modified.",
+      "device_id": null,
+      "event_action": "file_modified",
+      "event_category": "File Activity",
+      "event_timestamp": "2026-08-19T11:02:00Z",
+      "hostname": "synthetic-file-01",
+      "ip_address": "10.20.0.51",
+      "severity": "High",
+      "source_event_id": "SYN-DEMO-005-E002",
+      "source_system": "Synthetic File Audit",
+      "username": "synthetic.user05"
+    }
+  ],
+  "synthetic": true
+}

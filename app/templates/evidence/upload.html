@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Evidence | {{ case.case_number }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div><p class="eyebrow">{{ case.case_number }} / Evidence intake</p><h1>Upload evidence</h1></div>
+    <p>Files are stored unchanged, assigned a secure name, and hashed with SHA-256.</p>
+</section>
+
+<section class="form-panel">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="upload-zone">
+            {{ form.evidence_file.label }}
+            {{ form.evidence_file(class="input", accept=".csv,.json,.txt,.log") }}
+            <p class="field-help">Allowed: CSV, JSON, TXT, LOG. Maximum 10 MB. UTF-8 text only.</p>
+            {% for error in form.evidence_file.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+        {% include "evidence/_metadata_form.html" %}
+        <div class="form-actions">
+            {{ form.submit(class="button button-primary") }}
+            <a class="button button-secondary" href="{{ url_for('evidence.list_evidence', case_id=case.id) }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "access_log_version": "1.0.0",
+  "access_purpose": "ONE_TIME_FINAL_EVALUATION",
+  "completion_timestamp": "2026-08-24T13:42:28.164536Z",
+  "evaluation_attempt_count": 1,
+  "evaluation_completed": true,
+  "evaluation_config_frozen": true,
+  "final_confusion_matrix_sha256": "7084ba1f086f87f1c595156804673c5d07fc2320a2609619b9e8730565783119",
+  "final_test_metrics_sha256": "3f5f2b8dc5960cf20b5339b9f78a2e962075270ec16f6aed58bb532f77f884a6",
+  "first_test_access_timestamp": "2026-08-24T13:42:23.830576Z",
+  "model_modified_after_access": false,
+  "model_selection_complete": true,
+  "model_weight_sha256_after": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+  "post_test_model_changes": false,
+  "preprocessing_sha256_after": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+  "raw_predictions_sha256": "01bd92bef8cd8c56e34f7b7b1ddc4f706d3e6ad4effa844b78ea9506d5af9e06",
+  "test_matrix_sha256": "d323ab8861d6fb226f090ab0f0a0af585b04a8ef6199de0e19948ef4afe93524",
+  "test_partition_sha256": "2d7754fbd2b21a1d9eb07657a986886aa8a83e764ab9181a54d90ed97fa65757",
+  "test_sample_count": 2060,
+  "test_unlocked": true,
+  "training_complete": true
+}

@@ -1,0 +1,31 @@
+{
+  "assignment": "Partition assigned before event generation; individual rows are never randomly split.",
+  "group_key": "simulation_run",
+  "overlap": {
+    "locked_test_vs_robustness": {
+      "groups": 0,
+      "seeds": 0
+    },
+    "train_vs_locked_test": {
+      "groups": 0,
+      "seeds": 0
+    },
+    "train_vs_robustness": {
+      "groups": 0,
+      "seeds": 0
+    },
+    "train_vs_validation": {
+      "groups": 0,
+      "seeds": 0
+    },
+    "validation_vs_locked_test": {
+      "groups": 0,
+      "seeds": 0
+    },
+    "validation_vs_robustness": {
+      "groups": 0,
+      "seeds": 0
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,28 @@
+{{ form.hidden_tag() }}
+<div class="form-grid">
+    <div class="form-field">
+        {{ form.evidence_type.label }}
+        {{ form.evidence_type(class="input") }}
+        {% for error in form.evidence_type.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field">
+        {{ form.source_system.label }}
+        {{ form.source_system(class="input", maxlength="150", placeholder="Optional synthetic source system") }}
+        {% for error in form.source_system.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field">
+        {{ form.uploaded_by.label }}
+        {{ form.uploaded_by(class="input", maxlength="120", placeholder="Optional investigator name") }}
+        {% for error in form.uploaded_by.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field form-field-wide">
+        {{ form.description.label }}
+        {{ form.description(class="input textarea", maxlength="4000", rows="5", placeholder="Describe the evidence without patient information.") }}
+        {% for error in form.description.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field form-field-wide">
+        {{ form.notes.label }}
+        {{ form.notes(class="input textarea", maxlength="4000", rows="4", placeholder="Optional handling or collection notes") }}
+        {% for error in form.notes.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+</div>

@@ -1,0 +1,30 @@
+{
+  "architecture_name": "MFAI-Core Phase 11 A4 Explainable Architecture",
+  "architecture_version": "phase11-a4-v1",
+  "input_features": 40,
+  "layers": [
+    {
+      "activation": "relu",
+      "input_size": 40,
+      "name": "dense_1",
+      "output_size": 24,
+      "type": "dense"
+    },
+    {
+      "activation": "relu",
+      "input_size": 24,
+      "name": "dense_2",
+      "output_size": 12,
+      "type": "dense"
+    },
+    {
+      "activation": null,
+      "input_size": 12,
+      "name": "dense_output",
+      "output_size": 7,
+      "type": "dense"
+    }
+  ],
+  "numerical_dtype": "float64",
+  "output_classes": 7
+}

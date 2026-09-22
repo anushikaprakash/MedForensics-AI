@@ -1,0 +1,7 @@
+{
+  "classification": "safe synthetic forensic fixtures",
+  "contains_patient_data": false,
+  "contains_credentials": false,
+  "contains_malware": false,
+  "memory_fixture": "not bundled; a real supported capture is required for successful Volatility analysis"
+}

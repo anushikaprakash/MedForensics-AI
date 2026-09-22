@@ -1,0 +1,119 @@
+{
+  "audit_input_hash": "fe53e7e331adb4cd479e4300f37b0ac8ffd63bfe2090fb2c83993d5ccc95e9e7",
+  "bundle_manifest_hash": "f40038eb8ed6a0d0c602bdf9844ee5a938c3d67c8753192ce4171de36d8b96bf",
+  "bundle_name": "MFAI-Core Explainable Candidate v1",
+  "bundle_verified": true,
+  "bundle_version": "1.0.0-phase12-explainable-bundle",
+  "deterministic_computation_verified": true,
+  "deterministic_fields": {
+    "explanation": true,
+    "input_hash": true,
+    "logits": true,
+    "prediction": true,
+    "probabilities": true,
+    "processed_vector": true
+  },
+  "diagnostic_version": "1.0.0",
+  "example_results": [
+    {
+      "demo_theme": "benign scheduled system activity",
+      "fixture": "example_01.json",
+      "predicted_class": "NORMAL",
+      "prediction_record_hash_valid": true,
+      "top_softmax_score": 0.9999999929795671
+    },
+    {
+      "demo_theme": "authentication failure sequence",
+      "fixture": "example_02.json",
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "prediction_record_hash_valid": true,
+      "top_softmax_score": 0.9999959749728867
+    },
+    {
+      "demo_theme": "blocked network activity sequence",
+      "fixture": "example_03.json",
+      "predicted_class": "NETWORK_ANOMALY",
+      "prediction_record_hash_valid": true,
+      "top_softmax_score": 0.9999847803960287
+    },
+    {
+      "demo_theme": "high-volume EHR access sequence",
+      "fixture": "example_04.json",
+      "predicted_class": "SUSPICIOUS_EHR_ACCESS",
+      "prediction_record_hash_valid": true,
+      "top_softmax_score": 0.99995820850119
+    },
+    {
+      "demo_theme": "rapid synthetic file-change sequence",
+      "fixture": "example_05.json",
+      "predicted_class": "FILE_RANSOMWARE_ACTIVITY",
+      "prediction_record_hash_valid": true,
+      "top_softmax_score": 0.9554047145856874
+    },
+    {
+      "demo_theme": "unscheduled medical-device configuration activity",
+      "fixture": "example_06.json",
+      "predicted_class": "NORMAL",
+      "prediction_record_hash_valid": true,
+      "top_softmax_score": 0.9999008412664699
+    },
+    {
+      "demo_theme": "unscheduled system availability loss",
+      "fixture": "example_07.json",
+      "predicted_class": "NORMAL",
+      "prediction_record_hash_valid": true,
+      "top_softmax_score": 0.6506076169558864
+    }
+  ],
+  "explanation_parity": true,
+  "external_AI_used": false,
+  "failed_predictions": 0,
+  "feature_count": 40,
+  "finite_feature_vectors": true,
+  "finite_logits": true,
+  "finite_probabilities": true,
+  "inference_config_hash": "c7b771e1c5c22f0dc3f4997ea3ab8a04554c8bc89a4716ecca390e6a332d7095",
+  "label_count": 7,
+  "main_application_integrated": false,
+  "model_parameter_state_hash_after": "94cacd700652887aa687519d500b47b9769146fa9f55e7bb0a6c56945d02ffc4",
+  "model_parameter_state_hash_before": "94cacd700652887aa687519d500b47b9769146fa9f55e7bb0a6c56945d02ffc4",
+  "model_parameters_unchanged": true,
+  "model_weight_hash": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+  "model_weight_hash_after": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+  "model_weight_hash_before": "00707600dc979450ce63a2faead606bb5f10f18a0a5e33b0c74d40975f3603e4",
+  "parameter_updates_performed": false,
+  "phase": 13,
+  "prediction_parity": {
+    "logits_identical": true,
+    "predicted_id_identical": true,
+    "probabilities_identical": true
+  },
+  "preprocessing_refitted": false,
+  "preprocessing_runtime_state_hash_after": "5024d12c072b5c7c502f2dc1c487cd7ba0eb015cdbf9669ec93df8f17e2df54a",
+  "preprocessing_runtime_state_hash_before": "5024d12c072b5c7c502f2dc1c487cd7ba0eb015cdbf9669ec93df8f17e2df54a",
+  "preprocessing_state_hash_after": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+  "preprocessing_state_hash_before": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+  "preprocessing_state_unchanged": true,
+  "probability_row_sum_max_error": 4.440892098500626e-16,
+  "real_patient_data_used": false,
+  "successful_predictions": 7,
+  "synthetic_examples_processed": 7,
+  "test_evaluated": false,
+  "test_explanations_generated": false,
+  "test_predictions_generated": false,
+  "training_inference_parity": {
+    "dataset_split": "validation",
+    "inference_vector_shape": [
+      40
+    ],
+    "maximum_absolute_difference": 0.0,
+    "passed": true,
+    "raw_features_match": true,
+    "sample_id": "MFAI-EVT-00000041",
+    "stored_phase4_vector_shape": [
+      40
+    ],
+    "validation_index": 0
+  },
+  "training_performed": false
+}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Import Meridian Package | MedForensics AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div><p class="eyebrow">External synthetic evidence intake</p><h1>Import Meridian Evidence Package</h1></div>
+    <p>Validate a portable Meridian ZIP and preserve its artifacts through the normal MedForensics evidence and custody workflow.</p>
+</section>
+
+<section class="form-panel">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="upload-zone">
+            {{ form.package_file.label }}
+            {{ form.package_file(class="input", accept=".zip,application/zip") }}
+            <p class="field-help">Accepted: Meridian evidence-package ZIP, up to 25 MB compressed. The manifest and every declared artifact hash are verified before import.</p>
+            {% for error in form.package_file.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+        <fieldset>
+            <legend>{{ form.destination.label.text }}</legend>
+            {% for option in form.destination %}<label class="choice-card">{{ option }} <span>{{ option.label.text }}</span></label>{% endfor %}
+            {% for error in form.destination.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </fieldset>
+        <label>{{ form.case_id.label }}
+            {{ form.case_id(class="input") }}
+            <span class="field-help">Only active investigations you can modify are listed. This selection is ignored when creating a new investigation.</span>
+        </label>
+        {% if not writable_cases %}<p class="field-help">No writable investigations are available. Select “Create New Investigation”.</p>{% endif %}
+        <div class="form-actions">{{ form.submit(class="button button-primary") }}<a class="button button-secondary" href="{{ url_for('cases.list_cases') }}">Cancel</a></div>
+    </form>
+</section>
+
+<section class="dashboard-panel">
+    <p class="eyebrow">Safe validation</p><h2>What is checked</h2>
+    <p>Schema version, synthetic source, package identity, archive limits, member names, manifest integrity, declared artifacts, and artifact SHA-256 values. Scenario labels and ground-truth metadata are prohibited.</p>
+</section>
+{% endblock %}

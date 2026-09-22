@@ -1,0 +1,10 @@
+{
+  "bounded_25_event_batch_ms": 49.881,
+  "hardware": "user local Windows host; NumPy CPU",
+  "hundred_event_with_explanations_ms": 208.185,
+  "model_cache": "process-local and keyed by configured bundle path/version",
+  "model_load_ms": 6.773,
+  "partition": "ROBUSTNESS diagnostic; no tuning",
+  "scope": "local research measurement; not enterprise throughput",
+  "single_event_with_explanation_ms": 2.298
+}

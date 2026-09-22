@@ -1,0 +1,36 @@
+{
+  "dataset_version": "1.0.0",
+  "external_dataset_used": false,
+  "external_model_used": false,
+  "feature_count": 40,
+  "feature_order_hash": "b5f05840c2451ebb83a5faebc080a930119249b8c7da907b795f804892e01a89",
+  "feature_schema_version": "1.0.0",
+  "fitted_on": "training partition only",
+  "label_schema_version": "1.0.0",
+  "manifest_self_hash": "not stored; avoids circular self-hash",
+  "preprocessing_state_hash": "4281b78912c9e39fbebbeafd13188601006e1f7a6dd08b137f723aecbc1f669e",
+  "preprocessing_version": "1.0.0",
+  "source_test_hash": "2d7754fbd2b21a1d9eb07657a986886aa8a83e764ab9181a54d90ed97fa65757",
+  "source_train_hash": "c082a164d9121690b2c79277b97cbb272903cdd6d9d9723fc88c9700084a4477",
+  "source_validation_hash": "5e23036143f73fa9c1854c367adad91a7bcabac3428ac5c2005ed0428cc027f6",
+  "summary_hash": "cfb8dcc8e2b71a3eb7973bd24fb9ba05f51c647842a2a29e6f694b229c5ae7d3",
+  "test_matrix_hash": "d323ab8861d6fb226f090ab0f0a0af585b04a8ef6199de0e19948ef4afe93524",
+  "test_matrix_shape": [
+    2060,
+    40
+  ],
+  "test_sample_count": 2060,
+  "test_set_status": "transformed with frozen training parameters; LOCKED and not used for optimization",
+  "train_matrix_hash": "7341b1ae7e030ff7f5eab4320ba62de9b2f5e7398d4b1bc4d97b6e61a4aec933",
+  "train_sample_count": 9850,
+  "training_matrix_shape": [
+    9850,
+    40
+  ],
+  "validation_matrix_hash": "bc4e30a601e64939ed33b06343ae622c647f96057651507599319c5a25a58835",
+  "validation_matrix_shape": [
+    2090,
+    40
+  ],
+  "validation_sample_count": 2090
+}

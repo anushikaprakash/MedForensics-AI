@@ -1,0 +1,10 @@
+{
+  "self_hash": "not stored; avoids circular self-hash",
+  "sha256": {
+    "experiment_results.json": "f50d0d1b63602d17d9e25ed57413eee197a133e6caf25d16e675bda07c64e16a",
+    "linear_accuracy.png": "e2d85ce10a2ed7236924f7c4f1794c657510acfe06ea5cda9077db7dc2388755",
+    "linear_training_loss.png": "0528e9fee4b6cdf82292f10395942a20d12e1727e623d8616b43c9cb6af538a7",
+    "linear_validation_confusion_matrix.png": "6b7f3410a0c27c250397a29072960dfea58ea2597eb72516c2ca576dc18d967e",
+    "linear_validation_loss.png": "645832e315293bdb9b44933fe129695ba9a1c9809cb0e146e809f2b9beb64403"
+  }
+}

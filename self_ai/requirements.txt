@@ -1,0 +1,3 @@
+# Phase 5 baselines, Phase 6-8 neural mathematics, and Phase 9 from-scratch training/visualization.
+numpy==2.5.1
+matplotlib==3.11.1

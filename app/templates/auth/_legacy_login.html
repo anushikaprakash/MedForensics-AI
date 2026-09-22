@@ -1,0 +1,23 @@
+<section class="auth-shell">
+    <div class="scope-card auth-card">
+        <p class="eyebrow">Authorized access only</p>
+        <h1>Sign in to {{ 'Meridian Care Hospital Digital Twin' if meridian_site|default(false) else 'MedForensics AI' }}</h1>
+        <p class="section-intro">Use the account issued by your administrator. Activity is security audited.</p>
+        <form method="post" novalidate class="case-form auth-form">
+            {{ form.hidden_tag() }}
+            {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+            <div class="form-field">
+                {{ form.username.label }}
+                {{ form.username(class="input", autocomplete="username", autofocus=true) }}
+                {% for error in form.username.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.password.label }}
+                {{ form.password(class="input", autocomplete="current-password") }}
+                {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            {{ form.submit(class="button button-primary button-full") }}
+        </form>
+        <p class="muted">No self-registration is available. Contact an administrator for account assistance.</p>
+    </div>
+</section>

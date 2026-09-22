@@ -1,0 +1,84 @@
+/* One authenticated shell. Existing content components inherit this palette. */
+:root{--navy-950:var(--mf-bg);--navy-900:#0a141b;--navy-800:#14232d;--panel:#0d171de8;--surface:#101c23;--line:var(--mf-border);--border:var(--mf-border);--cyan:var(--mf-cyan);--blue:var(--mf-blue);--text:var(--mf-text);--muted:var(--mf-muted)}
+body.workspace-page,body.dashboard-page{background:#050c11;color:var(--mf-text);min-width:0;margin:0;font-family:'Segoe UI',Arial,sans-serif}
+body.workspace-page{min-height:100vh}
+.workspace-page *, .dashboard-page *{box-sizing:border-box}
+.workspace-page .mf-header,.dashboard-page .mf-header{width:100%;max-width:none;margin:0;min-width:0}
+.workspace-page .mf-header small{line-height:1.4}
+.workspace-page .mf-sidebar,.dashboard-page .mf-sidebar{width:237px;position:fixed;top:80px;bottom:0;height:calc(100vh - 80px);min-height:0;overflow-y:auto;scrollbar-width:thin}
+.mf-sidebar .sidebar-bottom{position:static;margin:145px 0 30px;padding:0 20px}
+.mf-sidebar .sidebar-bottom blockquote{font-size:19px;white-space:normal}
+.workspace-page main{width:auto;max-width:none;min-width:0;margin:0 0 0 237px;padding:30px 24px 40px;min-height:calc(100vh - 185px)}
+.workspace-page main>*,.workspace-page .detail-layout>*,.workspace-page .detail-grid>*,.workspace-page .filter-bar>*{min-width:0;max-width:100%}
+.workspace-page h1{font-size:32px;line-height:1.2;letter-spacing:-.6px;overflow-wrap:anywhere}
+.workspace-page h2{font-size:20px;line-height:1.35;letter-spacing:-.2px}
+.workspace-page h3{font-size:16px;line-height:1.4}
+.workspace-page p,.workspace-page li{line-height:1.6}
+.workspace-page .page-header,.workspace-page .page-section{margin:0 0 24px;padding:0;max-width:100%}
+.workspace-page .page-header:not(.page-header-actions){display:block}
+.workspace-page .page-header h1{font-size:32px;margin:6px 0 0}
+.workspace-page .page-header p:not(.eyebrow){max-width:800px}
+.workspace-page .page-header-actions{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.workspace-page .eyebrow{color:#8ca5b6;font-size:11px;letter-spacing:1.5px;margin:0}
+.workspace-page :is(.detail-card,.workflow-card,.dashboard-panel,.filter-bar,.filter-panel,.table-shell,.empty-state,.module-grid article,.metric-card,.health-grid article,.timeline-item,.phase-notice,.lineage-node,.architecture-flow>div){background:#0d171de8;border:1px solid var(--mf-border);border-radius:11px;box-shadow:none;color:var(--mf-text)}
+.workspace-page :is(.detail-card,.workflow-card,.dashboard-panel,.empty-state){padding:24px;margin-bottom:20px}
+.workspace-page :is(.scope-card,.form-panel,.event-filters,.audit-card,.case-evidence-section,.case-summary-grid article,.progress-list li,.hash-block,.locked-fields){background:#0d171de8;border:1px solid var(--mf-border);border-radius:11px;box-shadow:none;padding:24px}
+.workspace-page .scope-card h2{font-size:20px}
+.workspace-page .scope-card dl{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px 20px;margin:20px 0 24px}
+.workspace-page .scope-card dd{margin:0}
+.workspace-page .event-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin:20px 0}
+.workspace-page .event-filters .checkbox-field{display:flex;gap:8px;align-items:center}
+.workspace-page .event-filters input[type=checkbox]{width:auto}
+.workspace-page .parser-summary{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));margin-bottom:20px}
+.workspace-page .filter-bar,.workspace-page .filter-panel{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px;align-items:end;margin-bottom:20px}
+.workspace-page .filter-actions,.workspace-page .action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.workspace-page .filter-bar label{display:grid;gap:8px}
+.workspace-page .input,.workspace-page select,.workspace-page textarea{width:100%;max-width:100%;min-width:0;background:#09131a;border:1px solid #354550;color:var(--mf-text);border-radius:8px;padding:11px 12px;font:14px 'Segoe UI',sans-serif}
+.workspace-page textarea{min-height:110px}
+.workspace-page .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;border-radius:8px;padding:11px 17px;min-width:0;white-space:normal;line-height:1.4;text-align:center}
+.workspace-page .button-primary{background:linear-gradient(110deg,#21ccd9,#3f98ea);color:#03121a;border:1px solid transparent}
+.workspace-page .button-secondary{background:#14232c;border:1px solid #334550;color:#dce8ef}
+.workspace-page .button-danger{background:#372025;color:#ffb9bd;border:1px solid #75404a}
+.workspace-page :is(.detail-grid,.module-grid,.evidence-preview-grid,.dashboard-layout,.metric-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}
+.workspace-page .detail-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.workspace-page .table-shell,.workspace-page .table-wrap{width:100%;max-width:100%;overflow-x:auto;scrollbar-width:thin;margin-bottom:24px}
+.workspace-page table{width:100%;border-collapse:collapse;min-width:0;table-layout:auto;font-size:14px}
+.workspace-page table.case-table th{width:auto}
+.workspace-page table.case-table th:first-child{width:23%}
+.workspace-page table.case-table th:nth-child(2){width:22%}
+.workspace-page table.case-table td:nth-last-child(-n+2){white-space:nowrap;overflow-wrap:normal}
+.workspace-page table.case-table th:nth-last-child(-n+2){white-space:nowrap}
+.workspace-page th,.workspace-page td{padding:14px 16px;text-align:left;border-bottom:1px solid #25343e;overflow-wrap:anywhere;white-space:normal;line-height:1.5}
+.workspace-page th{overflow-wrap:normal;word-break:normal;min-width:70px}
+.workspace-page td:last-child{white-space:nowrap;overflow-wrap:normal;min-width:60px}
+.workspace-page th{color:#9eafbc;font-size:12px;font-weight:500;letter-spacing:.4px;background:#101c23}
+.workspace-page td>span:not(.badge){display:block}
+.workspace-page td strong{display:block;font-weight:500}
+.workspace-page table tr:hover td{background:#14212a66}
+.workspace-page .badge{font-size:12px;border-radius:10px;padding:4px 9px;white-space:normal;line-height:1.5;background:#172e3a;border:1px solid #29424f}
+.workspace-page pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+.workspace-page code,.workspace-page dd,.workspace-page strong{overflow-wrap:anywhere}
+.workspace-page .text-link{color:#63cce4}
+.workspace-page .readiness-overview{padding:20px 24px;background:#101e26;border:1px solid var(--mf-border);border-radius:11px;margin-bottom:20px}
+.readiness-overview h2,.readiness-overview p{margin:0 0 6px}
+.readiness-rows{border:1px solid var(--mf-border);border-radius:11px;overflow:hidden;background:#0d171de8}
+.readiness-rows article{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr) auto;gap:24px;align-items:center;padding:19px 24px;border-bottom:1px solid #25343e}
+.readiness-rows article:last-child{border-bottom:0}.readiness-rows h2{font-size:15px;margin:0}.readiness-rows p{margin:0;color:var(--mf-muted);overflow-wrap:anywhere}
+.workspace-page .mf-footer{margin-left:237px;max-width:calc(100% - 237px);padding:20px 24px;gap:36px;flex-wrap:wrap}
+.workspace-page .mf-footer>p{font-size:9px;letter-spacing:2px;white-space:normal}.workspace-page .mf-footer b{margin:0 8px}
+.workspace-page .mf-footer:before{opacity:.45}
+.workspace-page .lineage-overview,.workspace-page .architecture-flow>div{background:#0c1c25}
+.workspace-page .stage-stale,.workspace-page .node-claim,.workspace-page .node-verification{border-color:#65b8cb!important}
+.workspace-page .meridian-hero{background:#0d1921;border:1px solid var(--mf-border);border-radius:11px;padding:24px}
+.workspace-page .meridian-hero h1{font-size:32px}
+.workspace-page .meridian-grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.dashboard-page .metric-copy>span{font-size:14px;white-space:normal}.dashboard-page .metric-copy small{font-size:12px}
+.dashboard-page .case-table table{font-size:13px}.dashboard-page .case-table th{font-size:12px}
+.dashboard-page .threat-row strong,.dashboard-page .forensic-activity strong{font-size:14px}
+.dashboard-page .health-content li{font-size:12px}
+@media(min-width:1200px) and (max-width:1449px){.workspace-page .mf-sidebar,.dashboard-page .mf-sidebar{width:237px}.dashboard-page main{margin-left:237px}.dashboard-page .mf-grid{grid-template-columns:minmax(0,1fr) 333px}.dashboard-page .mf-hero{height:426px}.dashboard-page .hero-copy h1{font-size:clamp(43px,3.8vw,58px)}.dashboard-page .hero-copy p{font-size:17px}.dashboard-page .mf-metric{min-height:123px}.dashboard-page .metric-icon{width:38px}}
+@media(max-width:1100px){.workspace-page .detail-layout{grid-template-columns:minmax(0,1fr)}.workspace-page .readiness-rows article{grid-template-columns:minmax(0,1fr) auto}.workspace-page .readiness-rows p{grid-column:1/-1}.mf-sidebar .sidebar-bottom{margin-top:70px}}
+@media(max-width:760px){.workspace-page .mf-sidebar,.dashboard-page .mf-sidebar{top:150px;height:calc(100vh - 150px);width:237px}.workspace-page main,.dashboard-page main{margin-left:0;padding:18px 12px 24px}.workspace-page .mf-footer{margin-left:0;max-width:100%}.workspace-page .page-header h1{font-size:28px}.workspace-page .mf-search{max-width:100%}.workspace-page .detail-card{padding:18px}.workspace-page .readiness-rows article{padding:16px}.workspace-page .filter-bar{grid-template-columns:1fr}.workspace-page th,.workspace-page td{padding:10px}}
+html[data-theme=light] body.workspace-page{background:#e4ecf0;color:#142c39}
+html[data-theme=light] .workspace-page :is(.detail-card,.workflow-card,.dashboard-panel,.filter-bar,.filter-panel,.table-shell,.empty-state,.module-grid article,.metric-card,.health-grid article,.timeline-item,.phase-notice,.readiness-rows,.readiness-overview){background:#f0f5f7;color:#142c39}
+html[data-theme=light] .workspace-page :is(input,select,textarea,th){background:#e5edf2;color:#142c39}

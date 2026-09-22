@@ -1,0 +1,6 @@
+2026-07-15T10:36:00Z severity=HIGH source_system=Meridian_App_Server hostname=hospital-app-01 event_action=application_access event_category=system ip_address=192.168.10.45 description="Synthetic application server access"
+2026-07-15T10:45:00Z severity=HIGH source_system=Meridian_File_Server hostname=file-server-01 event_action=file_modification event_category="file activity" ip_address=192.168.10.45 description="Synthetic suspicious file modification begins"
+2026-07-15T10:47:00Z severity=CRITICAL source_system=Meridian_File_Server hostname=file-server-01 event_action=extension_change event_category="file activity" ip_address=192.168.10.45 description="Synthetic bulk extension change indicator"
+2026-07-15T10:50:00Z severity=CRITICAL source_system=Meridian_File_Server hostname=file-server-01 event_action=encryption_activity event_category=ransomware ip_address=192.168.10.45 description="Synthetic encryption-like file activity observed"
+2026-07-15T11:02:00Z severity=ERROR source_system=Meridian_App_Server hostname=hospital-app-01 event_action=system_error event_category=system description="Synthetic additional system errors"
+2026-07-15T11:05:00Z severity=CRITICAL source_system=Meridian_App_Server hostname=hospital-app-01 event_action=service_unavailable event_category=system description="Synthetic hospital server unavailable"
