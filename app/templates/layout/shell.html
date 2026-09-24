@@ -13,7 +13,9 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/product-spec.css',v='20260912-1') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-preference.css') }}">
-<script src="{{ url_for('static', filename='js/dashboard.js',v='20260914-1') }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ui-polish.css',v='20260923-1') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/guidance.css',v='20260923-a2') }}">
+<script src="{{ url_for('static', filename='js/dashboard.js',v='20260923-1') }}" defer></script>
 <script src="{{ url_for('static', filename='js/workflow-controls.js') }}" defer></script>
 </head>
 <body class="{{ 'dashboard-page' if is_dashboard else 'workspace-page' }}{% if presentation_mode %} presentation-mode{% endif %}">
@@ -24,14 +26,15 @@
 {{ icon('search') }}<label class="sr-only" for="dashboard-search">Search case titles and record references</label><input id="dashboard-search" name="q" maxlength="150" placeholder="Search cases, evidence, or systems..." title="Search case titles and record references"><button class="sr-only" type="submit">Search</button>
 </form>
 <div class="header-controls">
-<button class="icon-button theme-toggle" title="Toggle dashboard light mode" aria-label="Toggle dashboard light mode" aria-pressed="false">{{ icon('moon') }}</button>
-<details class="notifications"><summary class="icon-button" aria-label="Investigation alerts">{{ icon('bell') }}{% if (dashboard.alerts if dashboard is defined else []) %}<i class="notification-dot"></i>{% endif %}</summary><div class="popover"><strong>Investigation alerts</strong>{% for alert in (dashboard.alerts if dashboard is defined else []) %}<a href="{{ url_for('cases.detail', case_id=alert.case.id) }}">{{ alert.label }}<small>{{ alert.case.case_number }}</small></a>{% else %}<p>{{ 'No investigation alerts.' if dashboard is defined else 'Review the latest case alerts in the command center.' }}</p><a href="{{ url_for('main.index') }}">Open command center</a>{% endfor %}</div></details>
-<div class="account-menu"><span class="avatar">{{ current_user.display_name[:2]|upper }}</span><span class="user-copy">{{ current_user.display_name }}<small>{{ current_user.role }}</small></span></div>
+<button class="icon-button theme-toggle" title="Toggle color theme" aria-label="Toggle light mode" aria-pressed="false">{{ icon('moon') }}</button>
+<details class="notifications"><summary class="icon-button" aria-label="Investigation alerts">{{ icon('bell') }}{% if monitoring_alerts or (dashboard.alerts if dashboard is defined else []) %}<i class="notification-dot"></i>{% endif %}</summary><div class="popover"><strong>Investigation alerts</strong>{% for incident in monitoring_alerts %}<a href="{{ url_for('monitoring.incident_detail',incident_id=incident.id) }}">{{ incident.severity }}-priority incident candidate<small>{{ incident.incident_number }} · {{ incident.title }}</small></a>{% endfor %}{% for alert in (dashboard.alerts if dashboard is defined else []) %}<a href="{{ url_for('cases.detail', case_id=alert.case.id) }}">{{ alert.label }}<small>{{ alert.case.case_number }}</small></a>{% else %}{% if not monitoring_alerts %}<p>No active investigation alerts.</p><a href="{{ url_for('main.index') }}">Open command center</a>{% endif %}{% endfor %}</div></details>
+<details class="account-menu"><summary><span class="avatar">{{ current_user.display_name[:2]|upper }}</span><span class="user-copy">{{ current_user.display_name }}<small>{{ current_user.role }}</small></span><span aria-hidden="true">⌄</span></summary><div class="popover account-popover"><a href="{{ url_for('auth.account') }}">Account settings<small>Profile and password</small></a></div></details>
 </div>
 </header>
 {% include 'dashboard/_sidebar.html' %}
 <main id="main-content" tabindex="-1">
 {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+{% if workspace_case %}<nav class="case-workspace-nav" aria-label="Case Workspace"><p><strong>Case Workspace · {{ workspace_case.case_number }}</strong> · {{ workspace_case.title }}{% if workspace_case.is_archived %} · Read-only{% endif %}</p><div class="action-row">{% for label,endpoint in workspace_links %}<a class="button button-secondary" href="{{ url_for(endpoint,case_id=workspace_case.id) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}<a class="button button-secondary" href="{{ url_for('guidance.demonstration',case_id=workspace_case.id) }}">Guided Demo</a></div></nav>{% endif %}
 {% block content %}{% endblock %}
 </main>
 <footer class="mf-footer"><p>PEOPLE <b>|</b> DATA <b>|</b> TRUST <b>|</b> A SAFER TOMORROW</p><div>MedForensics <em>AI</em><small>BUILT FOR A HEALTHIER, SAFER TOMORROW</small></div></footer>

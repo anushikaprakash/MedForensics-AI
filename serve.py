@@ -13,6 +13,8 @@ from app import create_app  # noqa: E402
 
 if __name__ == "__main__":
     application = create_app()
+    from app.monitoring.runtime import start_embedded_worker
+    start_embedded_worker(application)
     serve(
         application,
         host=os.environ.get("MEDFORENSICS_HOST", os.environ.get("HOST", os.environ.get("FLASK_HOST", "127.0.0.1"))),

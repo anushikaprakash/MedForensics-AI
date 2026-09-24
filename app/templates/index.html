@@ -1,5 +1,6 @@
 {% extends "dashboard/shell.html" %}
 {% block content %}
+<section class="guide-welcome"><h2>What do you want to do?</h2><p>Choose continuous synthetic monitoring or begin a manual forensic investigation. Both workflows preserve human review.</p><a class="button button-primary" href="{{ url_for('monitoring.live') }}">Monitor Hospital</a><a class="button button-secondary" href="{{ url_for('cases.create') }}">Start Manual Investigation</a><a href="{{ url_for('guidance.how') }}">How MedForensics Works</a><a href="{{ url_for('guidance.demonstration') }}">Guided Demonstration</a></section>
 <div class="mf-grid">
 <div class="mf-center">
 {% include 'dashboard/_hero.html' %}

@@ -167,6 +167,10 @@ class Case(db.Model):
     is_research_case: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, index=True
     )
+    origin: Mapped[str] = mapped_column(String(30), nullable=False, default="Manual", index=True)
+    # Application-validated nullable reference. A physical FK would create a
+    # three-table DDL cycle with evidence preservation on SQLite.
+    source_incident_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     is_archived: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, index=True
     )

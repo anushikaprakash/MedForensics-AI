@@ -76,6 +76,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     from .research import research
     from .research import models as research_models  # noqa: F401 - migration discovery
     from .digital_twin import models as digital_twin_models  # noqa: F401 - migration discovery
+    from .monitoring import models as monitoring_models  # noqa: F401 - migration discovery
     from .edge import edge
     from .edge import models as edge_models  # noqa: F401 - migration discovery
     from .research.commands import register_research_commands
@@ -98,6 +99,10 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.register_blueprint(admin)
     app.register_blueprint(security)
     app.register_blueprint(investigation)
+    from .monitoring import monitoring
+    app.register_blueprint(monitoring)
+    from .guidance import guidance
+    app.register_blueprint(guidance)
     app.register_blueprint(forensic_tools)
     app.register_blueprint(forensic_worker)
     csrf.exempt(forensic_worker)
@@ -107,6 +112,8 @@ def create_app(test_config: dict | None = None) -> Flask:
     register_commands(app)
     register_research_commands(app)
     register_investigation_commands(app)
+    from .monitoring.commands import register_monitoring_commands
+    register_monitoring_commands(app)
     register_security_hooks(app)
 
     from .models import User
@@ -141,6 +148,13 @@ def create_app(test_config: dict | None = None) -> Flask:
                 case_scope_statement(current_user)
                 .order_by(Case.updated_at.desc(), Case.id.desc()).limit(1)
             )
+        monitoring_alerts = []
+        if current_user.is_authenticated:
+            from .monitoring.models import IncidentCandidate
+            monitoring_alerts = db.session.scalars(
+                db.select(IncidentCandidate).where(IncidentCandidate.status.in_(("New", "Investigating")))
+                .order_by(IncidentCandidate.severity.desc(), IncidentCandidate.created_at.desc()).limit(5)
+            ).all()
         return {
             "navigation_case": navigation_case,
             "app_version": APP_VERSION,
@@ -155,6 +169,7 @@ def create_app(test_config: dict | None = None) -> Flask:
             "digital_twin_enabled": app.config.get("DIGITAL_TWIN_ENABLED", False),
             "edge_enabled": app.config.get("EDGE_ENABLED", False),
             "presentation_mode": bool(session.get("presentation_mode")),
+            "monitoring_alerts": monitoring_alerts,
         }
 
     @app.errorhandler(404)

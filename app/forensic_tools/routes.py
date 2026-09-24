@@ -35,10 +35,11 @@ def _run(run_id):
 
 @forensic_tools.get("/forensic-tools")
 def hub():
+    from app.guidance.services import tool_cards
     availability = registry().availability()
     allowed_cases = case_scope_statement(current_user, include_research=True).with_only_columns(Case.id).order_by(None)
     recent = db.session.scalars(db.select(ForensicToolRun).where(ForensicToolRun.case_id.in_(allowed_cases)).order_by(ForensicToolRun.started_at.desc()).limit(20)).all()
-    return render_template("forensic_tools/hub.html", availability=availability, recent=recent, display_names=DISPLAY_NAMES)
+    return render_template("forensic_tools/hub.html", availability=availability, recent=recent, display_names=DISPLAY_NAMES, tool_cards=tool_cards(availability=availability))
 
 
 @forensic_tools.route("/cases/<int:case_id>/tools", methods=["GET", "POST"])
@@ -47,6 +48,13 @@ def case_tools(case_id):
     evidence = db.session.scalars(db.select(Evidence).where(Evidence.case_id == case.id).order_by(Evidence.uploaded_at.desc())).all()
     form = ToolRunForm()
     form.evidence_id.choices = [(item.id, f"{item.evidence_number} · {item.original_filename}") for item in evidence]
+    if request.method == 'GET':
+        selected_id = request.args.get('evidence_id', type=int)
+        if selected_id is not None:
+            if not any(item.id == selected_id for item in evidence): abort(404)
+            form.evidence_id.data = selected_id
+        tool = request.args.get('tool')
+        if tool in DISPLAY_NAMES: form.tool_id.data = tool
     if form.validate_on_submit():
         selected = db.session.scalar(db.select(Evidence).where(Evidence.id == form.evidence_id.data, Evidence.case_id == case.id))
         if selected is None: abort(400)

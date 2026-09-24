@@ -49,7 +49,7 @@ def test_command_center_and_public_safe_pages_load(client):
     for route, phrase in (
         ("/investigation", "Investigation Command Center"),
         ("/about", "AI-Assisted Healthcare Digital Forensic Investigation Platform"),
-        ("/system-architecture", "Final System Architecture"),
+        ("/system-architecture", "System Map"),
         ("/search", "Global Search"),
     ):
         response = client.get(route)

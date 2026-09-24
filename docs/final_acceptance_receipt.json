@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "verified_at": "2026-09-24T06:34:19.931147+00:00",
+  "source_sha256": "4177f1b3f48a842f8f0cf78c17a1de2856f7524eed19d1e19a777e70f519f981",
+  "features": [
+    "Command Center",
+    "Cases",
+    "Case Detail",
+    "Evidence",
+    "Evidence Detail",
+    "Evidence Integrity",
+    "Parsing",
+    "Normalized Events",
+    "Timelines",
+    "Detection",
+    "Findings",
+    "Threat Detection",
+    "Live Monitoring",
+    "Incident Inbox",
+    "Incident Case Creation",
+    "AI Insights",
+    "MFAI Analysis",
+    "MFAI Status",
+    "MFAI Review",
+    "Model Information",
+    "Training History",
+    "Forensic Tools",
+    "Autopsy",
+    "Volatility",
+    "TShark",
+    "Wireshark",
+    "YARA",
+    "ExifTool",
+    "Claims",
+    "Chain of Custody",
+    "Provenance / Lineage",
+    "Reports",
+    "Investigation Packages",
+    "Audit",
+    "Search",
+    "Readiness",
+    "System Health",
+    "Research & Evaluation",
+    "Users",
+    "Project Administrator",
+    "Settings",
+    "About",
+    "Meridian workflow",
+    "Edge Lab",
+    "How MedForensics Works",
+    "System Map",
+    "Demonstration Mode",
+    "Meridian Collector"
+  ],
+  "suite": {
+    "tests": 2091,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "browser_visits": 113,
+  "browser_links": 67,
+  "browser_skipped": [
+    {
+      "endpoint": "evidence.meridian_import_result",
+      "reason": "No representative record or unknown parameter"
+    },
+    {
+      "endpoint": "investigation.package_detail",
+      "reason": "No representative record or unknown parameter"
+    }
+  ],
+  "monitoring_visible": true,
+  "mfai_ui_classes": 7,
+  "mfai_ui_reviews": [
+    "SUPPORTED",
+    "NOT_SUPPORTED",
+    "INCONCLUSIVE"
+  ],
+  "training_lineage_checks": 46,
+  "model_sha256": "e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7",
+  "scope": "Local research application, continuous synthetic monitoring, full regression, and authenticated browser audit. Not real-hospital validation or autonomous clinical decision-making."
+}

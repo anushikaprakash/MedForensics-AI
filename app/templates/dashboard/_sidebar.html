@@ -4,15 +4,21 @@
 {% set bp = request.blueprint or '' %}
 {% set administrator = current_user.role == 'Administrator' %}
 {% set own_admin_page = ep in ('admin.user_detail','admin.user_edit') and request.view_args.get('user_id') == current_user.id %}
-{% set active = 'Command Center' if ep in ('main.index','investigation.command_center_route') else 'Readiness' if ep == 'admin.readiness' else 'Project Administrator' if own_admin_page else 'Users' if bp == 'admin' else 'System Health' if ep in ('security.status','investigation.system_architecture','investigation.system_health') else 'Audit' if bp == 'security' else 'Forensic Tools' if bp == 'forensic_tools' else 'Research & Evaluation' if bp == 'research' else 'Edge Lab' if bp == 'edge' else 'Search' if ep == 'investigation.search' else 'Demo Center' if ep == 'investigation.demo_center' else 'About' if ep == 'main.about' else 'Threat Detection' if ep == 'detection.rules' else 'AI Insights' if ep in ('events.mfai_insights','events.mfai_status','events.mfai_analyze') else 'Evidence' if bp in ('evidence','events') else 'Analysis' if bp == 'detection' else 'Timelines' if bp == 'timeline' else 'AI Insights' if bp == 'ai_assistant' else 'Reports' if bp == 'reports' else 'Settings' if bp == 'auth' else 'Cases' %}
+{% set active = 'Command Center' if ep in ('main.index','investigation.command_center_route') else 'Live Monitoring' if ep == 'monitoring.live' else 'Incident Inbox' if bp == 'monitoring' else 'Readiness' if ep == 'admin.readiness' else 'Project Administrator' if own_admin_page else 'Users' if bp == 'admin' else 'System Health' if ep in ('security.status','investigation.system_architecture','investigation.system_health') else 'Audit' if bp == 'security' else 'Forensic Tools' if bp == 'forensic_tools' else 'Research & Evaluation' if bp == 'research' else 'Edge Lab' if bp == 'edge' else 'Search' if ep == 'investigation.search' else 'Demo Center' if ep == 'investigation.demo_center' else 'About' if ep == 'main.about' else 'Threat Detection' if ep == 'detection.rules' else 'AI Insights' if ep in ('events.mfai_insights','events.mfai_status','events.mfai_analyze') else 'Evidence' if bp in ('evidence','events') else 'Analysis' if bp == 'detection' else 'Timelines' if bp == 'timeline' else 'AI Insights' if bp == 'ai_assistant' else 'Reports' if bp == 'reports' else 'Settings' if bp == 'auth' else 'Cases' %}
 {% macro link(label, symbol, endpoint, case_scoped=false) %}
 <a href="{{ (url_for(endpoint,case_id=selected_case.id) if selected_case else url_for('cases.list_cases')) if case_scoped else url_for(endpoint) }}"{% if case_scoped %} title="{{ selected_case.case_number if selected_case else 'Select a case' }}"{% endif %}{% if active == label %} class="selected" aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ label }}</span></a>
 {% endmacro %}
+{% if bp == 'guidance' %}{% set active = {'guidance.how':'How It Works','guidance.features':'Feature Status','guidance.model':'Model Information','guidance.training':'Training History','guidance.meridian':'Meridian Workflow','guidance.demonstration':'Demonstration Mode','guidance.choose_case':'Cases'}.get(ep,'How It Works') %}{% endif %}
+{% if ep == 'investigation.system_architecture' %}{% set active = 'System Map' %}{% endif %}
+{% if ep == 'events.mfai_result' %}{% set active = 'AI Insights' %}{% endif %}
 <aside class="mf-sidebar" id="dashboard-sidebar">
 <a class="sidebar-brand" href="{{ url_for('main.index') }}">{{ icon('pulse') }}<span>MedForensics <em>AI</em><small>INVESTIGATE · PROTECT · HEAL TRUST</small></span></a>
 <nav aria-label="Main navigation" class="sidebar-nav">
 <h2>MAIN</h2>
 {{ link('Command Center','home','main.index') }}
+{{ link('Live Monitoring','pulse','monitoring.live') }}
+{{ link('Incident Inbox','alert','monitoring.incidents') }}
+{{ link('How It Works','info','guidance.how') }}
 {{ link('Cases','folder','cases.list_cases') }}
 {{ link('Evidence','file','evidence.list_evidence',true) }}
 {{ link('Analysis','chart','detection.findings',true) }}
@@ -26,6 +32,12 @@
 {% if edge_enabled %}{{ link('Edge Lab','chip','edge.devices') }}{% endif %}
 {{ link('Search','search','investigation.search') }}
 <h2>SYSTEM</h2>
+{{ link('Feature Status','shield','guidance.features') }}
+{{ link('System Map','sliders','investigation.system_architecture') }}
+{{ link('Model Information','chip','guidance.model') }}
+{{ link('Training History','chart','guidance.training') }}
+{{ link('Meridian Workflow','heart','guidance.meridian') }}
+{{ link('Demonstration Mode','present','guidance.demonstration') }}
 {% if administrator %}{{ link('Users','users','admin.users') }}{{ link('Demo Center','present','investigation.demo_center') }}{% endif %}
 {{ link('Reports','file','reports.list_reports',true) }}
 {{ link('Threat Detection','shield','detection.rules') }}

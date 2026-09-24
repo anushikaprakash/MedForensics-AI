@@ -13,9 +13,10 @@ def test_sidebar_order_and_real_links(client):
     html = client.get('/').get_data(as_text=True)
     nav = sidebar(html)
     labels = re.findall(r'<span>(.*?)</span>', nav)
-    expected = ['Command Center', 'Cases', 'Evidence', 'Analysis', 'Timelines',
+    expected = ['Command Center', 'Live Monitoring', 'Incident Inbox', 'How It Works', 'Cases', 'Evidence', 'Analysis', 'Timelines',
                 'AI Insights', 'Readiness', 'Audit', 'Forensic Tools', 'Research &amp; Evaluation',
-                'Edge Lab', 'Search', 'Users', 'Demo Center', 'Reports',
+                'Edge Lab', 'Search', 'Feature Status', 'System Map', 'Model Information',
+                'Training History', 'Meridian Workflow', 'Demonstration Mode', 'Users', 'Demo Center', 'Reports',
                 'Threat Detection', 'System Health', 'Project Administrator',
                 'About', 'Settings']
     # Feature flags may omit research and edge; preserve ordering of enabled items.

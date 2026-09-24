@@ -166,7 +166,7 @@ Three SHA-256 values support reproducible experiments:
 - The **reproducibility fingerprint** covers the normalized run configuration, generator version, domain version and domain fingerprint; it deliberately excludes row IDs and wall-clock execution times.
 - The **event-stream digest** covers stable serialized Phase 3 event content and excludes the run reference so equivalent independently created runs compare equally.
 
-These are simulation reproducibility checksums, not forensic evidence-integrity hashes. Phase 4 events remain regenerable and in memory; they are associated with their run through `run_id` in the returned result but are not written to evidence or telemetry tables. Current-version completed runs can be reproduced and compared by count and digest. A generator or domain version mismatch is rejected honestly rather than claiming historical reproducibility.
+These are simulation reproducibility checksums, not forensic evidence-integrity hashes. Current scenario events are also published to Meridian's own telemetry table so its token-protected monitoring API can expose observable synthetic events; protected ground truth remains separate. MedForensics never reads the Meridian database. Current-version completed runs can be reproduced and compared by count and digest. A generator or domain version mismatch is rejected honestly rather than claiming historical reproducibility.
 
 Development commands:
 
@@ -282,6 +282,10 @@ This phase creates no formal protected ground truth, evidence files, cases, fore
 ## Virtual and Optional Edge Hardware
 
 The validated local Edge path uses a virtual generator and authenticated loopback `MF-EDGE/1.0` gateway. An ESP32 sketch can emit the same synthetic cybersecurity-event protocol over USB serial, but no physical board was validated. **Physical Hardware Validation: PENDING.** Hardware is not required, and neither path controls a medical device.
+
+## Continuous synthetic monitoring
+
+The final research build adds authenticated polling from the independent Meridian application, a bounded queue and retention buffer, automatic evidence preservation/normalization, deterministic rules, frozen MFAI-Core v3 inference, transparent incident correlation, an Incident Inbox, and human-confirmed case creation. Real EHR, SIEM, Active Directory, and medical-device gateway connectors remain **NOT CONFIGURED**. See [Continuous Monitoring](docs/CONTINUOUS_MONITORING.md) and the [Final Research Scope Matrix](docs/FINAL_100_PERCENT_RESEARCH_SCOPE_MATRIX.md).
 
 ## Research Framework
 

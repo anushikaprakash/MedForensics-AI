@@ -31,7 +31,8 @@ const path = require('node:path');
  if(process.env.MF_CHECK_RESPONSIVE){
  for(const width of [1280,1024,390]){await page.setViewportSize({width,height:1024});await page.screenshot({path:path.join(out,`width-${width}.png`),fullPage:true});const sw=await page.evaluate(()=>document.documentElement.scrollWidth);console.log(JSON.stringify({width,scrollWidth:sw}));if(sw>width+1)throw new Error('Horizontal overflow at '+width);}
  await page.setViewportSize({width:1536,height:1024});
- await page.locator('.theme-toggle').click(); if(await page.locator('html').getAttribute('data-theme')!=='light')throw new Error('Theme control failed');
+ const originalTheme=await page.locator('html').getAttribute('data-theme');
+ await page.locator('.theme-toggle').click(); if(await page.locator('html').getAttribute('data-theme')===originalTheme)throw new Error('Theme control failed');
  await page.locator('.theme-toggle').click();
  await page.locator('.account-menu summary').click();if(!(await page.locator('.account-menu').getAttribute('open')!==null))throw new Error('Account menu failed');
  await page.keyboard.press('Escape');

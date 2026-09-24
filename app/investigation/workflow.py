@@ -9,6 +9,7 @@ from flask import current_app
 
 from app.ai_assistant.services import configured as ai_configured
 from app.extensions import db
+from app.parsers import PARSERS
 from app.models import (
     AIAnalysisRun,
     Case,
@@ -65,7 +66,8 @@ def case_workflow(case: Case) -> dict:
     evidence = db.session.scalars(
         db.select(Evidence).where(Evidence.case_id == case.id).order_by(Evidence.id)
     ).all()
-    evidence_ids = [item.id for item in evidence]
+    parseable = [item for item in evidence if item.file_extension.lower() in PARSERS]
+    evidence_ids = [item.id for item in parseable]
     event_count = _count(
         db.select(db.func.count(NormalizedEvent.id)).where(NormalizedEvent.case_id == case.id)
     )
@@ -156,7 +158,7 @@ def case_workflow(case: Case) -> dict:
 
     evidence_complete = bool(evidence)
     integrity_complete = evidence_complete and integrity_verified == len(evidence)
-    parsing_complete = evidence_complete and len(parsed_ids) == len(evidence)
+    parsing_complete = bool(parseable) and len(parsed_ids) == len(parseable)
     timeline_complete = bool(timeline) and not timeline_stale
     detection_complete = bool(detection) and not detection_stale
     findings_complete = detection_complete and (
@@ -275,7 +277,8 @@ def case_workflow(case: Case) -> dict:
         "evidence_count": len(evidence),
         "verified_evidence_count": integrity_verified,
         "parsed_evidence_count": len(parsed_ids),
-        "pending_parse_count": max(0, len(evidence) - len(parsed_ids)),
+        "pending_parse_count": max(0, len(parseable) - len(parsed_ids)),
+        "non_log_evidence_count": len(evidence) - len(parseable),
         "event_count": event_count,
         "timeline": timeline,
         "timeline_stale": timeline_stale,

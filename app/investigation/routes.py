@@ -76,6 +76,7 @@ def lineage(case_id: int):
 
 @investigation.post("/cases/<int:case_id>/parse-pending")
 def parse_pending(case_id: int):
+    from app.parsers import PARSERS
     case = _case(case_id)
     form = ActionForm()
     if not form.validate_on_submit():
@@ -91,7 +92,7 @@ def parse_pending(case_id: int):
     ]
     results = {"completed": 0, "failed": 0, "skipped": 0}
     for item in pending:
-        if item.integrity_status in {"Mismatch", "Missing"}:
+        if item.integrity_status in {"Mismatch", "Missing"} or item.file_extension.lower() not in PARSERS:
             results["skipped"] += 1
             continue
         try:
@@ -313,7 +314,10 @@ def presentation_mode():
 
 @investigation.get("/system-architecture")
 def system_architecture():
-    return render_template("investigation/architecture.html")
+    from app.guidance.routes import flow_rows
+    from app.guidance.services import selected_case
+    case, cases = selected_case()
+    return render_template('guidance/flow.html', title='System Map', case=case, cases=cases, steps=flow_rows(case), demo=False)
 
 
 @investigation.get('/system-health')

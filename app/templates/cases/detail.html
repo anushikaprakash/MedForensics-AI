@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ case.case_number }} | MedForensics AI{% endblock %}
 {% block content %}
+{% if case.origin %}<p class="eyebrow">Case origin · {{ case.origin }}{% if case.source_incident_id %} · Incident {{ case.source_incident_id }}{% endif %}</p>{% endif %}
 <section class="page-header page-header-actions">
     <div><p class="eyebrow">{{ case.case_number }}{% if case.is_archived %} · Archived{% endif %}</p><h1>{{ case.title }}</h1><p>{{ case.hospital_name }}</p></div>
     <div class="action-row"><a class="button button-secondary" href="{{ url_for('cases.list_cases') }}">Back to Cases</a><a class="button button-secondary" href="{{ url_for('investigation.lineage', case_id=case.id) }}">Evidence Lineage</a>{% if can_write_case(case.id) and not case.is_archived %}<a class="button button-primary" href="{{ url_for('cases.edit', case_id=case.id) }}">Edit Case</a>{% endif %}{% if current_user.role == 'Administrator' %}<a class="button button-secondary" href="{{ url_for('admin.case_assignments', case_id=case.id) }}">Manage Access</a>{% endif %}</div>
 </section>
 
-<nav class="action-row" aria-label="Case investigation workspace">{% for label,endpoint in [('Evidence','evidence.list_evidence'),('Normalized Events','events.case_events'),('Timeline','timeline.detail'),('Findings','detection.findings'),('Local AI Insights','events.mfai_insights'),('Claims','claims.list_claims'),('Forensic Tools','forensic_tools.case_tools'),('Custody / Provenance','investigation.lineage'),('Reports','reports.list_reports')] %}<a class="button button-secondary" href="{{ url_for(endpoint,case_id=case.id) }}">{{ label }}</a>{% endfor %}</nav>
+{% set journey = closure_progress(case) %}
+<section class="detail-card"><h2>Investigation progress</h2>{% if journey.next %}<p>Next: <a class="text-link" href="{{ journey.next.url }}">{{ journey.next.label }}</a> · {{ journey.next.state }}</p>{% else %}<p>Core steps are recorded. Review the source evidence and verify the report before sharing.</p>{% endif %}<ol class="guide-progress">{% for step in journey.steps %}<li><a href="{{ step.url }}">{{ step.label }}</a><small>{{ step.state }}</small></li>{% endfor %}</ol><p class="field-help">Counts are stored records, not a fresh integrity check. Reverify evidence before a demonstration. AI and tools are separate analyses; choose those appropriate to your evidence.</p></section>
 {% if case.is_archived %}<div class="flash flash-error"><strong>Archived case — read-only.</strong> Evidence, reports, packages, lineage, and audit history remain available. Restore is an authorized, audited action.</div>{% endif %}
 
 <section aria-labelledby="progress-title">

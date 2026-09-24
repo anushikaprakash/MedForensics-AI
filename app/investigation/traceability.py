@@ -10,6 +10,8 @@ from app.models import (
     Evidence,
     FindingEventLink,
     ForensicFinding,
+    ForensicToolRun,
+    MFAIAnalysisRun,
     NormalizedEvent,
     ReportGenerationRun,
     ReportReferenceLink,
@@ -28,6 +30,8 @@ REFERENCE_MODELS = {
     "Finding": ForensicFinding,
     "Claim": Claim,
     "AI Analysis": AIAnalysisRun,
+    "MFAI Analysis": MFAIAnalysisRun,
+    "Forensic Tool Run": ForensicToolRun,
     "Report": ReportGenerationRun,
 }
 

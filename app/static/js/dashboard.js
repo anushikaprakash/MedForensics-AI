@@ -8,7 +8,7 @@ themeButton?.addEventListener("click", () => {
   root.dataset.theme = light ? "light" : "dark";
   themeButton.setAttribute("aria-pressed", String(light));
   themeButton.setAttribute("aria-label", light ? "Toggle dark mode" : "Toggle light mode");
-  try { localStorage.setItem("medforensics-theme", light ? "light" : "dark"); } catch (_) {}
+  try { localStorage.setItem("medforensics-theme-v2", light ? "light" : "dark"); } catch (_) {}
 });
 document.querySelector(".mobile-toggle")?.addEventListener("click", (event) => {
   const button = event.currentTarget;

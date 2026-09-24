@@ -14,6 +14,7 @@ def create_meridian_app(test_config=None):
                       SQLALCHEMY_DATABASE_URI=os.environ.get("MERIDIAN_DATABASE_URL", "").strip() or f"sqlite:///{(project_root/'instance'/'meridian.db').as_posix()}",
                       UPLOAD_FOLDER=os.environ.get("MERIDIAN_UPLOAD_FOLDER", "").strip() or str(project_root/"meridian_data"),
                       MAX_CONTENT_LENGTH=int(os.environ.get("MERIDIAN_MAX_CONTENT_LENGTH", os.environ.get("MAX_CONTENT_LENGTH", 10*1024*1024))))
+    app.config["MERIDIAN_MONITORING_TOKEN"] = os.environ.get("MERIDIAN_MONITORING_TOKEN", "")
     if test_config: app.config.update(test_config)
     validate_production_config(app.config)
     if app.config.get("TRUST_PROXY_HEADERS"):
@@ -24,6 +25,7 @@ def create_meridian_app(test_config=None):
     login_manager.login_view="auth.login";login_manager.login_message="Sign in as an authorized Meridian operator."
     from app import models  # noqa:F401
     from app.digital_twin import models as twin_models  # noqa:F401
+    from app.monitoring import models as monitoring_models  # noqa:F401
     from app.auth import auth
     from app.digital_twin import digital_twin
     shell=Blueprint("main",__name__)
@@ -31,7 +33,9 @@ def create_meridian_app(test_config=None):
     def index(): return redirect(url_for("digital_twin.dashboard"))
     @shell.get("/health")
     def health(): return {"status":"ok","application":"Meridian Care Hospital Digital Twin"}
-    app.register_blueprint(auth);app.register_blueprint(shell);app.register_blueprint(digital_twin)
+    from .monitoring_api import monitoring_api
+    app.register_blueprint(auth);app.register_blueprint(shell);app.register_blueprint(digital_twin);app.register_blueprint(monitoring_api)
+    csrf.exempt(monitoring_api)
     blocked_case_endpoints={"digital_twin.import_artifacts","digital_twin.import_new_case","digital_twin.import_existing_case"}
     @app.before_request
     def enforce_meridian_route_ownership():

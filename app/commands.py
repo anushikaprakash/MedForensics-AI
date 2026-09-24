@@ -93,6 +93,38 @@ def register_commands(app: Flask, *, identity_only: bool = False) -> None:
         )
         click.echo(f"Administrator {user.username} created.")
 
+    @app.cli.command("bootstrap-production-admin")
+    def bootstrap_production_admin_command() -> None:
+        """Create the first production administrator from secret environment values."""
+        import os
+        if current_app.config.get("ENVIRONMENT_NAME") != "production":
+            raise click.ClickException("Production administrator bootstrap is available only in production.")
+        existing = db.session.scalar(
+            db.select(User).where(User.role == "Administrator", User.is_active.is_(True)).order_by(User.id)
+        )
+        if existing is not None:
+            click.echo("An active production Administrator already exists; bootstrap made no change.")
+            return
+        from .auth.validators import normalize_username, validate_password
+        username = normalize_username(os.environ.get("INITIAL_ADMIN_USERNAME", ""))
+        display_name = " ".join(os.environ.get("INITIAL_ADMIN_DISPLAY_NAME", "").split())
+        password = os.environ.get("INITIAL_ADMIN_PASSWORD", "")
+        if not display_name:
+            raise click.ClickException("INITIAL_ADMIN_DISPLAY_NAME is required for first deployment.")
+        validate_password(password, username=username, email="")
+        user = User(
+            username=username, display_name=display_name, email=None,
+            role="Administrator", is_active=True, must_change_password=True,
+        )
+        user.set_password(password)
+        db.session.add(user); db.session.commit()
+        from .security.audit import record_event
+        record_event(
+            "Initial production administrator created", "Administration",
+            target_type="User", target_id=user.id, target_reference=user.username,
+        )
+        click.echo(f"Production Administrator {user.username} created; password was not printed.")
+
     if identity_only:
         return
 

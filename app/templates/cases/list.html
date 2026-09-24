@@ -19,12 +19,12 @@
 {% if cases %}
 <div class="table-shell">
     <table class="case-table">
-        <thead><tr><th>Case</th><th>Hospital</th><th>Incident</th><th>Status</th><th>Priority</th><th>Created</th><th><span class="visually-hidden">Action</span></th></tr></thead>
+        <thead><tr><th>Case</th><th>Hospital</th><th>Origin</th><th>Incident</th><th>Status</th><th>Priority</th><th>Created</th><th><span class="visually-hidden">Action</span></th></tr></thead>
         <tbody>
         {% for case in cases %}
             <tr>
                 <td><strong>{{ case.case_number }}</strong><span>{{ case.title }}</span></td>
-                <td>{{ case.hospital_name }}</td><td>{{ case.incident_type }}</td>
+                <td>{{ case.hospital_name }}</td><td><span class="badge">{{ case.origin }}</span>{% if case.source_incident_id %}<span>{{ case.source_incident_id }}</span>{% endif %}</td><td>{{ case.incident_type }}</td>
                 <td><span class="badge badge-status">{{ case.status }}</span>{% if case.is_archived %} <span class="badge">Archived</span>{% endif %}</td>
                 <td><span class="badge priority-{{ case.priority|lower }}">{{ case.priority }}</span></td>
                 <td>{{ case.created_at.strftime('%d %b %Y') }}</td>

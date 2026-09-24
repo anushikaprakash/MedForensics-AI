@@ -1,0 +1,19 @@
+/* Phase A: layout and explanation only; colors inherit the approved palette. */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin:20px 0}
+.guide-grid>.detail-card{margin:0;display:flex;flex-direction:column;gap:8px}.guide-grid .button{align-self:flex-start}.guide-grid h2,.guide-grid p{margin:0 0 8px}
+.guide-case-picker{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0}.workspace-page .guide-case-picker select{width:auto;flex:1;min-width:180px}
+.guide-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:step}
+.guide-step{display:flex;gap:16px;padding:22px;border:1px solid var(--mf-border);border-radius:12px;background:var(--mf-panel)}.guide-step>div{min-width:0;flex:1}.guide-step h2{margin:0 0 8px}.guide-step p{margin:8px 0}.guide-number{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid var(--mf-border-strong);border-radius:50%;font-weight:700;background:var(--mf-panel-soft)}
+.guide-status{font-size:12px;font-weight:650;color:var(--mf-text-secondary)}.guide-facts{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,2fr);gap:10px 22px}.guide-facts dt{font-weight:650;overflow-wrap:anywhere}.guide-facts dd{margin:0;overflow-wrap:anywhere}.guide-checks{columns:2;list-style:none;padding:0}.guide-checks li{break-inside:avoid;margin-bottom:8px;font-size:13px}
+.case-workspace-nav{margin:0 0 24px;padding:16px;border:1px solid var(--mf-border);border-radius:12px;background:var(--mf-panel)}.case-workspace-nav p{margin:0 0 10px}.case-workspace-nav .action-row{gap:8px}.case-workspace-nav a[aria-current=page]{font-weight:750;border-color:var(--mf-blue);background:var(--mf-panel-soft)}
+.guide-progress{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:0;gap:10px}.guide-progress li{padding:14px;background:var(--mf-panel-soft);border:1px solid var(--mf-border);border-radius:9px}.guide-progress a{display:block;font-weight:700}.guide-progress small{display:block;margin-top:6px}.guide-welcome{padding:18px 22px;margin:0 auto 18px;max-width:1580px;background:var(--mf-panel);border:1px solid var(--mf-border);border-radius:12px}.guide-welcome h2{margin:0 0 6px;font-size:20px}.guide-welcome p{margin:0 0 12px}.guide-welcome a{display:inline-block;padding:7px 12px;margin-right:8px;border:1px solid var(--mf-border-strong);border-radius:7px;color:var(--mf-text);font-weight:600}
+.workspace-page .table-shell>h2{padding:16px 18px 0}.workspace-page .action-row{margin-bottom:14px}.workspace-page details>summary{cursor:pointer;font-weight:650;padding:8px 0}.workspace-page .field-help{color:var(--mf-muted);font-size:12px}.workspace-page .filter-bar label>span{color:var(--mf-text)}
+@media(max-width:760px){.guide-flow{grid-template-columns:1fr}.guide-facts{grid-template-columns:1fr;gap:6px}.guide-facts dd{margin-bottom:12px}.guide-checks{columns:1}.guide-step{padding:16px}.case-workspace-nav .button{font-size:12px;padding:8px}.guide-case-picker{align-items:stretch;flex-direction:column}.workspace-page .guide-case-picker select{width:100%}.guide-grid{grid-template-columns:1fr}.workspace-page .table-shell:has(table:not(.case-table)){overflow-x:auto}.guide-welcome{padding:16px}.guide-welcome a{margin-bottom:6px}}
+.guide-json { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.mfai-prediction h3 { overflow-wrap: anywhere; }
+.guide-score-table { overflow-x: auto; width: 100%; max-width: 100%; }
+.workspace-page .guide-score-table table { min-width: 0; table-layout: fixed; }
+.workspace-page .guide-score-table th,
+html[data-theme="light"] .workspace-page .guide-score-table th { white-space: normal; overflow-wrap: anywhere; }
+.workspace-page .guide-score-table th:first-child { width: 75%; }
+@media(max-width:760px){.workspace-page .table-wrap:has(table:not(.case-table)){overflow-x:auto;max-width:100%}}

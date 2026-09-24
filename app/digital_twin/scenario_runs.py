@@ -7,7 +7,7 @@ from app.extensions import db
 from app.security.audit import record_event
 
 from .foundation import MeridianDomain
-from .models import SimulationSession
+from .models import SimulationSession, TelemetryRecord
 from .normal_behavior import GENERATOR_VERSION as NORMAL_GENERATOR_VERSION
 from .run_management import (
     SimulationRunError, _configuration_from_snapshot, _configuration_snapshot,
@@ -120,6 +120,41 @@ def execute_scenario_run(run, actor=None, *, generator=generate_scenario_activit
         if not events:
             raise SimulationRunError("A scenario run must produce events.")
         run.generated_event_count = len(events)
+        # Publish an application-owned telemetry stream. MedForensics reads this
+        # only through Meridian's authenticated API; the databases stay separate.
+        existing = db.session.scalar(db.select(db.func.count(TelemetryRecord.id)).where(TelemetryRecord.session_id == run.id))
+        if not existing:
+            for sequence, item in enumerate(events, 1):
+                action = str(item.get("action") or "OBSERVED")
+                result = str(item.get("result") or "")
+                upper = action.upper()
+                if any(word in upper for word in ("RANSOM", "MALWARE", "EXFIL", "CHECKSUM_MISMATCH")):
+                    severity = "Critical"
+                elif any(word in upper for word in ("SUSPICIOUS", "ANOMALY", "HIGH_VOLUME", "BULK", "FAILURE", "ALERT", "MISMATCH")):
+                    severity = "High"
+                elif result in {"DENIED", "CONFLICTING", "INCOMPLETE"}:
+                    severity = "Medium"
+                else:
+                    severity = "Informational"
+                metadata = item.get("metadata") if isinstance(item.get("metadata"), dict) else {}
+                db.session.add(TelemetryRecord(
+                    session_id=run.id, sequence_number=sequence,
+                    # Event ids generated from a deterministic seed can repeat in a later
+                    # simulation run. The live feed needs a globally unique observable id
+                    # so the collector can deduplicate retries without dropping new runs.
+                    event_identifier=f"{run.session_reference}:{item.get('event_id') or sequence}",
+                    source_type=str(item.get("source_type") or "System")[:30],
+                    source_reference=str(item.get("target_system_id") or item.get("source_id") or "MERIDIAN")[:30],
+                    simulated_timestamp=item.get("timestamp"),
+                    event_category=str(item.get("category") or "Other")[:40],
+                    event_action=action[:150], severity=severity,
+                    username=str(item.get("actor_id"))[:150] if item.get("actor_id") else None,
+                    hostname=str(item.get("source_id"))[:150] if item.get("source_id") else None,
+                    device_id=str(item.get("source_id"))[:150] if item.get("source_type") == "Medical Device" else None,
+                    message=str(item.get("message") or action)[:4000],
+                    payload_json=json.dumps({"synthetic": True, "metadata": metadata}, sort_keys=True, default=str),
+                    ingestion_status="Generated",
+                ))
         run.event_stream_digest = event_stream_digest(events)
         run.current_simulated_time = events[-1]["timestamp"]
         run.completed_at = datetime.now(timezone.utc)

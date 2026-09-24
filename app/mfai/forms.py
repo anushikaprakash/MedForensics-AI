@@ -17,4 +17,4 @@ class MFAIReviewForm(FlaskForm):
 
 
 class MFAIBatchForm(FlaskForm):
-    submit = SubmitField("Analyze visible events")
+    submit = SubmitField("Analyze Eligible Case Events")

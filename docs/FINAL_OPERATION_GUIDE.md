@@ -27,7 +27,26 @@ $env:FLASK_APP='run.py'
 .\.venv\Scripts\python.exe -m flask db check
 ```
 
-The frozen model identity must be `e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7`. The current migration head is `j23a20260922`.
+The frozen model identity must be `e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7`. The current migration head is `k24a20260923`.
+
+## Start authenticated continuous monitoring
+
+Set the same strong collector token (at least 24 characters) for both processes without committing it. Start Meridian with `MERIDIAN_MONITORING_TOKEN` and `FINAL_DEMO_ENABLED=true`. Start MedForensics with the same token and `MERIDIAN_BASE_URL=http://127.0.0.1:5088`.
+
+Run one bounded worker cycle:
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app run.py monitoring-worker --once
+```
+
+Run the normal control before an incident flow:
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app run.py monitoring-demo --mode normal
+.\.venv\Scripts\python.exe -m flask --app run.py monitoring-demo --mode incident
+```
+
+Case creation remains a human action in **Incident Inbox**. The `--confirm-case` option exists only for bounded local acceptance automation and is refused for normal mode.
 
 ## Test
 
@@ -52,7 +71,7 @@ $env:FLASK_APP='run.py'
 
 This uses SQLite’s online backup API and creates a SHA-256 manifest. Do not copy a live database file manually.
 
-The final Phase 5 backup is `BK-2026-0007` and has been verified. A new backup must receive a new reference; do not overwrite this one.
+The final pre-cleanup backup is `BK-2026-0009` and has been verified. A new backup must receive a new reference; do not overwrite this one.
 
 ## Reports and tool readiness
 

@@ -262,5 +262,5 @@ def test_fresh_migration_creates_provenance_table(tmp_path):
         columns = {row[1] for row in db.session.execute(db.text("PRAGMA table_info(digital_twin_artifact_imports)"))}
         revision = db.session.execute(db.text("SELECT version_num FROM alembic_version")).scalar_one()
         assert {"simulation_session_id", "case_id", "evidence_id", "artifact_id", "artifact_sha256"} <= columns
-        assert revision == "j23a20260922"
+        assert revision == "k24a20260923"
         db.engine.dispose()

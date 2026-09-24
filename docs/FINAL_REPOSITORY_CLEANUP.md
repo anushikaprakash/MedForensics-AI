@@ -1,47 +1,53 @@
 # Final repository cleanup
 
-Date: 2026-09-22
+Cleanup date: 24 September 2026. A verified database backup and source archive were created **before** deletion.
 
-## What was removed and why
+## Recovery artifacts
 
-| Category | Removed | Verification |
-|---|---|---|
-| Abandoned scaffolding | Empty `assets/`, `backend/`, `frontend/`, `prototype/` | Recursive inventory showed zero files; no runtime, test, documentation, or deployment dependency referenced their paths. |
-| Empty temporary roots | `tmp-m/`, `tmp-u/`, `tmp-test-upload/`, empty `packages/`, empty `meridian_data/` | Direct inventory confirmed no retained content; applications recreate required runtime directories. |
-| Test/build debris | `tmp/`, `.pytest_cache/`, `.pytest_temp/`, all non-environment `__pycache__/` | Names and contents were generated test databases, screenshots, logs, Python bytecode, and per-test workspaces. The full suite recreates what it needs in isolated temporary directories. |
-| Logs | Root Waitress/server/persistent stdout and stderr logs, plus temporary phase logs inside `tmp/` | No configuration, test, or documentation imports logs. Logs contained runtime diagnostics only. |
-| Generated packages | Three older ZIP deliverables under `outputs/` | A newer, hashed pre-cleanup source archive exists in `backups/`; no source or documentation referenced the obsolete ZIP filenames. |
-| Installer downloads | `tools/forensic_runtime/downloads/` | Installed YARA/ExifTool runtimes remain available locally; downloaded ZIP installers are not runtime inputs. |
-| Exact duplicate | `outputs/dashboard-reconstruction/desktop-authenticated.png` | SHA-256 matched retained `desktop-final.png`; no document referenced the removed filename. |
+- SQLite online backup: `BK-2026-0009` — manifest, SHA-256, file size and SQLite integrity verified.
+- Source archive: `backups/MedForensics-AI-pre-final-cleanup-source-2026-09-24-102117.zip`.
+- Source archive SHA-256: `9c52b90a825e9bd1c935c7f37fdfa57b0c732118472397cf6f8ed9d723eae27a`.
+- Pre-cleanup inventory: `backups/PRE_FINAL_CLEANUP_INVENTORY_2026-09-24-102117.json`.
+- Post-cleanup inventory: `backups/POST_FINAL_CLEANUP_INVENTORY_2026-09-24.json`.
 
-## What was retained
+## Measured result
 
-- All active `app/`, `meridian_app/`, tests, tools, documentation, startup scripts, templates, styles, and JavaScript.
-- All Alembic migrations, including `j23a20260922` for secure forensic workers.
-- Original evidence/upload files, evidence hashes, generated reports, investigation packages, forensic artifacts, database files, and verified backups.
-- The legacy `medforensics/`, root `templates/`, and root `static/` lineage because regression and migration compatibility still depend on it.
-- MFAI v1/v2/v3 releases, Dataset v3, Phase 4/5 training and evaluation records, model cards, locked-test evidence, release hashes, and governance/research records.
-- UI validation outputs referenced by the reconstruction, sidebar, unified UI, and final UI reports.
-- Installed local forensic runtimes required for workstation adapter tests; these are ignored for cloud deployment and not assumed to exist on the web host.
+The reproducible repository inventory excludes `.git`, `.venv`, backups and log files so backup creation does not distort the comparison.
 
-## Usage graph checks
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Inventoried files | 2,864 | 2,613 | −251 |
+| Inventoried bytes | 1,553,307,524 | 1,547,786,978 | −5,520,546 bytes |
+| Exact duplicate hash groups | 87 | 87 | 0 deleted |
+| Cache directories | 496 targeted | 0 remaining | 496 removed |
 
-The review covered Python imports, application factories, blueprint registration, Jinja `extends`/`include`, CSS/JavaScript references, startup scripts, tests, migration metadata, environment configuration, MFAI releases, Dataset v3, forensic adapters, Meridian, deployment commands, and documentation references. A file was not removed simply because tests did not call it.
+A broad walk including `.venv`, `.git`, backups and runtime evidence measured 17,220 files before and 13,161 after. That broad size increased because the required 67,343,105-byte recovery archive and new verified database backup were added before cleanup; it is not the authoritative cleanup-size comparison.
 
-## Recovery
+## Removed
 
-The cleanup is recoverable from the pre-cleanup archive and inventory listed in `FINAL_DUPLICATE_FILE_AUDIT.md`. The active local database also has verified online backup `BK-2026-0008` created before schema upgrade/cleanup. No original evidence was deleted.
+- Python `__pycache__` directories and compiled bytecode beneath them.
+- `.pytest_cache` and `.pytest_temp` directories.
+- The incomplete `outputs/final-acceptance` directory from an interrupted test run; final acceptance regenerates it from zero.
 
-## Post-cleanup verification
+These are reproducible temporary artifacts and do not hold evidence lineage, scientific records or source.
 
-- Full suite: **2,065 passed, 1 expected skip, 0 failures, 0 errors, 1 existing SQLAlchemy warning** in 1,309.51 seconds.
-- Affected Meridian/worker regression subset after the storage-boundary correction: 49 passed.
-- Alembic: `j23a20260922 (head)` and `flask db check` reported no new upgrade operations.
-- MedForensics Waitress probe: `/health` 200 and `/login` 200 on local port 5077.
-- Separate Meridian Waitress probe: `/health` 200 and `/login` 200 on local port 5088.
-- MFAI-Core v3 release verification: 14/14 files, zero failures; model identity `e331531e9a9660491ef5fa28acfd1e90f5f2d64e00d5b13e571796d601d237d7`.
-- Locked report SHA-256: `79104ea93c02e9a5f41ad3e288c330c3611bdeb4aa88d94e9b9f3975ecfd8539`.
-- Final release manifest SHA-256: `37da0500c13fbeeb02d2430731ba63633d0b45ab04d9f18c3e3504b1a8f2ca51`.
-- Dataset v3 manifest file SHA-256: `151ab9d8102286c2bbc00acb7dea28e7c23c88105720add5d2fca314dc9361a3`; the manifest records 38,600 synthetic samples and passing duplicate, leakage, split/entity-isolation, parser-compatibility, and quality checks.
+## Duplicate analysis
 
-Removing test caches after this successful run was the only post-test deletion; it does not alter source or runtime behavior.
+SHA-256 found 87 exact-duplicate groups. **No duplicate was deleted merely because its bytes matched.** The largest pair is the authorized Volatility test image and its separately preserved case-evidence copy; the second copy has independent chain-of-custody meaning. Other groups are required release/candidate/history copies, model governance records, fixtures, generated synthetic runs or preserved forensic results. They are classified as REQUIRED VERSIONED COPY or GENERATED/PRESERVED COPY, not junk.
+
+Near-duplicate source was not deleted automatically because semantic equivalence cannot be proven by SHA-256. No locked-test row, dataset, v1/v2/v3 release, model card, migration, fixture, scientific manifest or forensic verification artifact was removed.
+
+## Legacy directory audit
+
+- `backend/`, `frontend/` and `prototype/`: absent from the final repository.
+- Root `medforensics/`, `templates/`, `static/`, `app.py` and `config.py`: retained as a small tracked legacy prototype/versioned reference. The supported app uses `app/`, `run.py` and `serve.py`; README clearly marks the root prototype inactive. Deleting tracked historical project work was not necessary for runtime correctness and would reduce reproducibility.
+- `tools/forensic_runtime/`: retained. It contains the verified YARA/ExifTool workstation tools and the Volatility acceptance image used by real adapter tests; it is ignored from Git and excluded from cloud deployment.
+- `uploads/`, `forensic_workspaces/`, reports and databases: retained because they contain preserved synthetic evidence, custody-linked outputs or acceptance records. They are ignored from Git.
+
+## Dependencies
+
+No dependency was removed. The production and development requirement files are intentionally separate, and deleting the local virtual environment would prevent the required final suite. Workstation forensic binaries are not Python dependencies and remain outside deployment inputs.
+
+## Outcome
+
+Verified junk was removed without altering current evidence, model governance, migration history, scientific reproducibility or tool acceptance inputs.

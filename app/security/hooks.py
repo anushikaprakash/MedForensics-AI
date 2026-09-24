@@ -15,6 +15,7 @@ PUBLIC_ENDPOINTS = {
     "auth.login", "main.health", "static", "edge.telemetry",
     "forensic_worker.heartbeat", "forensic_worker.claim", "forensic_worker.download",
     "forensic_worker.result", "forensic_worker.failure",
+    "monitoring_api.health", "monitoring_api.events", "monitoring_api.demo",
 }
 
 AUDIT_ACTIONS = {
@@ -55,6 +56,10 @@ AUDIT_ACTIONS = {
     "investigation.package_download": "Investigation package downloaded",
     "investigation.archive_case": "Case archive state changed",
     "investigation.restore_case": "Case archive state changed",
+    "monitoring.request_collection": "Monitoring collection requested",
+    "monitoring.investigate": "Incident investigation started",
+    "monitoring.create_case_route": "Incident converted to case",
+    "monitoring.disposition": "Incident disposition changed",
 }
 
 

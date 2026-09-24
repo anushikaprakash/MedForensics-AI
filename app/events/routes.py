@@ -14,6 +14,25 @@ from app.mfai.services import analyze_event as analyze_mfai_event, is_enabled as
 events = Blueprint("events", __name__)
 
 
+def run_mfai_safely(event, **options):
+    """Explain rejected inputs without exposing evidence, paths or engine internals."""
+    if str(current_app.config.get('MFAI_MODEL_VERSION', 'v3')).lower() != 'v3':
+        # The legacy orchestrator already returns a structured safe-failure card.
+        return analyze_mfai_event(event, include_scores=True, **options)
+    if event.event_timestamp is None:
+        flash('This event has no resolved timestamp. Inspect its source and parsing warnings before MFAI analysis.', 'error')
+        return None
+    if not availability()['available']:
+        flash('MFAI is disabled or its release could not be verified. Open Local MFAI Status; no prediction was created.', 'error')
+        return None
+    try:
+        return analyze_mfai_event(event, include_scores=True, **options)
+    except (ValueError, OSError, KeyError, TypeError):
+        db.session.rollback()
+        flash('MFAI could not safely analyze this input. Inspect the event and model status. No confirmed finding was created.', 'error')
+        return None
+
+
 def get_or_404(model, record_id, label):
     item = db.session.get(model, record_id)
     if item is None:
@@ -23,11 +42,15 @@ def get_or_404(model, record_id, label):
 
 @events.post("/evidence/<int:evidence_id>/parse")
 def parse(evidence_id):
+    from app.parsers import PARSERS
     evidence = get_or_404(Evidence, evidence_id, "evidence")
     form = EvidenceActionForm()
     if not form.validate_on_submit():
         flash("The parsing request could not be validated.", "error")
         return redirect(url_for("evidence.detail", evidence_id=evidence.id))
+    if evidence.file_extension.lower() not in PARSERS:
+        flash('This format is not a supported log input. Choose a compatible forensic tool on Evidence Detail instead.', 'error')
+        return redirect(url_for('evidence.detail', evidence_id=evidence.id))
     try: run = parse_evidence(evidence)
     except ParsingServiceError as error: flash(str(error), "error")
     else: flash(f"Parsing completed: {run.parsed_records} event(s) extracted.", "success")
@@ -104,7 +127,7 @@ def mfai_analyze(event_id):
     if not form.validate_on_submit():
         flash("The MFAI-Core analysis request could not be validated.", "error")
         return redirect(url_for("events.detail", event_id=event.id))
-    result = analyze_mfai_event(event, include_scores=True)
+    result = run_mfai_safely(event)
     g.audit_outcome = 'Success' if result and result['mfai']['integrity_status'] == 'VERIFIED' else 'Failed'
     return render_template(
         "events/detail.html", event=event, mfai_enabled=True, mfai_form=form, mfai_result=result
@@ -127,7 +150,7 @@ def mfai_insights(case_id):
         if selected_event is None:
             abort(404)
         if mfai_is_enabled():
-            result = analyze_mfai_event(selected_event, include_scores=True)
+            result = run_mfai_safely(selected_event)
             g.audit_outcome = 'Success' if result and result['mfai']['integrity_status'] == 'VERIFIED' else 'Failed'
         else:
             flash('MFAI is disabled. No inference was executed.', 'error')
@@ -147,12 +170,16 @@ def mfai_batch(case_id):
     if not mfai_is_enabled(): abort(404)
     if not form.validate_on_submit(): abort(400)
     limit = max(1, min(int(current_app.config.get('MFAI_MAX_BATCH_EVENTS', 25)), 50))
-    items = db.session.scalars(db.select(NormalizedEvent).where(NormalizedEvent.case_id == case.id)
+    if not availability()['available']:
+        flash('MFAI is unavailable; no batch inference was executed. Open Local MFAI Status.', 'error')
+        return redirect(url_for('events.mfai_insights', case_id=case.id))
+    items = db.session.scalars(db.select(NormalizedEvent).where(NormalizedEvent.case_id == case.id, NormalizedEvent.event_timestamp.is_not(None))
         .order_by(NormalizedEvent.event_timestamp.desc(), NormalizedEvent.id.desc()).limit(limit)).all()
     completed = 0
     for item in reversed(items):
-        if analyze_mfai_event(item, include_scores=True): completed += 1
-    g.audit_outcome = 'Success'; flash(f'MFAI analyzed or reused {completed} event result(s).', 'success')
+        if run_mfai_safely(item): completed += 1
+    g.audit_outcome = 'Success' if completed == len(items) else 'Failed'
+    flash(f'MFAI analyzed or reused {completed} of {len(items)} selected event result(s). Events without resolved timestamps are excluded.', 'success' if completed == len(items) else 'error')
     return redirect(url_for('events.mfai_insights', case_id=case.id))
 
 
@@ -175,9 +202,20 @@ def mfai_review(mfai_run_id):
 def mfai_reanalyze(mfai_run_id):
     prior = get_or_404(MFAIAnalysisRun, mfai_run_id, 'MFAI analysis run'); form = MFAIAnalysisForm(); g.audit_outcome = 'Rejected'
     if not form.validate_on_submit(): abort(400)
-    analyze_mfai_event(prior.normalized_event, include_scores=True, force_reanalysis=True)
-    g.audit_outcome = 'Success'; flash('Explicit reanalysis completed with lineage to the prior run.', 'success')
+    result = run_mfai_safely(prior.normalized_event, force_reanalysis=True)
+    if result:
+        g.audit_outcome = 'Success'; flash('Explicit reanalysis completed with lineage to the prior run.', 'success')
     return redirect(url_for('events.mfai_insights', case_id=prior.case_id))
+
+
+@events.get('/mfai/runs/<int:mfai_run_id>')
+def mfai_result(mfai_run_id):
+    from app.mfai.services import _v3_view
+    import json
+    run = get_or_404(MFAIAnalysisRun, mfai_run_id, 'MFAI analysis run')
+    return render_template('mfai/detail.html', run=run, case=run.case,
+        selected_event=run.normalized_event, mfai_result=_v3_view(run),
+        explanation=json.loads(run.explanation_json), form=MFAIAnalysisForm(), review_form=MFAIReviewForm())
 
 
 @events.get('/cases/<int:case_id>/mfai/status')

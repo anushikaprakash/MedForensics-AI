@@ -11,6 +11,6 @@ if __name__ == "__main__":
     serve(
         application,
         host=os.environ.get("MERIDIAN_HOST", os.environ.get("HOST", "127.0.0.1")),
-        port=int(os.environ.get("MERIDIAN_PORT", "5088")),
+        port=int(os.environ.get("MERIDIAN_PORT", os.environ.get("PORT", "5088"))),
         threads=int(os.environ.get("MERIDIAN_WAITRESS_THREADS", os.environ.get("WAITRESS_THREADS", "4"))),
     )

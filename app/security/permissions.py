@@ -165,6 +165,10 @@ def resolve_case_id(endpoint: str | None, values: dict) -> int | None:
 
 
 def endpoint_allowed(user, endpoint: str, case_id: int | None) -> bool:
+    if endpoint.startswith("monitoring."):
+        if request.method in {"GET", "HEAD", "OPTIONS"}:
+            return user.role in {"Administrator", "Investigator", "Reviewer", "Auditor"}
+        return user.role in {"Administrator", "Investigator"}
     if endpoint.startswith("edge."):
         if endpoint == "edge.telemetry":
             return True

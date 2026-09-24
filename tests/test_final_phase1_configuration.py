@@ -106,9 +106,10 @@ def test_theme_initialization_executes_saved_light_dark_system_and_failure():
     script=r'''
 const vm=require('node:vm'), fs=require('node:fs'), assert=require('node:assert/strict');
 const source=fs.readFileSync('app/static/js/theme-init.js','utf8');
-for(const [saved,system,expected] of [['light',true,'light'],['dark',false,'dark'],['system',true,'dark'],['system',false,'light'],[null,true,'light'],['invalid',true,'light']]) {
+for(const [saved,system,expected] of [['light',true,'light'],['dark',false,'dark'],['system',true,'light'],['system',false,'light'],[null,true,'light'],['invalid',true,'light']]) {
  const document={documentElement:{dataset:{}}};
- vm.runInNewContext(source,{document,localStorage:{getItem:()=>saved},window:{matchMedia:()=>({matches:system})}});
+ const localStorage={getItem:key=>{assert.equal(key,'medforensics-theme-v2');return saved}};
+ vm.runInNewContext(source,{document,localStorage,window:{matchMedia:()=>({matches:system})}});
  assert.equal(document.documentElement.dataset.theme,expected);
 }
 const document={documentElement:{dataset:{}}};

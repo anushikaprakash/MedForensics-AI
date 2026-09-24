@@ -9,7 +9,7 @@ import pytest
     ('/security/status','System Health'),('/account','Settings'),
     ('/admin/users','Users'),('/audit','Audit'),('/search','Search'),
     ('/about','About'),('/detection/rules','Threat Detection'),
-    ('/system-architecture','System Health'),
+        ('/system-architecture','System Map'),
 ])
 def test_authenticated_pages_share_shell(client, route, active):
     response = client.get(route)

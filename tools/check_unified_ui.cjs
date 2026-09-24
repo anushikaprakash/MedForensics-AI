@@ -43,8 +43,9 @@ function resolve(r){
  await page.locator('#dashboard-search').fill('MF-');
  await Promise.all([page.waitForNavigation(),page.locator('#dashboard-search').press('Enter')]);
  const search=page.url().includes('/search?q=MF-');
+ const originalTheme=await page.locator('html').getAttribute('data-theme');
  await page.locator('.theme-toggle').click();
- const theme=await page.locator('html').getAttribute('data-theme')==='light';
+ const theme=await page.locator('html').getAttribute('data-theme')!==originalTheme;
  const result={results,skipped,errors,caseFilter,search,theme};
  fs.writeFileSync('outputs/unified-ui/browser-results.json',JSON.stringify(result,null,2));
  console.log(JSON.stringify({visits:results.length,skipped,errors,caseFilter,search,theme}));

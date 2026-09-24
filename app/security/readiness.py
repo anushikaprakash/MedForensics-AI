@@ -27,8 +27,12 @@ def model_state():
     if not current_app.config.get("MFAI_ENABLED"):
         return "Not checked — inference disabled", False
     try:
-        from self_ai.src.explainability.model_bundle import load_verified_bundle
-        load_verified_bundle(current_app.config["MFAI_BUNDLE_PATH"])
+        if str(current_app.config.get("MFAI_MODEL_VERSION", "v3")).strip().lower() == "v3":
+            from self_ai.v3.inference import MFAICoreV3
+            MFAICoreV3(current_app.config["MFAI_BUNDLE_PATH"])
+        else:
+            from self_ai.src.explainability.model_bundle import load_verified_bundle
+            load_verified_bundle(current_app.config["MFAI_BUNDLE_PATH"])
         return "Verified frozen bundle", True
     except Exception:
         return "Unavailable — bundle verification failed", False

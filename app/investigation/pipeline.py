@@ -3,6 +3,7 @@
 from app.detection.services import DetectionServiceError, run_detection
 from app.evidence.services import verify_evidence_integrity
 from app.extensions import db
+from app.parsers import PARSERS
 from app.models import Evidence, ParsingRun
 from app.security.audit import record_event
 from app.services.parsing_service import ParsingServiceError, parse_evidence
@@ -67,9 +68,10 @@ def run_forensic_pipeline(case, actor=None):
             ParsingRun.status.in_(("Completed", "Completed With Warnings")),
         )
     ).all())
-    parse_counts = {"requested": len(evidence), "completed": 0, "reused": 0,
+    parseable = [item for item in evidence if item.file_extension.lower() in PARSERS]
+    parse_counts = {"requested": len(parseable), "skipped_non_log": len(evidence)-len(parseable), "completed": 0, "reused": 0,
                     "failed": 0, "parsed_records": 0, "errors": []}
-    for item in evidence:
+    for item in parseable:
         if item.id in completed_ids:
             latest = db.session.scalar(
                 db.select(ParsingRun).where(
