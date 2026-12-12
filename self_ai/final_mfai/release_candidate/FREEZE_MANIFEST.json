@@ -1,0 +1,128 @@
+{
+  "architecture": "hierarchical GRU final correction",
+  "checkpoint_commit": "5824806",
+  "correlation_logic_hash": "8a55a7a8214ae42f3dacac89a8a5208d631c665ea02ffc21b30122ced0d535d9",
+  "development": {
+    "correlation_validation": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 73,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 79,
+        "NORMAL": 172,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "domains": {
+        "JUICE": 24,
+        "LANL": 90,
+        "MERIDIAN": 490
+      },
+      "events": 6850,
+      "sequences": 604
+    },
+    "hard_normal_expansion": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 0,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 0,
+        "NORMAL": 260,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "domains": {
+        "JUICE": 0,
+        "LANL": 0,
+        "MERIDIAN": 260
+      },
+      "events": 1937,
+      "sequences": 260
+    },
+    "train": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 269,
+        "FILE_RANSOMWARE_ACTIVITY": 260,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+        "NETWORK_ANOMALY": 287,
+        "NORMAL": 648,
+        "SUSPICIOUS_EHR_ACCESS": 260,
+        "SYSTEM_AVAILABILITY_INCIDENT": 260
+      },
+      "domains": {
+        "JUICE": 72,
+        "LANL": 92,
+        "MERIDIAN": 2080
+      },
+      "events": 18778,
+      "sequences": 2244
+    },
+    "validation": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 73,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 79,
+        "NORMAL": 172,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "domains": {
+        "JUICE": 24,
+        "LANL": 90,
+        "MERIDIAN": 490
+      },
+      "events": 6850,
+      "sequences": 604
+    }
+  },
+  "feature_count": 39,
+  "files": {
+    "architecture.json": "79959f3a1e3b07799e3406d992353eaf85bd2fabb8e65bd81504cde760a62a04",
+    "correlation_graph_forest.json": "893fc180d588521c1492ccec5a4c8d6aeec63d664bedd522d26d20c98ecd36d0",
+    "correlation_logic.json": "8a55a7a8214ae42f3dacac89a8a5208d631c665ea02ffc21b30122ced0d535d9",
+    "feature_contract_final.json": "b57beac17771710a4cb3c5e2ca55531d6c4cb6253426a192113092521b4170cc",
+    "metadata.json": "7571c1969bf679f3f1c4ab09f64bf714bff49f286989f42b63fe49d3b33762be",
+    "normal_gate_forest.json": "7325855325bf95de73217d33e8aa0b089d017461085e238de3c53a80a73f00c4",
+    "ood_state.json": "87a610df938b1c7edd64a2a10c0d214d74a86f1531f32213b4aaf4405ef42fdf",
+    "preprocessing.npz": "8a69a784e2ccdc92a814eb3b2aa2498fd9c9f68f5f7f0ce7acd4a77781eed2cd",
+    "weights.npz": "00f6b394703514f600a3ecd7ab2c8ed219d74c886e56e4681076f835ed5456bd"
+  },
+  "frozen_components": [
+    "features",
+    "normalizer",
+    "normal gate",
+    "GRU",
+    "correlation graph",
+    "correlation threshold",
+    "sequence policy",
+    "calibration",
+    "OOD threshold"
+  ],
+  "historical_final_holdouts_used_for_tuning": false,
+  "model_hash": "efd44b2beef7f0cb525a33f3d4e556d136e9fdccc03aec79ce5c3e8038a88b62",
+  "model_name": "MFAI-Core Final Cross-Domain Sequence Intelligence",
+  "model_version": "final-correction-1",
+  "new_final_holdout_access_before_freeze": 0,
+  "new_final_holdout_evaluation_before_freeze": false,
+  "parameter_count": 8284,
+  "predecessors_preserved": {
+    "V3": true,
+    "V4": true,
+    "V4.1": true,
+    "V4.2": true
+  },
+  "promoted": false,
+  "runtime_source_hashes": {
+    "contracts.py": "1e6c4434dbe8459d1f249d84809a307996eadcae6c2658ca2370d1f1b9cee868",
+    "correlation.py": "929ec003dfdbac4584e9e5ac17ad8d0b39679977de53ed3e0bf35dcf1a77eb78",
+    "evaluation.py": "9a7a36cad015c88822b750893ad5d308b10459f084fa80b17822b97c7ee54855",
+    "inference.py": "8a4289125c40bc6ec7a391228b0fdcea8ab24fb6f1ebe03071ecadc56ef71f8f",
+    "model.py": "ffba09f936f854c80729095e9718386c83f1a9a380874d47bc9074c9de369062",
+    "pipeline.py": "a90ae1660c3084e57900ad37e11f27fb7c0be900f502e8c5a6684df5c6a3fc97"
+  },
+  "sequence_policy": {
+    "maximum_events": 32,
+    "relationship_window_minutes": 10
+  }
+}

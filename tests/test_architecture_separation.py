@@ -25,7 +25,7 @@ def test_medforensics_has_no_digital_twin_routes_or_navigation(tmp_path):
         db.create_all();u=User(username='admin',display_name='Admin',role='Administrator',is_active=True);u.set_password('Long safe password 42!');db.session.add(u);db.session.commit()
         client=app.test_client();client.post('/login',data={'username':'admin','password':'Long safe password 42!'})
         page=client.get('/')
-        nav=page.data.split(b'<nav aria-label="Main navigation"',1)[1].split(b'</nav>',1)[0]
+        nav=page.data.split(b'<nav aria-label="Primary navigation"',1)[1].split(b'</nav>',1)[0]
         assert page.status_code==200 and b'MedForensics AI' in page.data and b'>Digital Twin<' not in nav
         assert client.get('/digital-twin').status_code==404
         assert client.get('/evidence/import-meridian').status_code==200

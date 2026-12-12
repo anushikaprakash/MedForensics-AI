@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ evidence.evidence_number }} | MedForensics AI{% endblock %}
+{% block title %}{{ evidence.evidence_number }} | MedForensics{% endblock %}
 
 {% block content %}
 <section class="page-header page-header-actions">
@@ -8,27 +8,38 @@
     <div class="action-row"><a class="button button-secondary" href="{{ url_for('cases.detail', case_id=evidence.case_id) }}">Return to Case</a><a class="button button-secondary" href="{{ url_for('evidence.list_evidence', case_id=evidence.case_id) }}">Evidence List</a></div>
 </section>
 
-<section class="detail-card"><h2>Compatible forensic tools</h2><p>Compatibility is based on the file format. The tool validates preserved bytes before execution; a matching extension alone does not guarantee usable content.</p>{% for tool in compatible_tools(evidence) %}<p><strong>{{ tool.name }}</strong> · {{ 'Supported format' if tool.compatible else 'Not applicable to this format' }} · {{ tool.status }}{% if tool.compatible %} · <a class="text-link" href="{{ url_for('forensic_tools.case_tools',case_id=evidence.case_id,evidence_id=evidence.id,tool=tool.id) }}">Use {{ tool.name }}</a>{% endif %}</p>{% endfor %}<details><summary>How does parsing differ from tool analysis?</summary><p>Parse supported log files to create normalized events. PCAP, memory and disk evidence go to compatible forensic tools; they are not general log-parser inputs.</p></details></section>
+<section class="detail-card"><h2>Compatible forensic tools</h2><p>Compatibility is determined for this evidence item from its category and detected format. Every tool re-validates the preserved bytes before execution.</p>{% for tool in compatible_tools(evidence) %}<article class="connected-result"><div><strong>{{ tool.name }}</strong><p>{{ tool.reason }}</p></div><span class="badge">{{ tool.status }}</span>{% if tool.compatible %}<a class="button button-secondary" href="{{ url_for('forensic_tools.case_tools',case_id=evidence.case_id,evidence_id=evidence.id,tool=tool.id) }}">Use {{ tool.name }}</a>{% else %}<a class="button button-secondary" href="{{ url_for('evidence.list_evidence',case_id=evidence.case_id) }}">{% if tool.id == 'volatility3' %}Select Memory Evidence{% elif tool.id in ('tshark','wireshark') %}Select Network Capture{% elif tool.id == 'autopsy' %}Select Disk / Logical Evidence{% elif tool.id == 'exiftool' %}Select Metadata-Bearing Evidence{% else %}Select Different Evidence{% endif %}</a>{% endif %}</article>{% endfor %}<div class="action-row"><a class="button button-secondary" href="{{ url_for('evidence.list_evidence',case_id=evidence.case_id) }}">View Investigation Evidence</a><a class="button button-primary" href="{{ url_for('forensic_tools.acquisition_create',case_id=evidence.case_id) }}">Forensic Acquisition</a></div><details><summary>How does parsing differ from tool analysis?</summary><p>Parse supported logs to create normalized events. PCAP, memory and disk evidence are routed only to compatible specialist tools.</p></details></section>
+<section class="detail-card"><p class="eyebrow">Evidence-grounded investigator support</p><h2>AI-Assisted Forensic Guidance</h2><dl class="guide-facts"><dt>Evidence type</dt><dd>{{ forensic_guidance.evidence_type }}</dd><dt>Format</dt><dd>{{ forensic_guidance.format }}</dd><dt>Recommended tools</dt><dd>{{ forensic_guidance.recommended_tools|join(', ') or 'No accepted tool route' }}</dd><dt>Reason</dt><dd>{{ forensic_guidance.reasons|join(' ') or 'No compatible specialist tool was identified.' }}</dd><dt>Existing MFAI context</dt><dd>{{ forensic_guidance.mfai_context or 'No stored MFAI context' }}</dd></dl><h3>Potential questions to investigate</h3><ul>{% for question in forensic_guidance.questions %}<li>{{ question }}</li>{% endfor %}</ul><p class="field-help">{{ forensic_guidance.disclaimer }}</p></section>
+{% if metadata %}<section class="detail-card"><p class="eyebrow">METADATA result category · {{ metadata_run.run_reference }}</p><h2>Metadata Evidence</h2><details open><summary>Raw Metadata</summary><pre>{{ metadata.raw_metadata|tojson(indent=2) }}</pre></details><details open><summary>Important Metadata</summary><dl class="guide-facts">{% for key,value in metadata.important_metadata.items() %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% else %}<dt>Selection</dt><dd>No bounded important field was present.</dd>{% endfor %}</dl></details><h3>AI-Assisted Interpretation</h3><ul>{% for item in metadata.interpretation %}<li>{{ item }}</li>{% endfor %}</ul><p>{{ metadata.limitations }}</p><strong>Human review required</strong></section>{% endif %}
 <section class="detail-layout evidence-detail-layout">
     <div>
         <section class="detail-card">
             <div class="detail-grid evidence-detail-grid">
                 <div><span>Evidence number</span><strong>{{ evidence.evidence_number }}</strong></div>
                 <div><span>Case number</span><strong>{{ evidence.case.case_number }}</strong></div>
+                <div><span>Investigation</span><strong>{{ evidence.case.connected_investigation.investigation_reference if evidence.case.connected_investigation else 'Not linked' }}</strong></div>
+                <div><span>Related incident</span><strong>{{ incident.incident_number if incident else 'Not monitoring-generated' }}</strong></div>
                 <div><span>Original filename</span><strong>{{ evidence.original_filename }}</strong></div>
                 <div><span>Stored file type</span><strong>{{ evidence.file_extension|upper }}</strong></div>
                 <div><span>MIME type</span><strong>{{ evidence.mime_type }}</strong></div>
+                <div><span>Detected format</span><strong>{{ evidence.detected_format or evidence.file_extension|upper }}</strong></div>
                 <div><span>File size</span><strong>{{ evidence.file_size|filesize }}</strong></div>
                 <div><span>Evidence type</span><strong>{{ evidence.evidence_type }}</strong></div>
                 <div><span>Source system</span><strong>{{ evidence.source_system or 'Not specified' }}</strong></div>
                 <div><span>Uploaded by</span><strong>{{ evidence.uploaded_by or 'Not specified' }}</strong></div>
                 <div><span>Uploaded</span><strong>{{ evidence.uploaded_at.strftime('%d %b %Y, %H:%M UTC') }}</strong></div>
+                <div><span>Collection method</span><strong>{{ evidence.collection_method or 'Not recorded' }}</strong></div>
+                <div><span>Collection timestamp</span><strong>{{ evidence.collected_at or 'Not recorded' }}</strong></div>
+                <div><span>Acquisition ID</span><strong>{{ acquisition.acquisition_reference if acquisition else 'Not applicable' }}</strong></div>
+                <div><span>Metadata status</span><strong>{{ 'Analyzed · ' ~ metadata_run.run_reference if metadata_run else 'Not analyzed' }}</strong></div>
                 <div><span>Integrity status</span><strong class="integrity-text-{{ evidence.integrity_status|lower|replace(' ', '-') }}">{{ evidence.integrity_status }}</strong></div>
                 <div><span>Original retained</span><strong>{{ 'Yes' if evidence.is_original else 'No' }}</strong></div>
             </div>
             <div class="hash-block"><span>Recorded SHA-256</span><code>{{ evidence.sha256_hash }}</code></div>
             <div class="description-block"><span>Description</span><p>{{ evidence.description or 'No description provided.' }}</p></div>
             <div class="description-block"><span>Notes</span><p>{{ evidence.notes or 'No notes provided.' }}</p></div>
+            <div class="description-block"><span>Acquisition information</span><p>{{ evidence.acquisition_information or 'Not recorded.' }}</p></div>
+            <div class="description-block"><span>Provenance</span><p>{{ evidence.provenance or 'Not recorded.' }}</p></div>
             <div class="parser-summary">
                 <div><span>Extracted events</span><strong>{{ event_count }}</strong></div>
                 <div><span>Latest parsing status</span><strong>{{ latest_run.status if latest_run else 'Not parsed' }}</strong></div>

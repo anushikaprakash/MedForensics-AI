@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ case.case_number }} | MedForensics AI{% endblock %}
+{% block title %}{{ case.case_number }} | MedForensics{% endblock %}
 {% block content %}
 {% if case.origin %}<p class="eyebrow">Case origin · {{ case.origin }}{% if case.source_incident_id %} · Incident {{ case.source_incident_id }}{% endif %}</p>{% endif %}
 <section class="page-header page-header-actions">
@@ -56,7 +56,7 @@
 </section>
 
 <section class="case-evidence-section">
-    <div class="section-heading-row"><div><p class="eyebrow">Evidence management</p><h2>Case evidence</h2><p>{{ evidence_count }} evidence item{% if evidence_count != 1 %}s{% endif %} recorded.</p></div><div class="action-row"><a class="button button-secondary" href="{{ url_for('evidence.list_evidence', case_id=case.id) }}">View All Evidence</a>{% if can_write_case(case.id) %}<a class="button button-secondary" href="{{ url_for('evidence.import_meridian') }}">Import Meridian Package</a><a class="button button-primary" href="{{ url_for('evidence.upload', case_id=case.id) }}">Upload Evidence</a>{% endif %}</div></div>
+    <div class="section-heading-row"><div><p class="eyebrow">Evidence management</p><h2>Case evidence</h2><p>{{ evidence_count }} evidence item{% if evidence_count != 1 %}s{% endif %} recorded.</p></div><div class="action-row"><a class="button button-secondary" href="{{ url_for('evidence.list_evidence', case_id=case.id) }}">View All Evidence</a>{% if can_write_case(case.id) %}<a class="button button-primary" href="{{ url_for('evidence.upload', case_id=case.id) }}">Upload Evidence</a>{% endif %}</div></div>
     {% if latest_evidence %}<div class="evidence-preview-grid">{% for item in latest_evidence %}<a href="{{ url_for('evidence.detail', evidence_id=item.id) }}"><span>{{ item.evidence_number }}</span><strong>{{ item.original_filename }}</strong><small>{{ item.evidence_type }} &middot; {{ item.integrity_status }}</small></a>{% endfor %}</div>{% else %}<p class="section-empty">No evidence has been uploaded to this synthetic case.</p>{% endif %}
 </section>
 

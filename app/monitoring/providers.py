@@ -1,12 +1,15 @@
 """Provider contract and authenticated Meridian implementation."""
 
 import json
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 
 class CollectorError(RuntimeError):
-    pass
+    def __init__(self, message: str, *, kind: str = "OFFLINE"):
+        super().__init__(message)
+        self.kind = kind
 
 
 class MeridianCollector:
@@ -20,7 +23,7 @@ class MeridianCollector:
 
     def _request(self, path: str, query: dict | None = None, method: str = "GET") -> dict:
         if not self.base_url or len(self.token) < 24:
-            raise CollectorError("Meridian collector is not configured.")
+            raise CollectorError("Meridian collector is not configured.", kind="CONFIG_REQUIRED")
         url = f"{self.base_url}{path}"
         if query:
             url += "?" + urlencode(query)
@@ -28,10 +31,18 @@ class MeridianCollector:
         try:
             with urlopen(request, timeout=self.timeout) as response:  # noqa: S310 - configured provider URL
                 if "application/json" not in (response.headers.get("Content-Type") or ""):
-                    raise CollectorError("Meridian returned a non-JSON response.")
+                    raise CollectorError("Meridian returned a non-JSON response.", kind="INVALID_RESPONSE")
                 return json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
-        except Exception as error:
+        except CollectorError:
+            raise
+        except HTTPError as error:
+            if error.code in {401, 403}:
+                raise CollectorError("Meridian rejected the connector credential.", kind="AUTH_FAILED") from error
+            raise CollectorError(f"Meridian returned HTTP {error.code}.", kind="OFFLINE") from error
+        except (URLError, TimeoutError, OSError) as error:
             raise CollectorError(f"Meridian feed unavailable ({type(error).__name__}).") from error
+        except (ValueError, TypeError) as error:
+            raise CollectorError("Meridian returned invalid JSON.", kind="INVALID_RESPONSE") from error
 
     def health(self) -> dict:
         return self._request("/monitoring/v1/health")
@@ -43,6 +54,27 @@ class MeridianCollector:
         if mode not in {"incident", "normal"}:
             raise CollectorError("Demo mode must be incident or normal.")
         return self._request("/monitoring/v1/demo", {"mode": mode}, method="POST")
+
+    def evidence_package(self) -> tuple[bytes, str, str]:
+        """Retrieve the latest connector-owned package without database sharing."""
+        if not self.base_url or len(self.token) < 24:
+            raise CollectorError("Meridian collector is not configured.", kind="CONFIG_REQUIRED")
+        url = f"{self.base_url}/api/medforensics/evidence-package"
+        request = Request(url, headers={"Authorization": f"Bearer {self.token}", "Accept": "application/zip"})
+        try:
+            with urlopen(request, timeout=max(self.timeout, 15)) as response:  # noqa: S310 - allowlisted connector URL
+                if "application/zip" not in (response.headers.get("Content-Type") or ""):
+                    raise CollectorError("Meridian returned a non-package response.")
+                content = response.read(25 * 1024 * 1024 + 1)
+                if len(content) > 25 * 1024 * 1024:
+                    raise CollectorError("Meridian package exceeds the accepted size.")
+                filename = response.headers.get("X-Evidence-Filename") or "meridian-evidence-package.zip"
+                source_run = response.headers.get("X-Meridian-Run") or ""
+                return content, filename, source_run
+        except CollectorError:
+            raise
+        except Exception as error:
+            raise CollectorError(f"Meridian evidence package unavailable ({type(error).__name__}).") from error
 
 
 FUTURE_CONNECTORS = (

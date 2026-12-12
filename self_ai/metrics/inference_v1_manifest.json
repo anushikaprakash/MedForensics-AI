@@ -24,7 +24,7 @@
     "src/inference/result.py": "2d938e801e71f6a3d7bc177b9bd53c2c5686d0c46ed62baae7af247178fb8919",
     "src/inference/safety.py": "bfee129cacd78a6d9e104ae181b0305f7717b6cb17326bc707ad2c6859f15cce",
     "src/inference/validators.py": "5cfa0969ad7b957946f2fd1a4ca9934b5cf8601a4228be10da303737f76e8ed4",
-    "tests/test_phase13_inference.py": "11f47eede6e8f002322731a6f86db7dd2de15344b7a7544a82cea20500ed8763"
+    "tests/test_phase13_inference.py": "401de5fe4723d9d210ca0d3e16205574b022547ff462ed3ffbb203cde35bf4be"
   },
   "bundle_manifest_hash": "f40038eb8ed6a0d0c602bdf9844ee5a938c3d67c8753192ce4171de36d8b96bf",
   "main_application_integrated": false,

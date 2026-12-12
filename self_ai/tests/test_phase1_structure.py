@@ -96,6 +96,41 @@ def test_only_authorized_baseline_phase9_phase11_and_phase12_parameter_artifacts
         SELF_AI_ROOT / "experiments" / "phase11" / candidate_id / "weights.npz"
         for candidate_id in ("A1", "A2", "A3", "A4", "A5", "A6", "selected_reproduction")
     )
+    allowed.update({
+        SELF_AI_ROOT / "v4" / "dataset" / "train_v4.npz",
+        SELF_AI_ROOT / "v4" / "dataset" / "validation_v4.npz",
+        SELF_AI_ROOT / "v4" / "dataset" / "robustness_v4.npz",
+        SELF_AI_ROOT / "v4" / "dataset" / "locked_test_v4.npz",
+        SELF_AI_ROOT / "v4" / "dataset" / "protected" / "locked_test_v4_truth.npz",
+        SELF_AI_ROOT / "v4" / "candidates" / "lstm" / "weights.npz",
+        SELF_AI_ROOT / "v4" / "candidates" / "gru" / "weights.npz",
+        SELF_AI_ROOT / "v4" / "candidates" / "tcn" / "weights.npz",
+        SELF_AI_ROOT / "v4" / "candidates" / "transformer_encoder" / "weights.npz",
+        SELF_AI_ROOT / "v4" / "release_candidate" / "weights.npz",
+        SELF_AI_ROOT / "v4_1" / "dataset" / "train_v4_1.npz",
+        SELF_AI_ROOT / "v4_1" / "dataset" / "validation_v4_1.npz",
+        SELF_AI_ROOT / "v4_1" / "dataset" / "internal_locked_v4_1.npz",
+        SELF_AI_ROOT / "v4_1" / "dataset" / "protected" / "internal_locked_v4_1_truth.npz",
+        SELF_AI_ROOT / "v4_1" / "candidates" / "domain_balanced_gru" / "weights.npz",
+        SELF_AI_ROOT / "v4_1" / "release_candidate" / "weights.npz",
+            SELF_AI_ROOT / "v4_2" / "dataset" / "train_v4_2.npz",
+            SELF_AI_ROOT / "v4_2" / "dataset" / "validation_v4_2.npz",
+            SELF_AI_ROOT / "v4_2" / "dataset" / "hard_normal_pool_v4_2.npz",
+            SELF_AI_ROOT / "v4_2" / "dataset" / "protected" / "meridian_v42_final.npz",
+            SELF_AI_ROOT / "v4_2" / "candidates" / "cross_domain_hierarchical_gru" / "weights.npz",
+            SELF_AI_ROOT / "v4_2" / "candidates" / "cross_domain_hierarchical_gru" / "preprocessing.npz",
+            SELF_AI_ROOT / "v4_2" / "release_candidate" / "weights.npz",
+            SELF_AI_ROOT / "v4_2" / "release_candidate" / "preprocessing.npz",
+            SELF_AI_ROOT / "final_mfai" / "dataset" / "hard_normal_expansion.npz",
+            SELF_AI_ROOT / "final_mfai" / "dataset" / "train_final_mfai.npz",
+            SELF_AI_ROOT / "final_mfai" / "dataset" / "validation_final_mfai.npz",
+            SELF_AI_ROOT / "final_mfai" / "dataset" / "meridian_corr_dev_validation.npz",
+            SELF_AI_ROOT / "final_mfai" / "dataset" / "lanl_corr_dev_validation.npz",
+            SELF_AI_ROOT / "final_mfai" / "dataset" / "juice_corr_dev_validation.npz",
+            SELF_AI_ROOT / "final_mfai" / "dataset" / "protected" / "meridian_final.npz",
+            SELF_AI_ROOT / "final_mfai" / "release_candidate" / "weights.npz",
+            SELF_AI_ROOT / "final_mfai" / "release_candidate" / "preprocessing.npz",
+    })
     unexpected = [path for path in artifacts if path not in allowed]
     assert not unexpected, f"Unexpected trained artifacts found: {unexpected}"
     if artifacts:

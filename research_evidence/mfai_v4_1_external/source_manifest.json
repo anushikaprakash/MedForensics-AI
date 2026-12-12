@@ -1,0 +1,52 @@
+{
+  "juice_shop": {
+    "capture_sha256": "976b32c37c5bd7f3faec783d55844495454a36ebc26ab323d59677fb2e4e3023",
+    "final_holdout_sha256": "38321371274424b81df107815ac904df54d54a29f3c310f0194be90c26010b5c",
+    "license": "MIT (OWASP Juice Shop application); generated telemetry is project research evidence",
+    "release": "v20.2.0",
+    "sessions": {
+      "final": 24,
+      "train": 72,
+      "validation": 24
+    },
+    "source": "Local authorized OWASP Juice Shop instance only",
+    "source_url": "https://github.com/juice-shop/juice-shop/releases/tag/v20.2.0"
+  },
+  "lanl": {
+    "license": "LANL Cyber Security Science data terms / CC0 waiver described by the official source",
+    "official_source": "https://csr.lanl.gov/data/2017/",
+    "selection": "Successful Windows logon events; separate day files; disjoint SHA-256 actor and host bucket cohorts",
+    "splits": {
+      "final": {
+        "bytes": 16777216,
+        "entity_buckets": "80-99",
+        "events": 65,
+        "sequences": 9,
+        "sha256": "e77c278a1751a7d0cd676301a64031590270fa23510f937db518b57e0e767977",
+        "time_block": "day03"
+      },
+      "train": {
+        "bytes": 8388608,
+        "entity_buckets": "0-59",
+        "events": 2225,
+        "sequences": 92,
+        "sha256": "92bfb3b8bb4c9aca7ee7950e7fae5ead25890aaa1c6a8243d2ebc866a943b6e6",
+        "time_block": "day01"
+      },
+      "validation": {
+        "bytes": 16777216,
+        "entity_buckets": "60-79",
+        "events": 2852,
+        "sequences": 90,
+        "sha256": "ee3b5119ec87571ef4f4b0e48b2f811e4a00ccb91e21c7e4b21b18bbcb5bd386",
+        "time_block": "day02"
+      }
+    }
+  },
+  "limitations": [
+    "Only bounded prefixes of the large LANL day files were retained.",
+    "LANL contributes normal enterprise authentication behavior, not labelled attacks.",
+    "Juice Shop is a web-security training application, not healthcare telemetry.",
+    "No third unseen external domain was added in this bounded pass."
+  ]
+}

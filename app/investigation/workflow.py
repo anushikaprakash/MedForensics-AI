@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from datetime import datetime, timezone
 
@@ -14,10 +15,13 @@ from app.models import (
     AIAnalysisRun,
     Case,
     Claim,
+    ConnectedInvestigation,
     DetectionRun,
     Evidence,
+    ForensicToolRun,
     ForensicFinding,
     InvestigatorVerificationReview,
+    MFAIAnalysisRun,
     NormalizedEvent,
     ParsingRun,
     ReportGenerationRun,
@@ -30,6 +34,14 @@ from app.security.permissions import case_scope_statement
 
 
 SUCCESS = ("Completed", "Completed With Warnings")
+FORENSIC_TOOLS = (
+    ("autopsy", "Autopsy"),
+    ("volatility3", "Volatility"),
+    ("tshark", "TShark"),
+    ("wireshark", "Wireshark"),
+    ("yara", "YARA"),
+    ("exiftool", "ExifTool"),
+)
 
 
 def _count(statement) -> int:
@@ -380,7 +392,75 @@ def engine_statuses() -> list[dict]:
     return results
 
 
+def dashboard_operations(authorized_ids: list[int]) -> dict:
+    """Read-only projection of real persisted records for the dashboard."""
+    from app.mfai.history import training_history
+
+    history = training_history()
+    result = {
+        "investigation": None,
+        "application": None,
+        "mfai": {
+            "verified": bool(history.get("verified")),
+            "status": "VERIFIED" if history.get("verified") else "NEEDS ATTENTION",
+            "lifecycle": "FROZEN" if history.get("verified") else "UNVERIFIED",
+        },
+        "tools": [
+            {"id": tool_id, "name": name, "status": "NEEDS EVIDENCE"}
+            for tool_id, name in FORENSIC_TOOLS
+        ],
+        "tool_summary": "No current routed results",
+        "report": None,
+    }
+    if not authorized_ids:
+        return result
+
+    investigation = db.session.scalar(
+        db.select(ConnectedInvestigation)
+        .where(ConnectedInvestigation.case_id.in_(authorized_ids))
+        .order_by(ConnectedInvestigation.updated_at.desc(), ConnectedInvestigation.id.desc())
+    )
+    if investigation is None:
+        return result
+
+    result["investigation"] = investigation
+    result["application"] = {
+        "name": investigation.application_name,
+        "status": investigation.connection_status,
+    }
+    try:
+        stored_statuses = json.loads(investigation.tool_status_json or "{}")
+    except (TypeError, ValueError):
+        stored_statuses = {}
+    tools = []
+    status_counts: dict[str, int] = {}
+    for tool_id, name in FORENSIC_TOOLS:
+        status = str(stored_statuses.get(tool_id, {}).get("status") or "NEEDS EVIDENCE")
+        tools.append({"id": tool_id, "name": name, "status": status})
+        status_counts[status] = status_counts.get(status, 0) + 1
+    result["tools"] = tools
+    result["tool_summary"] = " · ".join(
+        f"{count} {status}" for status, count in status_counts.items()
+    )
+    report = investigation.report_run
+    if report is None:
+        report = db.session.scalar(
+            db.select(ReportGenerationRun)
+            .where(
+                ReportGenerationRun.case_id.in_(authorized_ids),
+                ReportGenerationRun.status.in_(SUCCESS),
+            )
+            .order_by(ReportGenerationRun.completed_at.desc(), ReportGenerationRun.id.desc())
+        )
+    result["report"] = report
+    return result
+
+
 def command_center(user) -> dict:
+    from app.forensic_tools.registry import registry
+    from app.mfai.services import availability as mfai_availability
+    from app.monitoring.models import IncidentCandidate
+
     scoped = case_scope_statement(user)
     authorized_ids = list(
         db.session.scalars(scoped.with_only_columns(Case.id).order_by(None)).all()
@@ -393,10 +473,14 @@ def command_center(user) -> dict:
             "active_cases", "evidence_items", "verified_evidence", "parsed_events",
             "active_findings", "important_findings", "claims_awaiting_review", "generated_reports",
         )}
-        return {"metrics": metrics, "recent_cases": [], "recent_findings": [], "recent_activity": [], "systems": engine_statuses(), "alerts": [], "integrations": {}}
+        tool_health = [
+            {"name": value.tool_id, "status": "Available" if value.detected and value.version else "Not ready", "healthy": bool(value.detected and value.version), "version": value.version}
+            for value in registry().availability().values()
+        ]
+        return {"metrics": {**metrics, "open_alerts": 0}, "recent_cases": [], "case_rows": [], "recent_findings": [], "recent_incidents": [], "recent_evidence": [], "recent_activity": [], "systems": engine_statuses(), "operational_health": tool_health, "overall_health": "Needs attention" if any(not row["healthy"] for row in tool_health) else "Ready", "alerts": [], "integrations": {}, "operations": dashboard_operations([])}
 
     metrics = {
-        "active_cases": _count(db.select(db.func.count(Case.id)).where(Case.id.in_(authorized_ids), Case.status.notin_(("Resolved", "Closed")), Case.is_archived.is_(False))),
+        "active_cases": _count(db.select(db.func.count(Case.id)).where(Case.id.in_(authorized_ids), Case.status.in_(("Open", "Under Investigation")), Case.is_archived.is_(False))),
         "evidence_items": _count(db.select(db.func.count(Evidence.id)).where(Evidence.case_id.in_(authorized_ids))),
         "verified_evidence": _count(db.select(db.func.count(Evidence.id)).where(Evidence.case_id.in_(authorized_ids), Evidence.integrity_status == "Verified")),
         "parsed_events": _count(db.select(db.func.count(NormalizedEvent.id)).where(NormalizedEvent.case_id.in_(authorized_ids))),
@@ -405,9 +489,22 @@ def command_center(user) -> dict:
         "claims_awaiting_review": _count(db.select(db.func.count(Claim.id)).where(Claim.case_id.in_(authorized_ids), Claim.status.in_(("Ready for Verification", "Verified", "Under Investigator Review")))),
         "generated_reports": _count(db.select(db.func.count(ReportGenerationRun.id)).where(ReportGenerationRun.case_id.in_(authorized_ids), ReportGenerationRun.status.in_(SUCCESS))),
     }
+    unresolved_finding_count = _count(db.select(db.func.count(ForensicFinding.id)).where(
+        ForensicFinding.case_id.in_(authorized_ids),
+        ForensicFinding.status.in_(("New", "Under Review", "Needs More Evidence")),
+    ))
+    unresolved_incident_count = _count(db.select(db.func.count(IncidentCandidate.id)).where(
+        IncidentCandidate.status.in_(("New", "Investigating")),
+        db.or_(IncidentCandidate.case_id.is_(None), IncidentCandidate.case_id.in_(authorized_ids)),
+    ))
+    metrics["open_alerts"] = unresolved_finding_count + unresolved_incident_count
     recent_findings = db.session.scalars(
         db.select(ForensicFinding)
-        .where(ForensicFinding.case_id.in_(authorized_ids), ForensicFinding.severity.in_(("High", "Critical")))
+        .where(
+            ForensicFinding.case_id.in_(authorized_ids),
+            ForensicFinding.severity.in_(("High", "Critical")),
+            ForensicFinding.status.in_(("New", "Under Review", "Needs More Evidence")),
+        )
         .order_by(ForensicFinding.created_at.desc(), ForensicFinding.id.desc())
         .limit(6)
     ).all()
@@ -417,6 +514,41 @@ def command_center(user) -> dict:
         .order_by(SecurityAuditLog.created_at.desc(), SecurityAuditLog.id.desc())
         .limit(8)
     ).all()
+    recent_evidence = db.session.scalars(
+        db.select(Evidence).where(Evidence.case_id.in_(authorized_ids))
+        .order_by(Evidence.uploaded_at.desc(), Evidence.id.desc()).limit(6)
+    ).all()
+    recent_incidents = db.session.scalars(
+        db.select(IncidentCandidate).where(
+            db.or_(IncidentCandidate.case_id.is_(None), IncidentCandidate.case_id.in_(authorized_ids)),
+            IncidentCandidate.status.in_(("New", "Investigating")),
+        ).order_by(IncidentCandidate.updated_at.desc(), IncidentCandidate.id.desc()).limit(6)
+    ).all()
+    case_rows = []
+    for case in recent_cases:
+        investigation = case.connected_investigation
+        latest_mfai = db.session.scalar(db.select(MFAIAnalysisRun).where(
+            MFAIAnalysisRun.case_id == case.id, MFAIAnalysisRun.status == "Completed"
+        ).order_by(MFAIAnalysisRun.completed_at.desc(), MFAIAnalysisRun.id.desc()))
+        latest_report = db.session.scalar(db.select(ReportGenerationRun).where(
+            ReportGenerationRun.case_id == case.id, ReportGenerationRun.status.in_(SUCCESS)
+        ).order_by(ReportGenerationRun.completed_at.desc(), ReportGenerationRun.id.desc()))
+        incident = db.session.scalar(db.select(IncidentCandidate).where(
+            IncidentCandidate.case_id == case.id
+        ).order_by(IncidentCandidate.updated_at.desc(), IncidentCandidate.id.desc()))
+        case_rows.append({"case": case, "investigation": investigation, "incident": incident,
+                          "mfai": latest_mfai, "report": latest_report})
+
+    mfai_state = mfai_availability()
+    operational_health = [
+        {"name": "Database", "status": "Available", "healthy": True},
+        {"name": "Evidence storage", "status": engine_statuses()[1]["status"], "healthy": engine_statuses()[1]["healthy"]},
+        {"name": "MFAI-Core v3", "status": mfai_state.get("status", "Unavailable"), "healthy": bool(mfai_state.get("available"))},
+    ]
+    for tool_id, result in registry().availability().items():
+        operational_health.append({"name": dict(FORENSIC_TOOLS)[tool_id],
+                                   "status": f"Available · {result.version}" if result.detected and result.version else result.detail,
+                                   "healthy": bool(result.detected and result.version), "version": result.version})
     alerts = []
     for case in recent_cases[:4]:
         alerts.extend({**item, "case": case} for item in case_alerts(case))
@@ -460,9 +592,15 @@ def command_center(user) -> dict:
     return {
         "metrics": metrics,
         "recent_cases": recent_cases,
+        "case_rows": case_rows,
         "recent_findings": recent_findings,
+        "recent_incidents": recent_incidents,
+        "recent_evidence": recent_evidence,
         "recent_activity": recent_activity,
         "systems": engine_statuses(),
+        "operational_health": operational_health,
+        "overall_health": "Ready" if all(item["healthy"] for item in operational_health) else "Needs attention",
         "alerts": alerts[:8],
         "integrations": integrations,
+        "operations": dashboard_operations(authorized_ids),
     }

@@ -23,6 +23,13 @@ INCIDENT_TYPES = (
 CASE_STATUSES = ("Open", "Under Investigation", "On Hold", "Resolved", "Closed")
 CASE_PRIORITIES = ("Low", "Medium", "High", "Critical")
 EVIDENCE_TYPES = (
+    "Structured Log / Audit Evidence",
+    "Network Capture Evidence",
+    "Memory Evidence",
+    "Disk / Logical Forensic Image",
+    "Suspicious File / Malware Sample",
+    "Metadata-Bearing Evidence",
+    "General File Evidence",
     "Medical Device Log",
     "EHR Access Log",
     "Hospital Server Log",
@@ -95,6 +102,10 @@ class User(UserMixin, db.Model):
     last_login_ip: Mapped[str | None] = mapped_column(String(45), nullable=True)
     password_changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
     must_change_password: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    notify_case_updates: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    notify_evidence_analysis: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    notify_team_activity: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    notify_system_alerts: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     session_version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, onupdate=utc_now)
@@ -207,6 +218,9 @@ class Case(db.Model):
         back_populates="case", passive_deletes=True,
         order_by="InvestigationPackage.generated_at.desc()",
     )
+    connected_investigation: Mapped["ConnectedInvestigation | None"] = relationship(
+        back_populates="case", passive_deletes=True, uselist=False,
+    )
 
     def __repr__(self) -> str:
         return f"<Case {self.case_number}: {self.title}>"
@@ -241,6 +255,85 @@ class CaseAssignment(db.Model):
     case: Mapped[Case] = relationship(back_populates="assignments")
     user: Mapped[User] = relationship(back_populates="assignments", foreign_keys=[user_id])
     assigned_by: Mapped[User | None] = relationship(foreign_keys=[assigned_by_id])
+
+
+class ConnectedInvestigationSequence(db.Model):
+    """Durable yearly sequence for the presentation-facing investigation ID."""
+
+    __tablename__ = "connected_investigation_sequences"
+    year: Mapped[int] = mapped_column(Integer, primary_key=True)
+    last_number: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ConnectedInvestigation(db.Model):
+    """Authorized application target and persisted orchestration state.
+
+    This record never grants access to a target.  It records the investigator's
+    authorization attestation and, for connector mode, the allowlisted connector
+    result used by the existing evidence pipeline.
+    """
+
+    __tablename__ = "connected_investigations"
+    __table_args__ = (
+        CheckConstraint(
+            "connection_type IN ('CONNECTED_APPLICATION','URL_ONLY_LIMITED')",
+            name="ck_connected_investigations_connection_type",
+        ),
+        CheckConstraint(
+            "connection_status IN ('NOT_CHECKED','CONNECTED','LIMITED','FAILED')",
+            name="ck_connected_investigations_connection_status",
+        ),
+        CheckConstraint(
+            "analysis_status IN ('NOT_STARTED','RUNNING','COMPLETED','COMPLETED_WITH_WARNINGS','FAILED')",
+            name="ck_connected_investigations_analysis_status",
+        ),
+        CheckConstraint(
+            "human_review_state IN ('PENDING','SUPPORTED','NOT_SUPPORTED','INCONCLUSIVE')",
+            name="ck_connected_investigations_human_review",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    investigation_reference: Mapped[str] = mapped_column(String(18), unique=True, nullable=False)
+    case_id: Mapped[int] = mapped_column(
+        ForeignKey("cases.id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+    application_name: Mapped[str] = mapped_column(String(150), nullable=False)
+    application_url: Mapped[str] = mapped_column(String(500), nullable=False)
+    connection_type: Mapped[str] = mapped_column(String(30), nullable=False, index=True)
+    connection_status: Mapped[str] = mapped_column(String(20), nullable=False, default="NOT_CHECKED", index=True)
+    connector_provider: Mapped[str | None] = mapped_column(String(80))
+    connector_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    authorization_confirmed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    authorization_confirmed_by: Mapped[str] = mapped_column(String(120), nullable=False)
+    authorization_confirmed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+    analysis_status: Mapped[str] = mapped_column(String(40), nullable=False, default="NOT_STARTED", index=True)
+    analysis_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    analysis_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    source_run_reference: Mapped[str | None] = mapped_column(String(40), index=True)
+    package_import_id: Mapped[int | None] = mapped_column(
+        ForeignKey("meridian_package_imports.id", ondelete="SET NULL"), index=True
+    )
+    tool_status_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    combined_summary_json: Mapped[str | None] = mapped_column(Text)
+    assessment_text: Mapped[str | None] = mapped_column(Text)
+    human_review_state: Mapped[str] = mapped_column(String(20), nullable=False, default="PENDING", index=True)
+    human_review_note: Mapped[str | None] = mapped_column(Text)
+    reviewed_by_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    reviewer_snapshot: Mapped[str | None] = mapped_column(String(120))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    report_run_id: Mapped[int | None] = mapped_column(
+        ForeignKey("report_generation_runs.id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, index=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, onupdate=utc_now)
+
+    case: Mapped[Case] = relationship(back_populates="connected_investigation")
+    package_import: Mapped["MeridianPackageImport | None"] = relationship(foreign_keys=[package_import_id])
+    reviewer: Mapped[User | None] = relationship(foreign_keys=[reviewed_by_user_id])
+    report_run: Mapped["ReportGenerationRun | None"] = relationship(foreign_keys=[report_run_id])
 
 
 class SecurityAuditSequence(db.Model):
@@ -331,6 +424,12 @@ class Evidence(db.Model):
     )
     is_original: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    detected_format: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    collection_method: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    collected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    acquisition_information: Mapped[str | None] = mapped_column(Text, nullable=True)
+    provenance: Mapped[str | None] = mapped_column(Text, nullable=True)
+    compatible_tools_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
 
     case: Mapped[Case] = relationship(back_populates="evidence_items")
     audit_logs: Mapped[list["EvidenceAuditLog"]] = relationship(
@@ -741,6 +840,102 @@ class MFAIAnalysisRun(db.Model):
     supersedes: Mapped["MFAIAnalysisRun | None"] = relationship(remote_side=[id], foreign_keys=[supersedes_run_id])
 
 
+class MFAISequenceRunSequence(db.Model):
+    """Durable annual counter for MFAI-Core v4 sequence receipts."""
+
+    __tablename__ = "mfai_sequence_run_sequences"
+    year: Mapped[int] = mapped_column(Integer, primary_key=True)
+    last_number: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class MFAISequenceRun(db.Model):
+    """Persisted, reviewable research output for one correlated event sequence."""
+
+    __tablename__ = "mfai_sequence_runs"
+    __table_args__ = (
+        db.UniqueConstraint("run_reference", name="uq_mfai_sequence_run_reference"),
+        db.UniqueConstraint(
+            "case_id", "model_hash", "context_fingerprint",
+            name="uq_mfai_sequence_case_model_context",
+        ),
+        CheckConstraint(
+            "status IN ('Completed','Failed')", name="ck_mfai_sequence_status"
+        ),
+        CheckConstraint(
+            "review_state IN ('UNREVIEWED','SUPPORTED','NOT_SUPPORTED','INCONCLUSIVE')",
+            name="ck_mfai_sequence_review_state",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_reference: Mapped[str] = mapped_column(String(18), unique=True, nullable=False, index=True)
+    case_id: Mapped[int] = mapped_column(ForeignKey("cases.id", ondelete="CASCADE"), nullable=False, index=True)
+    model_name: Mapped[str] = mapped_column(String(80), nullable=False)
+    model_version: Mapped[str] = mapped_column(String(30), nullable=False, index=True)
+    model_hash: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    context_fingerprint: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    sequence_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    sequence_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    event_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    event_ids_json: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_ids_json: Mapped[str] = mapped_column(Text, nullable=False)
+    entities_json: Mapped[str] = mapped_column(Text, nullable=False)
+    predicted_class: Mapped[str] = mapped_column(String(60), nullable=False, index=True)
+    class_scores_json: Mapped[str] = mapped_column(Text, nullable=False)
+    attack_chain_probability: Mapped[float] = mapped_column(nullable=False)
+    correlation_state: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    important_transitions_json: Mapped[str] = mapped_column(Text, nullable=False)
+    confidence: Mapped[float] = mapped_column(nullable=False)
+    review_required: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="Completed", index=True)
+    error_summary: Mapped[str | None] = mapped_column(Text)
+    operator_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    operator_snapshot: Mapped[str] = mapped_column(String(120), nullable=False)
+    review_state: Mapped[str] = mapped_column(String(20), nullable=False, default="UNREVIEWED", index=True)
+    review_note: Mapped[str | None] = mapped_column(Text)
+    reviewed_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    reviewer_snapshot: Mapped[str | None] = mapped_column(String(120))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+    completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, index=True)
+
+    case: Mapped["Case"] = relationship()
+    operator: Mapped["User | None"] = relationship(foreign_keys=[operator_user_id])
+    reviewer: Mapped["User | None"] = relationship(foreign_keys=[reviewed_by_user_id])
+    event_links: Mapped[list["MFAISequenceEventLink"]] = relationship(
+        back_populates="run", cascade="all, delete-orphan",
+        order_by="MFAISequenceEventLink.sequence_position",
+    )
+
+
+class MFAISequenceEventLink(db.Model):
+    """Per-event sequence membership with stable normalized-event provenance."""
+
+    __tablename__ = "mfai_sequence_event_links"
+    __table_args__ = (
+        db.UniqueConstraint("run_id", "normalized_event_id", name="uq_mfai_sequence_run_event"),
+        db.UniqueConstraint("run_id", "sequence_position", name="uq_mfai_sequence_run_position"),
+        CheckConstraint(
+            "membership_state IN ('NO','UNCERTAIN','YES')",
+            name="ck_mfai_sequence_membership_state",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("mfai_sequence_runs.id", ondelete="CASCADE"), nullable=False, index=True)
+    normalized_event_id: Mapped[int] = mapped_column(ForeignKey("normalized_events.id", ondelete="RESTRICT"), nullable=False, index=True)
+    evidence_id: Mapped[int] = mapped_column(ForeignKey("evidence.id", ondelete="RESTRICT"), nullable=False, index=True)
+    sequence_position: Mapped[int] = mapped_column(Integer, nullable=False)
+    membership_probability: Mapped[float] = mapped_column(nullable=False)
+    membership_state: Mapped[str] = mapped_column(String(12), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    run: Mapped[MFAISequenceRun] = relationship(back_populates="event_links")
+    normalized_event: Mapped["NormalizedEvent"] = relationship()
+    evidence: Mapped["Evidence"] = relationship()
+
+
 class ClaimNumberSequence(db.Model):
     __tablename__ = "claim_number_sequences"
     year: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -985,6 +1180,7 @@ class ForensicToolRun(db.Model):
     structured_result_json: Mapped[str | None] = mapped_column(Text)
     result_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     actual_execution: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    result_category: Mapped[str] = mapped_column(String(40), nullable=False, default="FORENSIC_TOOL_RESULT")
     error_summary: Mapped[str | None] = mapped_column(Text)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, index=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -1031,6 +1227,74 @@ class ForensicToolCustodyEvent(db.Model):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, index=True)
 
     run: Mapped[ForensicToolRun] = relationship(back_populates="custody_events")
+
+
+class ForensicAcquisitionSequence(db.Model):
+    """Atomic yearly sequence for non-reusable acquisition references."""
+
+    __tablename__ = "forensic_acquisition_sequences"
+    year: Mapped[int] = mapped_column(Integer, primary_key=True)
+    last_number: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ForensicAcquisition(db.Model):
+    """Read-only, case-scoped RAW/DD acquisition with source/image verification."""
+
+    __tablename__ = "forensic_acquisitions"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('PREPARED','READING SOURCE','WRITING IMAGE','HASHING','VERIFYING','COMPLETE','FAILED')",
+            name="ck_forensic_acquisitions_status",
+        ),
+        CheckConstraint("image_format IN ('RAW/DD')", name="ck_forensic_acquisitions_format"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    acquisition_reference: Mapped[str] = mapped_column(String(19), unique=True, nullable=False)
+    case_id: Mapped[int] = mapped_column(ForeignKey("cases.id", ondelete="CASCADE"), nullable=False, index=True)
+    evidence_id: Mapped[int | None] = mapped_column(ForeignKey("evidence.id", ondelete="RESTRICT"), nullable=True, unique=True)
+    source_description: Mapped[str] = mapped_column(String(300), nullable=False)
+    source_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    source_original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    source_size: Mapped[int | None] = mapped_column(Integer)
+    source_sha256: Mapped[str | None] = mapped_column(String(64), index=True)
+    image_filename: Mapped[str | None] = mapped_column(String(255))
+    image_format: Mapped[str] = mapped_column(String(20), nullable=False, default="RAW/DD")
+    image_size: Mapped[int | None] = mapped_column(Integer)
+    image_sha256: Mapped[str | None] = mapped_column(String(64), index=True)
+    integrity_status: Mapped[str] = mapped_column(String(20), nullable=False, default="Not Checked", index=True)
+    status: Mapped[str] = mapped_column(String(30), nullable=False, default="PREPARED", index=True)
+    acquisition_method: Mapped[str] = mapped_column(String(160), nullable=False)
+    acquisition_tool: Mapped[str] = mapped_column(String(120), nullable=False)
+    operator_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    operator_snapshot: Mapped[str] = mapped_column(String(120), nullable=False)
+    authorization_confirmed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text)
+    provenance: Mapped[str | None] = mapped_column(Text)
+    error_summary: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, index=True)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    case: Mapped[Case] = relationship()
+    evidence: Mapped[Evidence | None] = relationship()
+    operator: Mapped[User | None] = relationship()
+    events: Mapped[list["ForensicAcquisitionEvent"]] = relationship(
+        back_populates="acquisition", cascade="all, delete-orphan",
+        order_by="ForensicAcquisitionEvent.created_at",
+    )
+
+
+class ForensicAcquisitionEvent(db.Model):
+    """Durable real acquisition-stage receipt; never a simulated progress bar."""
+
+    __tablename__ = "forensic_acquisition_events"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    acquisition_id: Mapped[int] = mapped_column(ForeignKey("forensic_acquisitions.id", ondelete="CASCADE"), nullable=False, index=True)
+    stage: Mapped[str] = mapped_column(String(40), nullable=False)
+    detail: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, index=True)
+
+    acquisition: Mapped[ForensicAcquisition] = relationship(back_populates="events")
 
 
 class ForensicWorker(db.Model):

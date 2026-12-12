@@ -34,6 +34,11 @@ def test_dashboard_uses_domain_and_registry_data(client, app):
     for scenario in scenario_manifest():
         assert scenario["name"].encode() in page.data
     assert b"Zombie Outbreak" not in page.data
+    assert b"Quick Demonstration" in page.data
+    assert b"Generate Normal Activity" in page.data
+    assert b"Generate Authentication Attack" in page.data
+    assert b'value="SCN-NORMAL-001"' in page.data
+    assert b'value="SCN-CREDENTIAL-001"' in page.data
 
 
 def test_ui_route_end_to_end_run_evidence_and_case(client, app):
@@ -56,6 +61,8 @@ def test_ui_route_end_to_end_run_evidence_and_case(client, app):
     evidence_page = client.get(response.location)
     assert manifest["artifacts"][0]["content_sha256"].encode() in evidence_page.data
     assert b"VERIFIED" in evidence_page.data
+    assert b"Send / Import to MedForensics" in evidence_page.data
+    assert b"127.0.0.1:5077/evidence/import-meridian" in evidence_page.data
 
     package = client.get(f"/digital-twin/sessions/{run.id}/evidence-package.zip")
     assert package.status_code == 200 and package.mimetype == "application/zip"

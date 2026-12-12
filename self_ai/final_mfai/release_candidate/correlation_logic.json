@@ -1,0 +1,27 @@
+{
+  "bridge_policy": "normal-looking successful authentication may link failed authentication to later EHR/network/file activity",
+  "maximum_events": 32,
+  "method": "multi-signal adjacent-event link graph with bridge events",
+  "pair_threshold": 0.42,
+  "signals": [
+    "temporal proximity",
+    "identity overlap",
+    "host overlap",
+    "source overlap",
+    "session overlap",
+    "resource proxy",
+    "event-category compatibility",
+    "causal order"
+  ],
+  "weights": [
+    0.12,
+    0.15,
+    0.12,
+    0.12,
+    0.15,
+    0.1,
+    0.12,
+    0.12
+  ],
+  "window_minutes": 10
+}

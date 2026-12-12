@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ title }} | MedForensics AI{% endblock %}
+{% block title %}{{ title }} | MedForensics{% endblock %}
 {% block content %}
 <header class="page-header"><p class="eyebrow">Start here · guided investigation</p><h1>{{ title }}</h1><p>MedForensics organizes evidence, reconstructs events and helps an investigator produce a traceable report.</p></header>
 <nav class="action-row" aria-label="Learning center"><a class="button button-secondary" href="{{ url_for('guidance.how') }}">How it works</a><a class="button button-secondary" href="{{ url_for('investigation.system_architecture') }}">System Map</a><a class="button button-secondary" href="{{ url_for('guidance.features') }}">Feature Status</a><a class="button button-primary" href="{{ url_for('guidance.demonstration') }}">Demonstration Mode</a></nav>

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Forensic Acquisition | MedForensics{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forensic-acquisition.css', v='20261019-1') }}">{% endblock %}
+{% block content %}
+<div class="acquisition-page">
+  <header class="page-header page-header-actions acquisition-header">
+    <div>
+      <p class="eyebrow">Authorized read-only preservation</p>
+      <h1>Forensic Acquisition</h1>
+      <p>Create a verified RAW/DD image from an authorized source without modifying the supplied evidence.</p>
+    </div>
+    <a class="button button-secondary" href="{{ url_for('forensic_tools.hub') }}">Forensic Tools</a>
+  </header>
+
+  <div class="acquisition-layout">
+    <form class="form-panel acquisition-form" method="post" enctype="multipart/form-data" novalidate data-acquisition-form>
+      {{ form.hidden_tag() }}
+
+      <section class="acquisition-section" aria-labelledby="acquisition-investigation-heading">
+        <header class="acquisition-section-heading">
+          <span aria-hidden="true">01</span>
+          <div><p>Section A</p><h2 id="acquisition-investigation-heading">Investigation</h2></div>
+        </header>
+        <div class="acquisition-fields">
+          <div class="acquisition-field">
+            {{ form.case_id.label }}
+            {{ form.case_id(class="input", data_investigation_select="") }}
+            <p class="field-help">Choose the existing investigation that will own the acquired evidence and its chain of custody.</p>
+            {% for error in form.case_id.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="investigation-context" aria-live="polite">
+            <span>Investigation context</span>
+            <strong data-investigation-context>{{ form.case_id.choices[0][1] if form.case_id.choices else 'No writable investigations available' }}</strong>
+            <p>The verified image and resulting evidence record remain associated with this investigation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="acquisition-section" aria-labelledby="acquisition-source-heading">
+        <header class="acquisition-section-heading">
+          <span aria-hidden="true">02</span>
+          <div><p>Section B</p><h2 id="acquisition-source-heading">Authorized Source</h2></div>
+        </header>
+        <div class="acquisition-fields">
+          <div class="acquisition-field">
+            {{ form.source_file.label }}
+            {{ form.source_file(class="input", data_source_file="") }}
+            <output class="selected-file" data-selected-file for="{{ form.source_file.id }}">No source file selected</output>
+            <p class="field-help">The source is read sequentially. MedForensics never formats, mounts, deletes, or writes to it. Use an appropriate hardware or software write blocker for removable or physical media.</p>
+            {% for error in form.source_file.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="acquisition-field">
+            {{ form.source_description.label }}
+            {{ form.source_description(class="input", placeholder="Authorized workstation export, supplied image, logical file set…") }}
+            <p class="field-help">Describe the authorized system or evidence source in terms suitable for the case record.</p>
+            {% for error in form.source_description.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="acquisition-field-grid">
+            <div class="acquisition-field">
+              {{ form.source_type.label }}
+              {{ form.source_type(class="input") }}
+              <p class="field-help">Preserves the existing supported source classification.</p>
+              {% for error in form.source_type.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="acquisition-field">
+              {{ form.evidence_type.label }}
+              {{ form.evidence_type(class="input") }}
+              <p class="field-help">Choose Memory only for a genuine compatible memory dump; choose Disk/Logical only for a supported image or logical file-set source.</p>
+              {% for error in form.evidence_type.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="acquisition-field">
+              {{ form.image_format.label }}
+              {{ form.image_format(class="input") }}
+              <p class="field-help">The current acquisition workflow produces a byte-for-byte RAW/DD image.</p>
+              {% for error in form.image_format.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="acquisition-section" aria-labelledby="acquisition-information-heading">
+        <header class="acquisition-section-heading">
+          <span aria-hidden="true">03</span>
+          <div><p>Section C</p><h2 id="acquisition-information-heading">Acquisition Information</h2></div>
+        </header>
+        <div class="acquisition-information-grid">
+          <article><span>Destination</span><strong>Protected case evidence storage</strong></article>
+          <article><span>Expected size</span><strong>Byte-for-byte source size</strong></article>
+          <article><span>Operator</span><strong>{{ current_user.username }}</strong></article>
+        </div>
+      </section>
+
+      <section class="acquisition-section" aria-labelledby="acquisition-authorization-heading">
+        <header class="acquisition-section-heading">
+          <span aria-hidden="true">04</span>
+          <div><p>Section D</p><h2 id="acquisition-authorization-heading">Authorization and Notes</h2></div>
+        </header>
+        <div class="acquisition-fields">
+          <div class="acquisition-field">
+            {{ form.notes.label }}
+            {{ form.notes(class="input", rows=4, placeholder="Optional handling, authorization, or collection context") }}
+            <p class="field-help">Optional notes are stored with the existing acquisition record.</p>
+            {% for error in form.notes.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="acquisition-safety-notice">
+            <strong>Read-only acquisition requirement</strong>
+            <p>Only submit evidence you are authorized to acquire. Source and image SHA-256 hashes are calculated independently and compared before an evidence record is created.</p>
+          </div>
+          <label class="authorization-check acquisition-authorization">
+            {{ form.authorization_confirmed() }}
+            <span>{{ form.authorization_confirmed.label.text }}</span>
+          </label>
+          {% for error in form.authorization_confirmed.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+      </section>
+
+      <section class="acquisition-section acquisition-actions-section" aria-labelledby="acquisition-actions-heading">
+        <header class="acquisition-section-heading">
+          <span aria-hidden="true">05</span>
+          <div><p>Section E</p><h2 id="acquisition-actions-heading">Actions and Results</h2></div>
+        </header>
+        <div class="acquisition-status" role="status" aria-live="polite" data-acquisition-status>
+          <strong>Ready for authorized acquisition</strong>
+          <p>Validation, progress, and verified acquisition results are shown by the existing workflow after submission.</p>
+        </div>
+        <div class="acquisition-actions">
+          <a class="button button-secondary" href="{{ url_for('forensic_tools.hub') }}">Back to Forensic Tools</a>
+          {{ form.submit(class="button button-primary", data_acquisition_submit="") }}
+        </div>
+      </section>
+    </form>
+
+    <aside class="acquisition-sidebar" aria-label="Acquisition guidance">
+      <section class="workflow-card acquisition-capability-card">
+        <p class="eyebrow">Current environment</p>
+        <h2>Verified local capabilities</h2>
+        <dl>
+          <div><dt>RAW/DD</dt><dd>{{ capabilities.raw_dd }}</dd></div>
+          <div><dt>E01</dt><dd>{{ capabilities.e01 }}</dd></div>
+          <div><dt>Physical device / volume</dt><dd>{{ capabilities.physical }}</dd></div>
+        </dl>
+      </section>
+      <section class="workflow-card acquisition-boundary-card">
+        <h2>Safety boundary</h2>
+        <p>No remote or unauthorized disk acquisition is provided.</p>
+        <p>The investigator remains responsible for authorization and source write protection.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/forensic-acquisition.js', v='20261019-1') }}" defer></script>
+{% endblock %}

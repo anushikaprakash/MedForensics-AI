@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Live Monitoring | MedForensics AI{% endblock %}
+{% block title %}Live Monitoring | MedForensics{% endblock %}
 {% block extra_styles %}<link rel="stylesheet" href="{{ url_for('static',filename='css/monitoring.css',v='20260923-b1') }}">{% endblock %}
 {% block content %}
 <header class="page-header page-header-actions"><div><p class="eyebrow">Synthetic hospital telemetry · bounded queue</p><h1>Live Monitoring</h1><p>Actual events received from Meridian through its authenticated API. This is a synthetic research environment, not a hospital deployment.</p></div>{% if current_user.role in ('Administrator','Investigator') %}<form method="post" action="{{ url_for('monitoring.request_collection') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-primary">Request Collection</button></form>{% endif %}</header>

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Create Case | MedForensics AI{% endblock %}
+{% block title %}Create Case | MedForensics{% endblock %}
 
 {% block content %}
 <section class="page-header">
@@ -9,7 +9,7 @@
 </section>
 
 <section class="form-panel">
-    <details open><summary>Why create a case?</summary><p><strong>Manual case:</strong> You already know about an incident and create an investigation to organize its evidence, analysis, reviews and report.</p><p><strong>Incident-generated case:</strong> The authenticated synthetic <a href="{{ url_for('monitoring.incidents') }}">Incident Inbox</a> lets an investigator preserve correlated Meridian telemetry in one click without manual re-entry.</p></details>
+    <details open><summary>Why create a case?</summary><p>Create one investigation workspace for the authorized Juice Shop exercise, then upload its preserved logs, captures and other source artifacts as evidence.</p></details>
     <form method="post" novalidate>
         {% set cancel_url = url_for('cases.list_cases') %}
         {% include "cases/_form.html" %}

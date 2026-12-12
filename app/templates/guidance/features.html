@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block title %}Feature Status | MedForensics AI{% endblock %}{% block content %}
+{% extends 'base.html' %}{% block title %}Feature Status | MedForensics{% endblock %}{% block content %}
 <header class="page-header"><p class="eyebrow">System · capability registry</p><h1>Feature Status</h1><p>Audit status describes tested functionality. Runtime availability describes this host now. Existing historical results do not prove that original files are still present.</p></header>
 {% include 'guidance/_case_select.html' %}
 <section class="detail-card"><h2>Current runtime checks</h2><p>Checked {{ checked.strftime('%d %b %Y %H:%M UTC') }} · MFAI: <strong>{{ model.status }}</strong></p><p>{{ model.detail }}</p><div class="guide-grid">{% for tool in tools %}<div><strong>{{ tool.name }}</strong><p>{{ tool.status }} · {{ tool.version or 'Version unavailable' }} · {{ tool.mode }}</p></div>{% endfor %}</div><p>Meridian synthetic collector: <strong>IMPLEMENTED</strong>. EHR, SIEM, Active Directory and medical-device gateway connectors: <strong>NOT CONFIGURED</strong>.</p></section>

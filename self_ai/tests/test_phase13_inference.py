@@ -694,7 +694,19 @@ def test_no_new_trained_weight_file_created():
         ROOT / "release/mfai_core_v1/weights.npz",
         ROOT / "release/mfai_core_v1/verified_inference_bundle/weights.npz",
     }
-    assert all(path in allowed or path in release_weights or "experiments" in path.parts or "baselines" in path.parts or "checkpoints" in path.parts or "data" in path.parts for path in ROOT.rglob("weights.npz"))
+    v4_weights = {
+        ROOT / "v4/candidates/lstm/weights.npz",
+        ROOT / "v4/candidates/gru/weights.npz",
+        ROOT / "v4/candidates/tcn/weights.npz",
+        ROOT / "v4/candidates/transformer_encoder/weights.npz",
+        ROOT / "v4/release_candidate/weights.npz",
+        ROOT / "v4_1/candidates/domain_balanced_gru/weights.npz",
+        ROOT / "v4_1/release_candidate/weights.npz",
+            ROOT / "v4_2/candidates/cross_domain_hierarchical_gru/weights.npz",
+            ROOT / "v4_2/release_candidate/weights.npz",
+            ROOT / "final_mfai/release_candidate/weights.npz",
+    }
+    assert all(path in allowed or path in release_weights or path in v4_weights or "experiments" in path.parts or "baselines" in path.parts or "checkpoints" in path.parts or "data" in path.parts for path in ROOT.rglob("weights.npz"))
 
 
 @pytest.mark.parametrize("prohibited", ["openai", "tensorflow", "keras", "torch", "sklearn", "transformers", "huggingface_hub"])

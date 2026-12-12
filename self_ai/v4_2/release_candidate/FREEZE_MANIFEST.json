@@ -1,0 +1,108 @@
+{
+  "architecture": "hierarchical GRU",
+  "consumed_historical_holdouts_used": false,
+  "development_dataset": {
+    "hard_normals": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 0,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 0,
+        "NORMAL": 388,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "domains": {
+        "JUICE": 36,
+        "LANL": 92,
+        "MERIDIAN": 260
+      },
+      "events": 4390,
+      "sequences": 388
+    },
+    "train": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 269,
+        "FILE_RANSOMWARE_ACTIVITY": 260,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+        "NETWORK_ANOMALY": 287,
+        "NORMAL": 776,
+        "SUSPICIOUS_EHR_ACCESS": 260,
+        "SYSTEM_AVAILABILITY_INCIDENT": 260
+      },
+      "domains": {
+        "JUICE": 108,
+        "LANL": 184,
+        "MERIDIAN": 2080
+      },
+      "events": 21231,
+      "sequences": 2372
+    },
+    "validation": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 73,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 79,
+        "NORMAL": 172,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "domains": {
+        "JUICE": 24,
+        "LANL": 90,
+        "MERIDIAN": 490
+      },
+      "events": 6850,
+      "sequences": 604
+    }
+  },
+  "feature_count": 39,
+  "files": {
+    "architecture.json": "5a5625ceefb718920feb1ddb0b434d6140cf10bf96b9e7b63549713bfe6aecbe",
+    "correlation_forest.json": "34d1a7ccf1517ad77f474e2c28748e751811a431f77d5099447f42dc89614146",
+    "feature_contract_v4_2.json": "120c9681e3daa7ea16c546ee6c084327943e846583288277ec7f20653e2a96dc",
+    "gate_forest.json": "8c6d9d8583fd79d881c1ca0f4bc1ff391d79e0039d88c6dee4ca1e3049923236",
+    "metadata.json": "dc88680a304a6aff5c884fbf9ecb2553febfc53ea14740c9b5e92ffee3b75746",
+    "ood_state.json": "87a610df938b1c7edd64a2a10c0d214d74a86f1531f32213b4aaf4405ef42fdf",
+    "preprocessing.npz": "aa1e560a4337a071468274672c4f4eb4f4fc43f356daf96c12c8946eaa887367",
+    "weights.npz": "00f6b394703514f600a3ecd7ab2c8ed219d74c886e56e4681076f835ed5456bd"
+  },
+  "final_holdout_access_before_freeze": 0,
+  "final_holdout_evaluation_before_freeze": false,
+  "frozen_components": [
+    "architecture",
+    "weights",
+    "features",
+    "normalizer",
+    "sequence policy",
+    "normal gate threshold",
+    "correlation threshold",
+    "OOD threshold",
+    "calibration"
+  ],
+  "model_hash": "d110ec9555b56fd7e1351595c7cd96424b0172b6e94a3752a7fd0bb92c36dd1b",
+  "model_name": "MFAI-Core V4.2 Cross-Domain Sequence Intelligence",
+  "model_version": "4.2.0-research",
+  "parameter_count": 12386,
+  "predecessors_preserved": {
+    "V3": true,
+    "V4": true,
+    "V4.1": true
+  },
+  "promoted": false,
+  "runtime_source_hashes": {
+    "contracts.py": "67d8023c75973f15d1caf91973fc0eb8facbf6fa79758531047a69c7c466dd62",
+    "evaluation.py": "ae0cb84845f2fa912304139da02b89c5830f0cb8e4587934a2484e7d23b5de3f",
+    "forest.py": "fe4e22b6b4664d62ccb497bd468e4fa9befbe64397d5f5307b559395fa2c10cd",
+    "inference.py": "2c5c4782c6b66fc60cf7fc8c21d31097d8f0bb1fabe341e7c5440c1038f04db6",
+    "model.py": "d91e06254f6005f758b09774cbe2960bfaf74b1fe2127f61fb5c2233f1beecc3",
+    "pipeline.py": "bf3cdc83ae0c783876bfc8afb499054bed591dfcb3fd7484cac855824b29d195"
+  },
+  "selection_partition": "V4.2 VALIDATION only",
+  "sequence_policy": {
+    "maximum_events": 32,
+    "ordering": "chronological",
+    "window_seconds": 900
+  }
+}

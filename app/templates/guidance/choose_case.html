@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block title %}Choose a Case | MedForensics AI{% endblock %}{% block content %}
+{% extends 'base.html' %}{% block title %}Choose a Case | MedForensics{% endblock %}{% block content %}
 <header class="page-header"><p class="eyebrow">Case workspace</p><h1>Choose an investigation</h1><p>Each case holds evidence, analysis, reviews and reports for one investigation.</p></header>
 <div class="guide-grid">{% for item in cases %}<article class="detail-card"><h2>{{ item.case_number }}</h2><p>{{ item.title }}</p><p>{{ item.status }}{% if item.is_archived %} · Archived, read-only{% endif %}</p><a class="button button-primary" href="{{ url_for(destination,case_id=item.id,tool=tool) if tool else url_for(destination,case_id=item.id) }}">Open this case</a></article>{% else %}<section class="empty-state"><h2>No authorized cases</h2><p>Create a manual case or request a case assignment.</p>{% if current_user.role in ('Administrator','Investigator') %}<a class="button button-primary" href="{{ url_for('cases.create') }}">Create New Case</a>{% endif %}</section>{% endfor %}</div>
 {% endblock %}

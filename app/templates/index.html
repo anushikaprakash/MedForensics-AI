@@ -1,18 +1,88 @@
 {% extends "dashboard/shell.html" %}
+{% block title %}Dashboard | MedForensics{% endblock %}
 {% block content %}
-<section class="guide-welcome"><h2>What do you want to do?</h2><p>Choose continuous synthetic monitoring or begin a manual forensic investigation. Both workflows preserve human review.</p><a class="button button-primary" href="{{ url_for('monitoring.live') }}">Monitor Hospital</a><a class="button button-secondary" href="{{ url_for('cases.create') }}">Start Manual Investigation</a><a href="{{ url_for('guidance.how') }}">How MedForensics Works</a><a href="{{ url_for('guidance.demonstration') }}">Guided Demonstration</a></section>
-<div class="mf-grid">
-<div class="mf-center">
-{% include 'dashboard/_hero.html' %}
-{% include 'dashboard/_metrics.html' %}
-{% include 'dashboard/_cases.html' %}
-</div>
-{% include 'dashboard/_rail.html' %}
-</div>
-<details class="dashboard-details"><summary>Investigation workspace · additional metrics</summary><div>
-<p>Verified Evidence: {{ dashboard.metrics.verified_evidence }} · Parsed Events: {{ dashboard.metrics.parsed_events }} · Active Findings: {{ dashboard.metrics.active_findings }} · Claims Awaiting Review: {{ dashboard.metrics.claims_awaiting_review }} · Generated Reports: {{ dashboard.metrics.generated_reports }}</p>
-<p>Case module shortcuts open the most recently updated authorized case. Choose another investigation from Cases.</p>
-<a href="{{ url_for('investigation.system_architecture') }}">System architecture</a>
-<p>MedForensics AI v{{ app_version }} · Synthetic evidence only · Findings require human review.</p>
-</div></details>
+{% set live = namespace(total=dashboard.case_rows|length, critical=0, high=0, medium=0, low=0, closed=0, mfai=0, reviewed=0) %}
+{% for row in dashboard.case_rows %}
+  {% if row.case.priority == 'Critical' %}{% set live.critical = live.critical + 1 %}{% endif %}
+  {% if row.case.priority in ('Critical','High') %}{% set live.high = live.high + 1 %}{% elif row.case.priority == 'Medium' %}{% set live.medium = live.medium + 1 %}{% elif row.case.priority == 'Low' %}{% set live.low = live.low + 1 %}{% endif %}
+  {% if row.case.status == 'Closed' or row.case.is_archived %}{% set live.closed = live.closed + 1 %}{% endif %}
+  {% if row.mfai %}{% set live.mfai = live.mfai + 1 %}{% endif %}
+  {% if row.investigation and row.investigation.human_review_state not in ('PENDING','NOT_STARTED') %}{% set live.reviewed = live.reviewed + 1 %}{% endif %}
+{% endfor %}
+{% set total = live.total or 1 %}
+{% set completion = ((live.closed * 100 / total)|round|int) %}
+{% set mfai_coverage = ((live.mfai * 100 / total)|round|int) %}
+<section class="command-grid">
+  <aside class="command-left">
+    <article class="glass-card lead-card">
+      <header><h2>Lead Investigator</h2><span>•••</span></header>
+      <div class="lead-person">
+        <span class="user-avatar" aria-hidden="true">{{ icon('user') }}</span>
+        <div><strong>{{ current_user.display_name }}</strong><small>{{ current_user.role }}</small></div>
+        <div class="risk-chip"><small>Active Risk</small><strong>{{ 'High' if dashboard.metrics.important_findings else 'Moderate' if dashboard.metrics.open_alerts else 'Low' }}</strong></div>
+      </div>
+      <div class="mini-progress" aria-hidden="true"></div>
+      <footer><span>{{ dashboard.metrics.active_cases }} active investigations</span><a class="icon-link" href="{{ url_for('auth.account') }}">View Profile {{ icon('arrow') }}</a></footer>
+    </article>
+
+    <article class="glass-card overview-card">
+      <header><h2>Case Overview</h2><span class="quiet-chip">Evidence per case</span></header>
+      <div class="overview-stats">
+        <div><strong>{{ dashboard.metrics.active_cases }}</strong><small>Active Cases</small></div>
+        <div><strong>{{ live.critical }}</strong><small>Recent Critical</small></div>
+        <div><strong>{{ dashboard.metrics.evidence_items }}</strong><small>Evidence Files</small></div>
+      </div>
+      <div class="case-bars" aria-label="Evidence files in recent cases">
+        {% for row in dashboard.case_rows[:7] %}<a href="{{ url_for('cases.detail', case_id=row.case.id) }}" class="{{ 'is-critical' if loop.first else '' }}" data-bar="{{ row.case.evidence_items|length }}" title="{{ row.case.case_number }} · {{ row.case.evidence_items|length }} evidence files"><span class="bar-track"><i data-count="{{ row.case.evidence_items|length }}"></i></span><small>{{ row.case.case_number[-4:] }}</small></a>{% else %}<p>No case activity recorded.</p>{% endfor %}
+      </div>
+      <footer class="chart-key"><span><i></i>Latest case</span><span><i></i>Earlier cases</span></footer>
+    </article>
+  </aside>
+
+  <section class="command-hero" aria-labelledby="command-title">
+    <div class="hero-brandline"><h1 id="command-title">MedForensics</h1><small>EVIDENCE · INTELLIGENCE · SAFER CARE</small></div>
+    <h2>Turning Medical Evidence into Safer Care.</h2>
+    <p>AI-powered forensic analysis for clearer answers,<br>fairer outcomes, and a safer healthcare system.</p>
+    {% if current_user.role in ('Administrator','Investigator') %}<a class="black-pill" href="{{ url_for('investigation.connected_start') }}">Start Investigation {{ icon('arrow') }}</a>{% else %}<a class="black-pill" href="{{ url_for('investigation.detected_incidents') }}">View Investigations {{ icon('arrow') }}</a>{% endif %}
+    <div class="hero-heart original-heart-scene" aria-hidden="true"></div>
+  </section>
+
+  <aside class="command-right">
+    <article class="glass-card ai-card">
+      <header><h2>AI Analysis</h2><span>•••</span></header>
+      <div class="ai-gain"><strong>{{ mfai_coverage|string + '%' if live.total else '—' }}</strong><span>Recent cases with<br>completed MFAI analysis</span></div>
+      <div class="ai-chart-row">
+        <div class="ring-chart"><svg viewBox="0 0 42 42" aria-label="{{ mfai_coverage }} percent analyzed"><circle class="ring-bg" cx="21" cy="21" r="15.9"/><circle class="ring-value" cx="21" cy="21" r="15.9" stroke-dasharray="{{ mfai_coverage }} {{ 100-mfai_coverage }}" stroke-dashoffset="25"/></svg><span><strong>{{ mfai_coverage|string + '%' if live.total else '—' }}</strong><small>Analysed</small></span></div>
+        <ul><li><i></i>{{ dashboard.metrics.important_findings }} High risk</li><li><i></i>{{ dashboard.metrics.active_findings }} Active</li><li><i></i>{{ dashboard.metrics.claims_awaiting_review }} Review</li><li><i></i>{{ dashboard.metrics.generated_reports }} Reports</li></ul>
+      </div>
+    </article>
+
+    <article class="glass-card status-card">
+      <header><h2>Investigation Status</h2><span>•••</span></header>
+      <div class="status-stats"><div><strong>{{ live.mfai }}</strong><small>AI Analysed</small></div><div><strong>{{ live.reviewed }}</strong><small>Human Review</small></div><div><strong>{{ dashboard.metrics.open_alerts }}</strong><small>Open Alerts</small></div><div><strong>{{ live.closed }}</strong><small>Closed</small></div></div>
+      <div class="status-progress"><i data-progress="{{ (100-completion) if live.total else 0 }}"></i></div>
+      <footer><span><strong>{{ (100-completion)|string + '%' if live.total else '—' }}</strong><small>In Progress</small></span><span><strong>{{ completion|string + '%' if live.total else '—' }}</strong><small>Completed</small></span></footer>
+    </article>
+  </aside>
+
+  <article class="glass-card risk-card">
+    <header><h2>Risk Assessment</h2><span>•••</span></header>
+    <div class="risk-content">
+      <div class="ring-chart risk-ring"><svg viewBox="0 0 42 42"><circle class="ring-bg" cx="21" cy="21" r="15.9"/><circle class="ring-value" cx="21" cy="21" r="15.9" stroke-dasharray="{{ ((live.high * 100 / total)|round|int) }} {{ 100-((live.high * 100 / total)|round|int) }}" stroke-dashoffset="25"/></svg><span><strong>{{ ('High' if live.high > live.medium else 'Medium' if live.medium else 'Low') if live.total else 'Unavailable' }}</strong><small>Recent Risk</small></span></div>
+      <ul><li><i></i><strong>{{ live.high }}</strong>High Risk</li><li><i></i><strong>{{ live.medium }}</strong>Medium Risk</li><li><i></i><strong>{{ live.low }}</strong>Low Risk</li></ul>
+    </div>
+  </article>
+
+  <section class="glass-card recent-case-strip">
+    <header><h2>Recent Cases</h2><a class="icon-link" href="{{ url_for('investigation.detected_incidents') }}">View All Cases {{ icon('arrow') }}</a></header>
+    <div class="recent-case-grid">
+      {% for row in dashboard.case_rows[:3] %}{% set destination=url_for('investigation.connected_workspace', investigation_id=row.investigation.id) if row.investigation else url_for('cases.detail',case_id=row.case.id) %}
+      <a class="case-photo-card" href="{{ destination }}">
+        <span class="case-top"><b>{{ row.case.case_number }}</b><i>{{ row.case.priority }}</i></span>
+        <strong>{{ row.case.title }}</strong><p>{{ row.case.incident_type }} · {{ row.case.hospital_name or 'Authorized source' }}</p>
+        <span class="case-bottom"><small>{{ row.case.updated_at.strftime('%b %d, %Y') if row.case.updated_at else 'Date unavailable' }}</small><small>{{ row.case.status }}</small><b>{{ icon('arrow') }}</b></span>
+      </a>{% else %}<p class="empty-state">No authorized recent cases are available.</p>{% endfor %}
+    </div>
+  </section>
+</section>
 {% endblock %}

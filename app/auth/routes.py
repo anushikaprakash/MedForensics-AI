@@ -3,7 +3,7 @@
 from datetime import timedelta
 from urllib.parse import urlsplit
 
-from flask import current_app, flash, redirect, render_template, request, session, url_for
+from flask import current_app, flash, jsonify, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_user, logout_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -12,7 +12,8 @@ from app.models import User, utc_now
 from app.security.audit import record_event, request_ip
 
 from . import auth
-from .forms import ChangePasswordForm, LoginForm, LogoutForm
+from .forms import ChangePasswordForm, LoginForm, LogoutForm, NotificationPreferencesForm, ProfileSettingsForm
+from .services import ProfileUpdateError, update_profile
 from .validators import validate_password
 
 
@@ -86,10 +87,55 @@ def logout():
     return redirect(url_for("auth.login"))
 
 
-@auth.get("/auth/account")
-@auth.get("/account")
+@auth.route("/auth/account", methods=["GET", "POST"])
+@auth.route("/account", methods=["GET", "POST"])
 def account():
-    return render_template("auth/account.html", logout_form=LogoutForm())
+    profile_form = ProfileSettingsForm(obj=current_user)
+    notification_form = NotificationPreferencesForm(data={
+        "notify_case_updates": current_user.notify_case_updates,
+        "notify_evidence_analysis": current_user.notify_evidence_analysis,
+        "notify_team_activity": current_user.notify_team_activity,
+        "notify_system_alerts": current_user.notify_system_alerts,
+    })
+    if profile_form.validate_on_submit():
+        try:
+            changed = update_profile(current_user, profile_form.display_name.data, profile_form.email.data)
+        except ProfileUpdateError as exc:
+            flash(str(exc), "error")
+        else:
+            record_event("Profile settings updated", "Account", details={"changed_fields": list(changed)})
+            flash("Profile settings saved.", "success")
+            return redirect(url_for("auth.account"))
+    return render_template(
+        "auth/account.html", logout_form=LogoutForm(), notification_form=notification_form,
+        profile_form=profile_form,
+    )
+
+
+@auth.post("/account/notification-preferences")
+def notification_preferences():
+    form = NotificationPreferencesForm()
+    if not form.validate_on_submit():
+        if request.accept_mimetypes.best == "application/json":
+            return jsonify({"ok": False, "errors": form.errors}), 400
+        flash("Notification preferences could not be saved. Refresh the page and try again.", "error")
+        return redirect(url_for("auth.account"))
+
+    values = {
+        "notify_case_updates": bool(form.notify_case_updates.data),
+        "notify_evidence_analysis": bool(form.notify_evidence_analysis.data),
+        "notify_team_activity": bool(form.notify_team_activity.data),
+        "notify_system_alerts": bool(form.notify_system_alerts.data),
+    }
+    for field, value in values.items():
+        setattr(current_user, field, value)
+    db.session.commit()
+    record_event("Notification preferences updated", "Account", details=values)
+
+    if request.accept_mimetypes.best == "application/json":
+        return jsonify({"ok": True, "preferences": values})
+    flash("Notification preferences saved.", "success")
+    return redirect(url_for("auth.account"))
 
 
 @auth.route("/auth/change-password", methods=["GET", "POST"])

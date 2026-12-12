@@ -1,6 +1,7 @@
 from flask import abort,current_app,flash,redirect,render_template,request,send_file,url_for
 from app.extensions import db
 from app.models import Case,ReportConfiguration,ReportGenerationRun
+from app.monitoring.models import IncidentCandidate
 from . import reports
 from .constants import DISCLAIMER,REPORT_TYPES
 from .services import ReportServiceError,create_configuration,delete_report,generate_report,run_dir,verify_pdf
@@ -14,7 +15,12 @@ def get(model,id,label):
 def list_reports(case_id):
  case=get(Case,case_id,"case");page=db.paginate(db.select(ReportGenerationRun).where(ReportGenerationRun.case_id==case.id).order_by(ReportGenerationRun.created_at.desc()),page=request.args.get("page",1,type=int),per_page=25,max_per_page=25,error_out=False)
  def page_url(number):return url_for("reports.list_reports",case_id=case.id,page=number)
- return render_template("reports/list.html",case=case,runs=[(r,is_stale(r)) for r in page.items],page=page,page_url=page_url,disclaimer=DISCLAIMER)
+ incident=db.session.scalar(db.select(IncidentCandidate).where(IncidentCandidate.case_id==case.id).order_by(IncidentCandidate.updated_at.desc(),IncidentCandidate.id.desc()))
+ rows=[]
+ for run in page.items:
+  pdf_path=run_dir(run)/(run.pdf_filename or "report.pdf")
+  rows.append({"run":run,"stale":is_stale(run),"size":pdf_path.stat().st_size if pdf_path.is_file() else None})
+ return render_template("reports/list.html",case=case,rows=rows,investigation=case.connected_investigation,incident=incident,action_form=ActionForm(),page=page,page_url=page_url,disclaimer=DISCLAIMER)
 @reports.route("/cases/<int:case_id>/reports/new",methods=["GET","POST"])
 def create(case_id):
  case=get(Case,case_id,"case");form=ReportForm(report_title=f"{case.title} - Forensic Investigation Report",report_type="Full Forensic Investigation Report",prepared_by=case.investigator_name or "Local Investigator",organization_name="MedForensics AI")
@@ -29,7 +35,10 @@ def create(case_id):
    else:flash(f"Report {run.run_reference} generated.","success");return redirect(url_for("reports.detail",run_id=run.id))
  return render_template("reports/create.html",case=case,form=form,disclaimer=DISCLAIMER,mfai_enabled=mfai_enabled)
 @reports.get("/reports/<int:run_id>")
-def detail(run_id):run=get(ReportGenerationRun,run_id,"report");return render_template("reports/detail.html",run=run,stale=is_stale(run),action_form=ActionForm(),disclaimer=DISCLAIMER)
+def detail(run_id):
+ run=get(ReportGenerationRun,run_id,"report");path=run_dir(run)/(run.pdf_filename or "report.pdf")
+ incident=db.session.scalar(db.select(IncidentCandidate).where(IncidentCandidate.case_id==run.case_id).order_by(IncidentCandidate.updated_at.desc(),IncidentCandidate.id.desc()))
+ return render_template("reports/detail.html",run=run,incident=incident,pdf_size=path.stat().st_size if path.is_file() else None,stale=is_stale(run),action_form=ActionForm(),disclaimer=DISCLAIMER)
 def artifact_path(run, kind):
  name=getattr(run,f"{kind}_filename")
  try:

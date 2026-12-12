@@ -1,0 +1,30 @@
+{
+  "viewport": {
+    "width": 1536,
+    "height": 960
+  },
+  "sections": 5,
+  "investigations": 2,
+  "fileSelection": "PASS",
+  "supportedOptions": "PASS",
+  "optionalNotes": "PASS",
+  "requiredValidation": "PASS",
+  "loadingState": "PASS",
+  "fieldOverlapCount": 0,
+  "minimumFieldChildGap": 8,
+  "fieldGap": 20,
+  "sectionSpacing": 24,
+  "typography": {
+    "pageHeading": 52,
+    "sectionHeading": 24,
+    "label": 16,
+    "helper": 14,
+    "button": 16
+  },
+  "equalInformationCards": true,
+  "horizontalOverflow": false,
+  "lowerActionsClearOfDock": true,
+  "consoleErrors": [],
+  "requestFailures": [],
+  "httpErrors": []
+}

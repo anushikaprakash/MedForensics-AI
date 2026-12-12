@@ -17,6 +17,7 @@ from app.models import ForensicToolArtifact, ForensicToolCustodyEvent, ForensicT
 from app.security.audit import record_event
 
 from .adapters.base import ToolExecutionError, ToolValidationError
+from .compatibility import compatibility
 from .constants import DISPLAY_NAMES
 from .registry import registry
 
@@ -67,6 +68,9 @@ def create_run(evidence, tool_id, user, operation=None) -> ForensicToolRun:
     adapter = registry().get(tool_id)
     availability = adapter.detect()
     source = evidence_path(evidence)
+    routing = compatibility(evidence, tool_id)
+    if not routing["compatible"]:
+        raise ToolValidationError(routing["reason"])
     adapter.validate_input(source)
     actual_hash = sha256_file(source)
     if actual_hash != evidence.sha256_hash:
@@ -80,6 +84,7 @@ def create_run(evidence, tool_id, user, operation=None) -> ForensicToolRun:
         invocation_type=availability.invocation_type, status="Prepared",
         operator_user_id=user.id, operator_snapshot=user.username, selected_operation=operation,
         input_sha256=actual_hash, input_integrity_status="Verified", workspace_reference=reference.lower(),
+        result_category="METADATA" if tool_id == "exiftool" else "FORENSIC_TOOL_RESULT",
     )
     db.session.add(run)
     db.session.flush()
@@ -118,7 +123,8 @@ def execute_cli(evidence, tool_id, user, options=None) -> ForensicToolRun:
         post_hash = sha256_file(source)
         if post_hash != run.input_sha256:
             raise ToolExecutionError("Original evidence changed during analysis.")
-        artifact = _write_artifact(run, result.stdout, f"{tool_id}-result.json", "Normalized Tool Result", f"{tool_id}-parser-v1")
+        artifact_type = "Raw Metadata" if tool_id == "exiftool" else "Normalized Tool Result"
+        artifact = _write_artifact(run, result.stdout, f"{tool_id}-result.json", artifact_type, f"{tool_id}-parser-v1")
         run.post_run_sha256 = post_hash
         run.input_integrity_status = "Verified"
         run.summary = result.summary[:2000]

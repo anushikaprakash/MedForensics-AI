@@ -1,10 +1,6 @@
-<section class="mf-metrics" aria-label="Investigation metrics">
-{% for label,value,symbol,tone,note in [
-('Active Cases',dashboard.metrics.active_cases,'folder','gold','Authorized active cases'),
-('Evidence Items',dashboard.metrics.evidence_items,'file','cyan',dashboard.metrics.verified_evidence|string + ' integrity verified'),
-('Potential Threats',dashboard.metrics.active_findings,'shield','green',dashboard.metrics.important_findings|string + ' high / critical findings'),
-('AI Analysis Accuracy','—','chip','blue','Not measured here')] %}
-<article class="mf-metric {{ tone }}"><div class="metric-icon">{{ icon(symbol) }}</div><div class="metric-copy"><span>{{ label }}</span><strong>{{ value }}</strong><small>{{ note }}</small></div></article>
-{% endfor %}
+<section class="mf-metrics final-summary" aria-label="Current operational summary">
+  <a class="mf-metric blue" href="{{ url_for('investigation.detected_incidents',state='active') }}"><div class="metric-icon">{{ icon('folder') }}</div><div class="metric-copy"><strong>{{ dashboard.metrics.active_cases }}</strong><span>Active Cases</span><small>Open, investigating, or pending review</small></div><i class="metric-arrow">{{ icon('arrow') }}</i></a>
+  <a class="mf-metric red" href="{{ url_for('investigation.detected_incidents',state='alerts') }}"><div class="metric-icon">{{ icon('alert') }}</div><div class="metric-copy"><strong>{{ dashboard.metrics.open_alerts }}</strong><span>Open Alerts</span><small>Persisted unresolved incidents and findings</small></div><i class="metric-arrow">{{ icon('arrow') }}</i></a>
+  <a class="mf-metric cyan" href="{{ url_for('investigation.connected_current',tab='evidence') }}"><div class="metric-icon">{{ icon('file') }}</div><div class="metric-copy"><strong>{{ dashboard.metrics.evidence_items }}</strong><span>Evidence Files</span><small>{{ dashboard.metrics.verified_evidence }} integrity verified</small></div><i class="metric-arrow">{{ icon('arrow') }}</i></a>
+  <a class="mf-metric {{ 'green' if dashboard.overall_health == 'Ready' else 'gold' }}" href="{{ url_for('investigation.system_health') }}"><div class="metric-icon">{{ icon('heart') }}</div><div class="metric-copy"><strong{% if dashboard.overall_health|length > 8 %} class="is-long"{% endif %}>{{ dashboard.overall_health }}</strong><span>System Health</span><small>Database, storage, model, connector, and tools</small></div><i class="metric-arrow">{{ icon('arrow') }}</i></a>
 </section>
-

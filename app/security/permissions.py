@@ -4,8 +4,8 @@ from flask import current_app, request
 
 from app.extensions import db
 from app.models import (
-    AIAnalysisRun, MFAIAnalysisRun, Case, CaseAssignment, Claim, DetectionRun, Evidence, InvestigationPackage,
-    ForensicFinding, ForensicToolArtifact, ForensicToolRun, NormalizedEvent, ReportGenerationRun, TimelineEntry,
+    AIAnalysisRun, MFAIAnalysisRun, Case, CaseAssignment, Claim, ConnectedInvestigation, DetectionRun, Evidence, InvestigationPackage,
+    ForensicAcquisition, ForensicFinding, ForensicToolArtifact, ForensicToolRun, NormalizedEvent, ReportGenerationRun, TimelineEntry,
     TimelineRun, VerificationRun,
 )
 
@@ -133,6 +133,12 @@ def resolve_case_id(endpoint: str | None, values: dict) -> int | None:
     if "mfai_run_id" in values:
         row = db.session.get(MFAIAnalysisRun, values["mfai_run_id"])
         return row.case_id if row else None
+    if "investigation_id" in values:
+        row = db.session.get(ConnectedInvestigation, values["investigation_id"])
+        return row.case_id if row else None
+    if "acquisition_id" in values:
+        row = db.session.get(ForensicAcquisition, values["acquisition_id"])
+        return row.case_id if row else None
     for key, (model, resolver) in mappings.items():
         if key in values:
             row = db.session.get(model, values[key])
@@ -205,6 +211,8 @@ def endpoint_allowed(user, endpoint: str, case_id: int | None) -> bool:
     }:
         return True
     if endpoint == "cases.create":
+        return user.role in {"Administrator", "Investigator"}
+    if endpoint == "investigation.connected_start":
         return user.role in {"Administrator", "Investigator"}
     if endpoint == "cases.list_cases" or endpoint in {"main.index", "auth.account", "auth.change_password"}:
         return True

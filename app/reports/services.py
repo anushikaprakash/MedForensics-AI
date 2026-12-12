@@ -30,6 +30,7 @@ def run_dir(run):
 def create_configuration(case,data):
  cfg=ReportConfiguration(case_id=case.id,**data);db.session.add(cfg);db.session.commit();return cfg
 def generate_report(case,configuration):
+ case_number=case.case_number
  context=build_context(case,configuration);selected=[k for k,_ in SECTIONS if getattr(configuration,f"include_{k}")]
  if not selected:raise ReportServiceError("Select at least one report section.")
  if configuration.include_ai_assistance and not context["ai"]:raise ReportServiceError("AI assistance was selected but no completed grounded AI analysis is available.")
@@ -42,21 +43,22 @@ def generate_report(case,configuration):
  try:
   temp.mkdir(parents=True,exist_ok=False);report=build_report(context,configuration,ref,run.report_version)
   html=render_html(report);html_path=temp/"report.html";html_path.write_text(html,encoding="utf-8")
-  pdf_path=temp/"report.pdf";render_pdf(report,pdf_path);pdf_hash=digest(pdf_path);html_hash=digest(html_path)
+  generation_time=datetime.now(timezone.utc);pdf_path=temp/"report.pdf";render_pdf(report,pdf_path,context=context,generated_at=generation_time.isoformat());pdf_hash=digest(pdf_path);html_hash=digest(html_path)
   report["report"]["source_snapshot_hash"]=snap;report["report"]["pdf_sha256_hash"]=pdf_hash;(temp/"report.json").write_text(dumps(report),encoding="utf-8")
-  run.completed_at=datetime.now(timezone.utc);(temp/"evidence_manifest.json").write_text(dumps(build_manifest(context,run,pdf_hash)),encoding="utf-8")
+  run.completed_at=generation_time;(temp/"evidence_manifest.json").write_text(dumps(build_manifest(context,run,pdf_hash)),encoding="utf-8")
   final.parent.mkdir(parents=True,exist_ok=True);temp.rename(final);promoted=True
   run.html_filename="report.html";run.pdf_filename="report.pdf";run.json_filename="report.json";run.manifest_filename="evidence_manifest.json";run.pdf_sha256_hash=pdf_hash;run.html_sha256_hash=html_hash;run.total_pages=max(1,len(re.findall(rb"/Type\s*/Page(?!s)",(final/"report.pdf").read_bytes())));run.evidence_count=len(context["evidence"]);run.event_count=len(context["events"]);run.timeline_entry_count=len(context["timeline"]);run.finding_count=len(context["findings"]);run.claim_count=len(context["claims"]);run.ai_section_count=(len(context["ai"]) if configuration.include_ai_assistance else 0)+(len(context["mfai"]) if configuration.include_mfai_assistance else 0);run.status="Completed With Warnings" if context["gaps"] else "Completed";run.warning_count=len(context["gaps"]);run.warning_summary="\n".join(context["gaps"]) or None
   for order,(key,title) in enumerate(SECTIONS,1):
    included=key in selected;section=ReportSectionRecord(report_run_id=run.id,section_key=key,section_title=title,section_order=order,status="Included" if included else "Skipped",record_count=len(context.get({"evidence_inventory":"evidence","chain_of_custody":"audit","event_summary":"events","timeline":"timeline","findings":"findings","claim_verification":"claims","investigator_notes":"notes","ai_assistance":"ai","mfai_assistance":"mfai","evidence_gaps":"gaps"}.get(key,"warnings"),[])) if included else 0);db.session.add(section)
   db.session.flush()
-  reference_groups=(("Evidence",context["evidence"],"number"),("Event",context["events"],"number"),("Timeline Entry",context["timeline"],"sequence"),("Finding",context["findings"],"number"),("Claim",context["claims"],"number"),("AI Analysis",context["ai"],"run"),("MFAI Analysis",context.get("mfai",[]),"run"),("Forensic Tool Run",context.get("tool_runs",[]),"reference"))
+  reference_groups=(("Evidence",context["evidence"],"number"),("Event",context["events"],"number"),("Timeline Entry",context["timeline"],"sequence"),("Finding",context["findings"],"number"),("Claim",context["claims"],"number"),("AI Analysis",context["ai"],"run"),("MFAI Analysis",context.get("mfai",[]),"run"),("MFAI Sequence Analysis",context.get("mfai_sequences",[]),"run"),("Forensic Tool Run",context.get("tool_runs",[]),"reference"),("Forensic Acquisition",context.get("acquisitions",[]),"reference"))
   for reference_type,records,label_key in reference_groups:
    for record in records:
     if record.get("id") is not None and record.get(label_key) is not None:
      db.session.add(ReportReferenceLink(report_run_id=run.id,reference_type=reference_type,reference_id=record["id"],reference_label=str(record[label_key]),relationship="Included Source"))
   db.session.commit();return run
  except Exception as error:
+  current_app.logger.exception("Report generation failed for case %s: %s",case_number,error)
   db.session.rollback();shutil.rmtree(temp,ignore_errors=True)
   if promoted:shutil.rmtree(final,ignore_errors=True)
   failed=db.session.get(ReportGenerationRun,run.id);failed.status="Failed";failed.error_count=1;failed.error_summary="Report generation could not be completed safely.";failed.completed_at=datetime.now(timezone.utc);db.session.commit();raise ReportServiceError("Report generation failed; previous reports were preserved.") from error

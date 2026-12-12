@@ -1,31 +1,47 @@
+{# MedForensics Soft: one rounded, softly filled monochrome SVG vocabulary. #}
 {% macro icon(name, class_name='') -%}
-<svg class="icon {{ class_name }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-{% if name == 'pulse' %}<path d="M1 12h5l3-8 3 17 3-13 3 4h5"/>
-{% elif name == 'lock' %}<rect x="5" y="10" width="14" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/>
-{% elif name == 'eye' %}<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
-{% elif name == 'database' %}<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>
-{% elif name == 'building' %}<path d="M4 22V2h12v20M16 9h5v13H2M8 6h1m3 0h1M8 10h1m3 0h1M8 14h1m3 0h1M9 22v-4h3"/>
-{% elif name == 'user' %}<circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3z"/>
-{% elif name == 'users' %}<circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5v2"/>
-{% elif name == 'present' %}<path d="M3 3h18v13H3zM12 16v5m-4 0h8m-6-15 5 3-5 3z"/>
-{% elif name == 'logout' %}<path d="M9 3H3v18h6m-1-9h13m-4-4 4 4-4 4"/>
-{% elif name == 'info' %}<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>
-{% elif name == 'home' %}<path d="m3 10 9-8 9 8M5 9v12h5v-7h4v7h5V9"/>
-{% elif name == 'folder' %}<path d="M3 6h7l2 3h9v12H3zM3 6V3h7l2 3h9v3"/>
-{% elif name == 'file' %}<path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8"/>
-{% elif name == 'chart' %}<path d="M3 21V10h3v11m4 0V3h3v18m4 0V7h3v14"/>
-{% elif name == 'sliders' %}<path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-6 0v6"/>
-{% elif name == 'chip' %}<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M10 10h4v4h-4zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>
-{% elif name == 'shield' %}<path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6z"/><path d="m8 12 3 3 5-6"/>
-{% elif name == 'heart' %}<path d="M12 21 3 12C-3 4 8-2 12 6c4-8 15-2 9 6z"/>
-{% elif name == 'search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-{% elif name == 'bell' %}<path d="M5 17h14l-2-4V8a5 5 0 0 0-10 0v5zM10 21h4"/>
-{% elif name == 'moon' %}<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z"/>
-{% elif name == 'chevron' %}<path d="m6 9 6 6 6-6"/>
-{% elif name == 'arrow' %}<path d="M3 12h17m-6-6 6 6-6 6"/>
-{% elif name == 'alert' %}<path d="m12 2 10 19H2zM12 8v6m0 3v1"/>
-{% elif name == 'settings' %}<circle cx="12" cy="12" r="4"/><path d="m9 2-1 3-3 1-3 4 2 2-1 4 3 3 4-1 2 4 3-2 1-3 4-2v-4l-3-1-1-4-4-1z"/>
-{% elif name == 'menu' %}<path d="M3 6h18M3 12h18M3 18h18"/>
-{% else %}<circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/>{% endif %}
+<svg class="icon icon-{{ name }} {{ class_name }}" data-icon="{{ name }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% if name == 'grid' %}<rect class="icon-soft" x="2.75" y="2.75" width="7.25" height="7.25" rx="2.2"/><rect class="icon-soft" x="14" y="2.75" width="7.25" height="7.25" rx="2.2"/><rect class="icon-soft" x="2.75" y="14" width="7.25" height="7.25" rx="2.2"/><rect class="icon-soft" x="14" y="14" width="7.25" height="7.25" rx="2.2"/>
+{% elif name == 'calendar' %}<rect class="icon-soft" x="2.75" y="4.75" width="18.5" height="16.5" rx="4"/><path d="M7.25 2.75v4.5m9.5-4.5v4.5M3 9.5h18"/><path class="icon-dot" d="M7 13h.01M12 13h.01M17 13h.01M7 17h.01M12 17h.01"/>
+{% elif name == 'pulse' %}<path class="icon-soft" d="M4.2 4.5h15.6a2.7 2.7 0 0 1 2.7 2.7v9.6a2.7 2.7 0 0 1-2.7 2.7H4.2a2.7 2.7 0 0 1-2.7-2.7V7.2a2.7 2.7 0 0 1 2.7-2.7Z"/><path d="M2 12h5l2-4 3 8 2.5-6 2 2H22"/>
+{% elif name == 'lock' %}<rect class="icon-soft" x="4" y="9.5" width="16" height="12" rx="4"/><path d="M7.5 9.5V7a4.5 4.5 0 0 1 9 0v2.5M12 14v3"/><circle class="icon-solid" cx="12" cy="13.6" r="1"/>
+{% elif name == 'eye' %}<path class="icon-soft" d="M2 12s3.8-6.3 10-6.3S22 12 22 12s-3.8 6.3-10 6.3S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1"/><circle class="icon-solid" cx="12" cy="12" r="1.1"/>
+{% elif name == 'database' %}<ellipse class="icon-soft" cx="12" cy="5.25" rx="8.5" ry="3.25"/><path class="icon-soft" d="M3.5 5.25v6.5C3.5 13.55 7.3 15 12 15s8.5-1.45 8.5-3.25v-6.5M3.5 11.75v6.5c0 1.8 3.8 3.25 8.5 3.25s8.5-1.45 8.5-3.25v-6.5"/>
+{% elif name == 'building' %}<path class="icon-soft" d="M4 21.25V4.5A2.5 2.5 0 0 1 6.5 2h8A2.5 2.5 0 0 1 17 4.5v16.75M17 9h2.5a2 2 0 0 1 2 2v10.25M2 21.25h20"/><path d="M8 6h1m3 0h1M8 10h1m3 0h1M8 14h1m3 0h1m-4 7.25v-3.5h4v3.5"/>
+{% elif name == 'user' %}<circle class="icon-soft" cx="12" cy="7.4" r="4.15"/><path class="icon-soft" d="M4.4 21v-2.1a7.6 7.6 0 0 1 15.2 0V21Z"/>
+{% elif name == 'users' %}<circle class="icon-soft" cx="9" cy="7.5" r="3.5"/><path class="icon-soft" d="M2.75 20.75v-2.2a6.25 6.25 0 0 1 12.5 0v2.2Z"/><path d="M16.5 4.6a3.3 3.3 0 0 1 0 6.2m1.2 3a5.1 5.1 0 0 1 3.55 4.85v2.1"/>
+{% elif name == 'present' %}<rect class="icon-soft" x="2.5" y="3" width="19" height="13" rx="3"/><path d="M12 16v5m-4 0h8m-6-14.5 5 3-5 3Z"/>
+{% elif name == 'logout' %}<path class="icon-soft" d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M8 12h13m-4.5-4.5L21 12l-4.5 4.5"/>
+{% elif name == 'info' %}<circle class="icon-soft" cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.2"/>
+{% elif name == 'home' %}<path class="icon-soft" d="m2.5 10 9.5-8 9.5 8v10.75h-6.25V14h-6.5v6.75H2.5Z"/>
+{% elif name == 'folder' %}<path class="icon-soft" d="M2.5 6.75A2.75 2.75 0 0 1 5.25 4h4l2.3 2.5h7.2a2.75 2.75 0 0 1 2.75 2.75v8A2.75 2.75 0 0 1 18.75 20H5.25a2.75 2.75 0 0 1-2.75-2.75Z"/><path d="M2.8 9h18.4"/>
+{% elif name == 'file' %}<path class="icon-soft" d="M5 2.5h9l5 5V21.5H5Z"/><path d="M14 2.5v5h5M8.5 12h7M8.5 16h7"/>
+{% elif name == 'chart' %}<rect class="icon-soft" x="3" y="12" width="4" height="9" rx="2"/><rect class="icon-soft" x="10" y="5" width="4" height="16" rx="2"/><rect class="icon-soft" x="17" y="8.5" width="4" height="12.5" rx="2"/>
+{% elif name == 'sliders' %}<rect class="icon-soft" x="2.5" y="3" width="19" height="18" rx="5"/><path d="M6 8h12M6 16h12M9 5v6m6 2v6"/><circle class="icon-solid" cx="9" cy="8" r="1.5"/><circle class="icon-solid" cx="15" cy="16" r="1.5"/>
+{% elif name == 'chip' %}<rect class="icon-soft" x="5" y="5" width="14" height="14" rx="4"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>
+{% elif name == 'shield' %}<path class="icon-soft" d="m12 2.25 8.5 3.8v5.8c0 5.1-3.45 8.35-8.5 10.15-5.05-1.8-8.5-5.05-8.5-10.15v-5.8Z"/><path d="m8.25 12 2.45 2.45 5.2-5.2"/>
+{% elif name == 'heart' %}<path class="icon-soft" d="M12 21 3.75 13.2C-1.1 8.15 2.25 2.9 6.8 3.35 9.2 3.6 10.65 5 12 7c1.35-2 2.8-3.4 5.2-3.65 4.55-.45 7.9 4.8 3.05 9.85Z"/><path d="M7 12h2.3l1.3-2.5 2.1 5 1.3-2.5h3"/>
+{% elif name == 'search' %}<circle class="icon-soft" cx="10.5" cy="10.5" r="7.5"/><path d="m16.1 16.1 5.15 5.15"/>
+{% elif name == 'bell' %}<path class="icon-soft" d="M4.5 17.5h15l-1.8-3.2V9.2a5.7 5.7 0 0 0-11.4 0v5.1Z"/><path d="M9.5 20a2.8 2.8 0 0 0 5 0"/>
+{% elif name == 'moon' %}<path class="icon-soft" d="M20.5 15A9.25 9.25 0 0 1 9 3.1 9.25 9.25 0 1 0 20.5 15Z"/>
+{% elif name == 'sun' %}<circle class="icon-soft" cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-2.9-7.1-1.4 1.4M6.3 17.7l-1.4 1.4m0-14.2 1.4 1.4m11.4 11.4 1.4 1.4"/>
+{% elif name == 'chevron' %}<path d="m7 9.5 5 5 5-5"/>
+{% elif name == 'back' %}<path d="m14.5 6-6 6 6 6"/>
+{% elif name == 'forward' %}<path d="m9.5 6 6 6-6 6"/>
+{% elif name == 'arrow' %}<path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/>
+{% elif name == 'alert' %}<path class="icon-soft" d="M10.15 3.45 2 18a2 2 0 0 0 1.75 3h16.5A2 2 0 0 0 22 18L13.85 3.45a2.12 2.12 0 0 0-3.7 0Z"/><path d="M12 8.5v5m0 3.5v.2"/>
+{% elif name == 'settings' %}<path class="icon-soft" d="M9.6 2.8h4.8l.8 2.45 2.3 1.35 2.55-.5 2.4 4.15-1.75 1.9v2.7l1.75 1.9-2.4 4.15-2.55-.5-2.3 1.35-.8 2.45H9.6l-.8-2.45-2.3-1.35-2.55.5-2.4-4.15 1.75-1.9v-2.7l-1.75-1.9 2.4-4.15 2.55.5 2.3-1.35Z" transform="scale(.86) translate(1.95 1.95)"/><circle cx="12" cy="12" r="3.25"/>
+{% elif name == 'menu' %}<rect class="icon-soft" x="2.5" y="3" width="19" height="18" rx="5"/><path d="M7 8h10M7 12h10M7 16h7"/>
+{% elif name == 'download' %}<path class="icon-soft" d="M3 15.5v3A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5v-3"/><path d="M12 3v12m-5-5 5 5 5-5"/>
+{% elif name == 'upload' %}<path class="icon-soft" d="M3 15.5v3A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5v-3"/><path d="M12 15V3m-5 5 5-5 5 5"/>
+{% elif name == 'refresh' %}<path class="icon-soft" d="M20.5 7.5v5h-5M3.5 16.5v-5h5"/><path d="M6.6 7A7.5 7.5 0 0 1 20 11.7M17.4 17A7.5 7.5 0 0 1 4 12.3"/>
+{% elif name == 'link' %}<path class="icon-soft" d="M9.7 14.3a4.5 4.5 0 0 0 6.35.05l3-3a4.5 4.5 0 1 0-6.35-6.35l-1.2 1.2M14.3 9.7a4.5 4.5 0 0 0-6.35-.05l-3 3A4.5 4.5 0 1 0 11.3 19l1.2-1.2"/>
+{% elif name == 'clock' %}<circle class="icon-soft" cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.75 2.25"/>
+{% elif name == 'share' %}<circle class="icon-soft" cx="18" cy="5" r="3"/><circle class="icon-soft" cx="6" cy="12" r="3"/><circle class="icon-soft" cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.2m-6.6 6.8 6.6 4.2"/>
+{% elif name == 'tools' %}<path class="icon-soft" d="M14.4 5.7 18.1 2l3.9 3.9-3.7 3.7-2.5-.4-6.6 6.6.4 2.5L5.9 22 2 18.1l3.7-3.7 2.5.4 6.6-6.6Z"/><path d="M4 4l16 16M3 2l5 1 1 4-2 2-4-1Z"/>
+{% elif name == 'drive' %}<rect class="icon-soft" x="2" y="6" width="20" height="12" rx="4"/><path d="M6 14h.01M10 14h8M5 6l2-3h10l2 3"/>
+{% elif name == 'brain' %}<path class="icon-soft" d="M9.3 3.7A3.4 3.4 0 0 0 4.2 6a3.5 3.5 0 0 0-.9 5.7 3.5 3.5 0 0 0 1 5.6 3.4 3.4 0 0 0 5 2.8Zm5.4 0A3.4 3.4 0 0 1 19.8 6a3.5 3.5 0 0 1 .9 5.7 3.5 3.5 0 0 1-1 5.6 3.4 3.4 0 0 1-5 2.8Z"/><path d="M9.3 7.5H7m2.3 4.5H6.5m2.8 4.5H7m7.7-9h2.3M14.7 12h2.8m-2.8 4.5H17M12 4v16"/>
+{% elif name == 'network' %}<circle class="icon-soft" cx="5" cy="12" r="2.5"/><circle class="icon-soft" cx="19" cy="5" r="2.5"/><circle class="icon-soft" cx="19" cy="19" r="2.5"/><circle class="icon-soft" cx="12" cy="12" r="2.5"/><path d="M7.5 12h2m4.1-1.6 3.2-3.6m-3.2 6.8 3.2 3.6"/>
+{% else %}<circle class="icon-soft" cx="12" cy="12" r="9.5"/><path d="m8 12 2.7 2.7 5.5-5.5"/>{% endif %}
 </svg>
 {%- endmacro %}

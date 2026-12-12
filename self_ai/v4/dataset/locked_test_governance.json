@@ -1,0 +1,10 @@
+{
+  "access_count": 1,
+  "evaluation_count": 1,
+  "model_hash": "bca234607fefcd643f87e6e40500d59bf3892405a3608df2c91f0306afc844ce",
+  "partition": "LOCKED_TEST_V4",
+  "post_test_tuning": "NONE",
+  "report_sha256": "102e7b5ed03bf56bab5f8257f6ca89b6d1b9e9ebac43b481edc6d62aac46008b",
+  "status": "CONSUMED ONCE",
+  "used_for_selection": false
+}

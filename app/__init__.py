@@ -31,6 +31,9 @@ def create_app(test_config: dict | None = None) -> Flask:
         if app.config.get("TESTING") and "FORENSIC_WORKSPACE_ROOT" not in test_config:
             app.config["FORENSIC_WORKSPACE_ROOT"] = str(Path(app.config["UPLOAD_FOLDER"]).parent / "forensic-workspaces")
 
+    from .local_connector_config import configure_local_connector
+    configure_local_connector(app.config, Path(__file__).resolve().parents[1])
+
     # The simulator is owned exclusively by create_meridian_app().  Ignore stale
     # deployment flags here so MedForensics cannot render links to an unregistered
     # Digital Twin blueprint.
@@ -178,6 +181,10 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.errorhandler(500)
     def internal_server_error(_error):
+        app.logger.error(
+            "Unhandled request failure",
+            exc_info=getattr(_error, "original_exception", None) or _error,
+        )
         return render_template("500.html"), 500
 
     @app.errorhandler(413)

@@ -154,13 +154,26 @@ def import_package_to_case(validated, case, actor):
                 association.evidence_id = duplicate_evidence.id
                 association.status = "SKIPPED"
                 continue
-            mime_types = {"JSON": "application/json", "CSV": "text/csv", "LOG": "text/plain"}
+            mime_types = {
+                "JSON": "application/json", "CSV": "text/csv", "LOG": "text/plain",
+                "TXT": "text/plain", "PCAP": "application/vnd.tcpdump.pcap",
+                "PNG": "image/png", "ZIP": "application/zip",
+            }
             upload = FileStorage(stream=BytesIO(content), filename=descriptor["filename"],
                                  content_type=mime_types[descriptor["format"]])
             metadata = validate_upload(upload, 10 * 1024 * 1024)
+            evidence_types = {
+                "PCAP": "Network Capture Evidence",
+                "PNG": "Metadata-Bearing Evidence",
+                "ZIP": "Disk / Logical Forensic Image",
+                "JSON": "Structured Log / Audit Evidence",
+                "CSV": "Structured Log / Audit Evidence",
+                "LOG": "Structured Log / Audit Evidence",
+                "TXT": "General File Evidence",
+            }
             item = store_evidence_file(
                 case.id, upload, metadata,
-                {"evidence_type": "Other", "source_system": "Meridian Care Hospital Digital Twin",
+                {"evidence_type": evidence_types[descriptor["format"]], "source_system": "Meridian Care Hospital Digital Twin",
                  "description": f"Synthetic {descriptor['source_category'].replace('_', ' ')} evidence imported from a verified portable package.",
                  "uploaded_by": actor.display_name,
                  "notes": f"Meridian package {manifest['package_id']}; run {manifest['source_run_reference']}; artifact {artifact_id}; source category {descriptor['source_category']}; synthetic=true."},

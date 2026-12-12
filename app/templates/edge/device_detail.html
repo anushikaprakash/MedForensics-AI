@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ device.edge_reference }} · MedForensics AI{% endblock %}
+{% block title %}{{ device.edge_reference }} · MedForensics{% endblock %}
 {% block content %}
 <header class="page-header page-header-actions"><div><p class="eyebrow">Synthetic Edge Device Connection Status</p><h1>{{ device.display_name }}</h1><p>{{ device.edge_reference }} · {{ status }}</p></div><a class="button button-secondary" href="{{ url_for('edge.devices') }}">Back to devices</a></header>
 <div class="flash flash-error"><strong>{{ device.validation_status }}</strong> — This source is for synthetic cybersecurity telemetry only and does not represent clinical availability.</div>

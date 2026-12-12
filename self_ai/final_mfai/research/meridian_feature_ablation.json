@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "anomaly_macro_recall": 0.8534044274897407,
+      "feature_count": 39,
+      "feature_group": "all_39",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 0.8857142857142857
+    },
+    {
+      "anomaly_macro_recall": 0.931773142758057,
+      "feature_count": 38,
+      "feature_group": "without_same_session",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 0.8428571428571429
+    },
+    {
+      "anomaly_macro_recall": 0.8555896851544503,
+      "feature_count": 35,
+      "feature_group": "without_event_density",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 0.7571428571428571
+    },
+    {
+      "anomaly_macro_recall": 0.886071407928526,
+      "feature_count": 37,
+      "feature_group": "without_authentication_indicators",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 1.0
+    },
+    {
+      "anomaly_macro_recall": 0.9411991049237453,
+      "feature_count": 38,
+      "feature_group": "without_source_context",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 0.9857142857142858
+    },
+    {
+      "anomaly_macro_recall": 0.9251727810944042,
+      "feature_count": 36,
+      "feature_group": "without_host_activity",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 1.0
+    },
+    {
+      "anomaly_macro_recall": 0.9293921903771046,
+      "feature_count": 36,
+      "feature_group": "without_identity_activity",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 1.0
+    },
+    {
+      "anomaly_macro_recall": 0.9311550942554931,
+      "feature_count": 37,
+      "feature_group": "without_ip_activity",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 1.0
+    },
+    {
+      "anomaly_macro_recall": 0.9748189617445729,
+      "feature_count": 38,
+      "feature_group": "without_time_delta",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 0.9857142857142858
+    },
+    {
+      "anomaly_macro_recall": 0.7504516667079525,
+      "feature_count": 34,
+      "feature_group": "without_healthcare_categories",
+      "juice_normal_recall": 1.0,
+      "lanl_normal_recall": 1.0,
+      "meridian_normal_recall": 1.0
+    }
+  ],
+  "status": "DEVELOPMENT VALIDATION ONLY"
+}

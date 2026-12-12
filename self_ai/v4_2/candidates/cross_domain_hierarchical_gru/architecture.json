@@ -1,0 +1,14 @@
+{
+  "correlation": "separate relational-evidence Extra-Trees gate plus GRU correlation subtype",
+  "family": "hierarchical GRU",
+  "governed_outputs": 7,
+  "hidden_size": 12,
+  "input_features": 39,
+  "membership": "GRU token membership head",
+  "model_name": "MFAI-Core V4.2 Cross-Domain Sequence Intelligence",
+  "model_version": "4.2.0-research",
+  "parameter_count": 12386,
+  "pretrained": false,
+  "stage_1": "domain-balanced Extra-Trees NORMAL versus SUSPICIOUS gate",
+  "stage_2": "GRU pooled six-class conditional anomaly head"
+}

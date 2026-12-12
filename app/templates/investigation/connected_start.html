@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Start Investigation | MedForensics{% endblock %}
+{% block content %}
+<header class="mono-page-hero start-page-hero">
+  <p>INVESTIGATION WORKFLOW</p>
+  <h1>Start Investigation</h1>
+  <p class="page-description">Identify the authorized application and create its investigation workspace.<br>MedForensics preserves and analyzes evidence through the normal investigation workflow.</p>
+</header>
+
+<form method="post" class="start-investigation-layout">
+  {{ form.hidden_tag() }}
+  <section class="glass-card investigation-setup">
+    <header><h2>Investigation Setup</h2><span>•••</span></header>
+    <label><span>INVESTIGATION TITLE</span>{{ form.investigation_title(class='mono-input', placeholder='Authentication Incident Investigation') }}{% if form.investigation_title.errors %}<ul class="field-errors" role="alert">{% for error in form.investigation_title.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}</label>
+    <label><span>APPLICATION NAME</span>{{ form.application_name(class='mono-input', placeholder='Authorized test application') }}{% if form.application_name.errors %}<ul class="field-errors" role="alert">{% for error in form.application_name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}</label>
+    <label><span>APPLICATION URL</span>{{ form.application_url(class='mono-input', placeholder='http://127.0.0.1:3000') }}{% if form.application_url.errors %}<ul class="field-errors" role="alert">{% for error in form.application_url.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}</label>
+    <div class="authorization-box">
+      <strong>Authorization required</strong>
+      <p>MedForensics does not exploit targets. Continue only with an application you are authorized to investigate.</p>
+      <a class="sr-only focusable" href="{{ url_for('cases.create') }}">Create Manual Case</a>
+      <label class="authorization-confirm">{{ form.authorization_confirmed() }}<span>{{ form.authorization_confirmed.label.text }}</span></label>
+    </div>
+    <div class="start-form-actions"><a class="button pale-button" href="{{ url_for('main.index') }}">Cancel</a>{{ form.submit(class='button black-pill') }}</div>
+  </section>
+
+  <aside class="start-status-column">
+    <section class="glass-card connector-live-card">
+      <header><h2>Evidence Collection</h2><span>•••</span></header>
+      <p>Evidence is preserved inside the investigation before analysis. External targets require investigator-supplied artifacts.</p>
+      <div class="connector-table" aria-label="Evidence workflow">
+        <div><span>Authorization</span><strong>REQUIRED</strong></div>
+        <div><span>Evidence</span><strong>PRESERVED</strong></div>
+        <div><span>Integrity</span><strong>SHA-256 VERIFIED</strong></div>
+        <div><span>Analysis</span><strong>CASE SCOPED</strong></div>
+      </div>
+    </section>
+    <section class="glass-card connection-type-card">
+      <header><h2>Connection Type</h2><span>•••</span></header>
+      <strong class="capability-heading">Connection capability</strong>
+      <p class="capability-message">Choose connected evidence for the authorized local demonstration source, or evidence upload for another target.</p>
+      {{ form.connection_type(class='mono-input') }}
+      <span class="connection-capability"><span class="capability-badge">Authorization required</span></span>
+    </section>
+  </aside>
+</form>
+{% endblock %}

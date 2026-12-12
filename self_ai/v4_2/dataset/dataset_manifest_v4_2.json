@@ -1,0 +1,87 @@
+{
+  "development": {
+    "hard_normals": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 0,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 0,
+        "NORMAL": 388,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "domains": {
+        "JUICE": 36,
+        "LANL": 92,
+        "MERIDIAN": 260
+      },
+      "events": 4390,
+      "sequences": 388
+    },
+    "train": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 269,
+        "FILE_RANSOMWARE_ACTIVITY": 260,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+        "NETWORK_ANOMALY": 287,
+        "NORMAL": 776,
+        "SUSPICIOUS_EHR_ACCESS": 260,
+        "SYSTEM_AVAILABILITY_INCIDENT": 260
+      },
+      "domains": {
+        "JUICE": 108,
+        "LANL": 184,
+        "MERIDIAN": 2080
+      },
+      "events": 21231,
+      "sequences": 2372
+    },
+    "validation": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 73,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 79,
+        "NORMAL": 172,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "domains": {
+        "JUICE": 24,
+        "LANL": 90,
+        "MERIDIAN": 490
+      },
+      "events": 6850,
+      "sequences": 604
+    }
+  },
+  "fresh_final_specs": {
+    "JUICE_V42_FINAL": "new post-development live sessions 061-084 captured only after freeze",
+    "LANL_V42_FINAL": "LANL day03 actor+host hash buckets 20-40; disjoint from V4.1 final buckets 80-100",
+    "MERIDIAN_V42_FINAL": "post-freeze seed 4202611 feature-level scenario generation; new scenario and entity identifiers"
+  },
+  "hard_normal_profiles": [
+    "failed login then success",
+    "rapid EHR access",
+    "multiple record views",
+    "authorized device configuration",
+    "normal service restart",
+    "high-volume file access",
+    "authentication burst",
+    "many-host behavior",
+    "service-account activity",
+    "rapid browsing",
+    "many API calls",
+    "basket updates",
+    "search burst",
+    "session renewal",
+    "normal repeated requests"
+  ],
+  "historical_holdouts_excluded": [
+    "V4 LOCKED_TEST",
+    "V4.1 Meridian locked",
+    "V4.1 LANL final",
+    "V4.1 Juice final"
+  ],
+  "version": "4.2.0-research"
+}

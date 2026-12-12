@@ -7,7 +7,7 @@ from flask_login import current_user
 
 from app.cases.services import create_case, normalized_optional
 from app.extensions import db
-from app.models import (EVIDENCE_TYPES, INTEGRITY_STATUSES, Case, CaseAssignment, Evidence, ForensicFinding, FindingEventLink, DetectionRun,
+from app.models import (EVIDENCE_TYPES, INTEGRITY_STATUSES, Case, CaseAssignment, Evidence, ForensicAcquisition, ForensicFinding, FindingEventLink, DetectionRun, ForensicToolRun,
                         MeridianPackageImport, NormalizedEvent, ParsingRun)
 from app.security.permissions import can_write_case, case_scope_statement
 
@@ -55,6 +55,10 @@ def evidence_metadata(form) -> dict:
         "description": normalized_optional(form.description.data),
         "uploaded_by": normalized_optional(form.uploaded_by.data),
         "notes": normalized_optional(form.notes.data),
+        "collection_method": normalized_optional(form.collection_method.data),
+        "collected_at": form.collected_at.data,
+        "acquisition_information": normalized_optional(form.acquisition_information.data),
+        "provenance": normalized_optional(form.provenance.data),
     }
 
 
@@ -156,6 +160,7 @@ def current_maximum_size() -> int:
 
 @evidence.get("/evidence/<int:evidence_id>")
 def detail(evidence_id: int):
+    from app.monitoring.models import IncidentCandidate
     item = get_evidence_or_404(evidence_id)
     add_audit_log(item, "Viewed", item.uploaded_by, f"Viewed {item.evidence_number} metadata.")
     db.session.commit()
@@ -165,6 +170,13 @@ def detail(evidence_id: int):
         .join(DetectionRun, ForensicFinding.detection_run_id == DetectionRun.id).where(
             NormalizedEvent.evidence_id == item.id, ForensicFinding.case_id == item.case_id,
             DetectionRun.is_current.is_(True)).distinct().order_by(ForensicFinding.id.desc()).limit(25)).all()
+    from app.forensic_tools.intelligence import evidence_guidance, metadata_view
+    metadata_run = db.session.scalar(db.select(ForensicToolRun).where(
+        ForensicToolRun.evidence_id == item.id, ForensicToolRun.tool_id == "exiftool",
+        ForensicToolRun.status.in_(("Completed", "Completed With Warnings")),
+    ).order_by(ForensicToolRun.completed_at.desc(), ForensicToolRun.id.desc()).limit(1))
+    acquisition = db.session.scalar(db.select(ForensicAcquisition).where(ForensicAcquisition.evidence_id == item.id))
+    incident = db.session.scalar(db.select(IncidentCandidate).where(IncidentCandidate.case_id == item.case_id).order_by(IncidentCandidate.updated_at.desc(), IncidentCandidate.id.desc()))
     return render_template(
         "evidence/detail.html",
         evidence=item,
@@ -174,6 +186,11 @@ def detail(evidence_id: int):
         event_count=event_count,
         latest_run=latest_run,
         related_findings=related_findings,
+        forensic_guidance=evidence_guidance(item),
+        metadata=metadata_view(metadata_run) if metadata_run else None,
+        metadata_run=metadata_run,
+        acquisition=acquisition,
+        incident=incident,
     )
 
 
@@ -224,8 +241,11 @@ def edit(evidence_id: int):
     item = get_evidence_or_404(evidence_id)
     form = EvidenceMetadataForm(obj=item)
     if form.validate_on_submit():
+        import json
+        from app.forensic_tools.compatibility import compatible_tool_ids
         for field, value in evidence_metadata(form).items():
             setattr(item, field, value)
+        item.compatible_tools_json = json.dumps(compatible_tool_ids(item))
         add_audit_log(
             item,
             "Metadata Updated",

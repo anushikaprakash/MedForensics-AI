@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Research & Evaluation - MedForensics AI{% endblock %}
+{% block title %}Research & Evaluation - MedForensics{% endblock %}
 {% block content %}
 <section class="page-header"><div><span class="eyebrow">Phase 13 controlled laboratory</span><h1>Research &amp; Evaluation</h1><p>Measured results from deterministic synthetic evidence. No real-world or clinical validation is implied.</p></div>{% if current_user.role == 'Administrator' %}<a class="button button-primary" href="{{ url_for('research.new_experiment') }}">New experiment</a>{% endif %}</section>
 <section class="stat-grid" aria-label="Research summary">

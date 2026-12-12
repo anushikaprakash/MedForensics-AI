@@ -159,8 +159,8 @@ def test_provided_synthetic_sample_files_upload_to_temporary_storage(app, client
 
 def test_unsupported_extension_and_mime_are_rejected(app, client):
     case_id = create_test_case(app)
-    response = upload_evidence(client, case_id, filename="malware.exe", content=b"MZsynthetic", mime="application/x-msdownload")
-    assert b"Only CSV, JSON, TXT, and LOG files are allowed." in response.data
+    response = upload_evidence(client, case_id, filename="unsafe.bat", content=b"synthetic", mime="application/octet-stream")
+    assert b"not in the approved forensic intake allowlist" in response.data
     response = upload_evidence(client, case_id, filename="fake.csv", content=b"synthetic", mime="image/png")
     assert b"not valid for .csv evidence" in response.data
     with app.app_context():

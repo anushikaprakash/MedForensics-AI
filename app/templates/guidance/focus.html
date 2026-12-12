@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Focus Mode | MedForensics{% endblock %}
+{% block content %}
+<header class="page-header focus-header">
+  <div><p class="eyebrow">Professor demonstration · authorized synthetic evidence only</p><h1>MedForensics</h1><p>One connected healthcare investigation workflow, from authorization and evidence preservation to human review and a verified final report.</p></div>
+  {% if not presentation_mode %}<form method="post" action="{{ url_for('investigation.presentation_mode') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="mode" value="on"><input type="hidden" name="next" value="{{ url_for('guidance.focus') }}"><button class="button button-primary" type="submit">Enter Focus Mode</button></form>{% endif %}
+</header>
+<section class="focus-status" aria-label="Demonstration status">
+  <span class="focus-chip {{ 'is-ready' if model.available else 'is-unavailable' }}">MFAI-Core v3 · {{ model.status|upper }}</span>
+  <span class="focus-chip {{ 'is-ready' if meridian_status == 'AVAILABLE' else 'is-unavailable' }}">Meridian · {{ meridian_status }}</span>
+  <span class="focus-chip {{ 'is-ready' if connected and connected.connection_status == 'CONNECTED' else 'is-unavailable' }}">Meridian connection · {{ connected.connection_status|replace('_',' ') if connected else 'NOT STARTED' }}</span>
+</section>
+<section class="focus-capabilities" aria-label="Demonstration capabilities">
+  <article><div class="focus-card-icon">01</div><p class="eyebrow">Authorization boundary</p><h2>Start Investigation</h2><p>Record the target application, connection method, investigation title, and explicit authorization confirmation.</p><a class="button button-primary" href="{{ url_for('investigation.connected_start') }}">Start Investigation</a></article>
+  <article><div class="focus-card-icon">02</div><p class="eyebrow">Single workspace</p><h2>Current Investigation</h2><p>See real connection, evidence, integrity, timeline, findings, human review, and report status.</p>{% if connected %}<a class="button button-primary" href="{{ url_for('investigation.connected_workspace',investigation_id=connected.id,tab='overview') }}">Open Current Investigation</a>{% else %}<a class="button button-secondary" href="{{ url_for('investigation.connected_start') }}">No Investigation Yet</a>{% endif %}</article>
+  <article><div class="focus-card-icon">03</div><p class="eyebrow">Frozen local classifier</p><h2>AI Analysis</h2><p>Keep deterministic findings separate from genuine MFAI-Core v3 predictions, features, scores, explanations, and review.</p>{% if connected %}<a class="button button-primary" href="{{ url_for('investigation.connected_workspace',investigation_id=connected.id,tab='ai') }}">Open AI Analysis</a>{% endif %}</article>
+  <article><div class="focus-card-icon">04</div><p class="eyebrow">Six specialist integrations</p><h2>Forensic Analysis</h2><p>Route only compatible preserved evidence to Autopsy, Volatility, TShark, Wireshark, YARA, and ExifTool.</p>{% if connected %}<a class="button button-primary" href="{{ url_for('investigation.connected_workspace',investigation_id=connected.id,tab='forensics') }}">Open Forensic Analysis</a>{% endif %}</article>
+  <article><div class="focus-card-icon">05</div><p class="eyebrow">Hashed deliverable</p><h2>Final Report</h2><p>Generate one complete report from persisted records after human review, then verify its SHA-256.</p>{% if connected %}<a class="button button-primary" href="{{ url_for('investigation.connected_workspace',investigation_id=connected.id,tab='report') }}">Open Final Report</a>{% endif %}</article>
+</section>
+<section class="focus-truth"><strong>Truthful demonstration boundary:</strong> MFAI is a frozen local model that prioritizes investigator review. Deterministic rules and specialist forensic tools remain separate evidence sources; no AI prediction is presented as proof.</section>
+{% endblock %}

@@ -11,8 +11,8 @@ FINAL_TOOL_STATUSES = (
 )
 
 EVIDENCE_COMPATIBILITY = {
-    "autopsy": {".img", ".dd", ".raw", ".e01", ".001", ".vhd", ".vhdx", ".vmdk", ".zip", ".txt", ".log", ".csv", ".json"},
-    "volatility3": {".raw", ".mem", ".vmem", ".dmp", ".lime"},
+    "autopsy": {".img", ".dd", ".raw", ".e01", ".001", ".vhd", ".vhdx", ".vmdk", ".zip"},
+    "volatility3": {".raw", ".mem", ".vmem", ".dmp", ".lime", ".dd"},
     "tshark": {".pcap", ".pcapng", ".cap"},
     "wireshark": {".pcap", ".pcapng", ".cap"},
     "yara": None,

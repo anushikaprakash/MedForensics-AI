@@ -1,8 +1,8 @@
 """CSRF-protected authentication forms."""
 
 from flask_wtf import FlaskForm
-from wtforms import PasswordField, StringField, SubmitField
-from wtforms.validators import DataRequired, Length
+from wtforms import BooleanField, PasswordField, StringField, SubmitField
+from wtforms.validators import DataRequired, Length, Optional
 
 
 class LoginForm(FlaskForm):
@@ -20,3 +20,17 @@ class ChangePasswordForm(FlaskForm):
 
 class LogoutForm(FlaskForm):
     submit = SubmitField("Sign out")
+
+
+class ProfileSettingsForm(FlaskForm):
+    display_name = StringField("Full Name", validators=[DataRequired(), Length(max=120)])
+    email = StringField("Email Address", validators=[Optional(), Length(max=254)])
+    submit = SubmitField("Save Profile")
+
+
+class NotificationPreferencesForm(FlaskForm):
+    notify_case_updates = BooleanField("Case Updates")
+    notify_evidence_analysis = BooleanField("Evidence Analysis")
+    notify_team_activity = BooleanField("Team Activity")
+    notify_system_alerts = BooleanField("System Alerts")
+    submit = SubmitField("Save notification preferences")

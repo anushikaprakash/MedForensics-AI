@@ -1,0 +1,12 @@
+{
+  "correlation": "multi-signal adjacent-event link graph with bridge events",
+  "family": "hierarchical GRU final correction",
+  "governed_outputs": 7,
+  "hidden_size": 12,
+  "input_features": 39,
+  "model_name": "MFAI-Core Final Cross-Domain Sequence Intelligence",
+  "model_version": "final-correction-1",
+  "normal_gate": "calibrated domain/class-balanced Extra-Trees",
+  "parameter_count": 8284,
+  "pretrained": false
+}

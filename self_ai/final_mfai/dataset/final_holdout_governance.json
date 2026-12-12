@@ -1,0 +1,18 @@
+{
+  "access_count": 1,
+  "all_metric_and_governance_criteria_met": true,
+  "evaluation_count": 1,
+  "freeze_manifest_sha256": "dce415cbecb7a9e7ffa3f1e2a9d488db819fdc466f1411fd78211cc139876510",
+  "juice_source": "research_evidence/mfai_final_external/protected/juice_shop_final.jsonl",
+  "lanl_bucket_range": [
+    40,
+    60
+  ],
+  "lanl_source": "research_evidence/mfai_v4_1_external/source/lanl_wls_day03_final_holdout.jsonl.part",
+  "meridian_seed": 5101909,
+  "model_hash": "efd44b2beef7f0cb525a33f3d4e556d136e9fdccc03aec79ce5c3e8038a88b62",
+  "post_holdout_tuning": "NONE",
+  "report_sha256": "ca8bfcc9f052f6d45b4dc9b5deeb7e29b0a423d6535353c08adebfeddb3092d7",
+  "status": "CONSUMED ONCE",
+  "used_for_selection": false
+}

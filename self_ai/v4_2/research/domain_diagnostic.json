@@ -1,0 +1,23 @@
+{
+  "after": {
+    "accuracy": 0.9534883720930233,
+    "classifier": "train-centroid nearest-distance diagnostic",
+    "per_domain_recall": {
+      "JUICE": 0.4166666666666667,
+      "LANL": 1.0,
+      "MERIDIAN": 0.9857142857142858
+    }
+  },
+  "before": {
+    "accuracy": 0.9825581395348837,
+    "classifier": "train-centroid nearest-distance diagnostic",
+    "per_domain_recall": {
+      "JUICE": 1.0,
+      "LANL": 1.0,
+      "MERIDIAN": 0.9571428571428572
+    }
+  },
+  "interpretation": "The governed output representation is less directly source-separable than the raw sequence summary; remaining separability is recorded as a research limitation rather than optimized away at the expense of medical evidence.",
+  "normal_sequences_only": true,
+  "status": "TEMPORARY DIAGNOSTIC; NOT PART OF PRODUCT OUTPUT"
+}

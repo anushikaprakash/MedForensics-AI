@@ -16,8 +16,10 @@ class ToolRegistry:
         try: return self._adapters[tool_id]
         except KeyError as exc: raise ValueError("Unknown forensic tool.") from exc
 
+    @lru_cache(maxsize=1)
     def availability(self):
         return {tool_id: adapter.detect() for tool_id, adapter in self._adapters.items()}
 
 
+@lru_cache(maxsize=1)
 def registry(): return ToolRegistry()

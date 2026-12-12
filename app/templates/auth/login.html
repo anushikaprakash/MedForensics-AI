@@ -1,26 +1,27 @@
 {% extends "meridian_base.html" if meridian_site|default(false) else "auth/login_shell.html" %}
-{% block title %}Sign in · {{ 'Meridian Digital Twin' if meridian_site|default(false) else 'MedForensics AI' }}{% endblock %}
+{% from "layout/_brand.html" import brand %}
+{% block title %}Sign in · {{ 'Meridian Digital Twin' if meridian_site|default(false) else 'MedForensics' }}{% endblock %}
 {% block content %}
 {% if meridian_site|default(false) %}
 {% include 'auth/_legacy_login.html' %}
 {% else %}
 <div class="login-composition">
-<header class="login-brand">{{ icon('pulse') }}<div>MedForensics <em>AI</em><small>INVESTIGATE · PROTECT · HEAL TRUST</small></div></header>
-<div class="login-masthead"><span>MEDFORENSICS AI V{{ app_version|upper }}</span><p>PEOPLE &nbsp; | &nbsp; DATA &nbsp; | &nbsp; TRUST &nbsp; | &nbsp; A SAFER TOMORROW</p></div>
+<header class="login-brand">{{ brand() }}</header>
+<div class="login-masthead"><span>MEDFORENSICS V{{ app_version|upper }}</span><p>PEOPLE &nbsp; | &nbsp; DATA &nbsp; | &nbsp; TRUST &nbsp; | &nbsp; A SAFER TOMORROW</p></div>
 <section class="login-story" aria-labelledby="login-story-title">
 <p class="truth-caption">TRUTH<br>BUILDS<br>SAFER<br>CARE</p>
 <h1 id="login-story-title">Where<br>Healthcare<br>Integrity<br>Finds <em>Clarity.</em></h1>
 <p class="story-intro">Advanced digital forensics for a more<br>transparent, accountable, and safer<br>healthcare tomorrow.</p>
 <ul class="login-benefits"><li>{{ icon('shield') }}Protect Patient Trust</li><li>{{ icon('database') }}Ensure Data Integrity</li><li>{{ icon('users') }}Strengthen Healthcare Systems</li></ul>
-<blockquote>“Digital evidence<br>for a safer tomorrow.”<cite>MedForensics AI</cite></blockquote>
+<blockquote>“Digital evidence<br>for a safer tomorrow.”<cite>MedForensics</cite></blockquote>
 </section>
 <div class="glass-annotations" aria-hidden="true">EVIDENCE<br>ANALYSIS<br>INTELLIGENCE<br>ACCOUNTABILITY<br>SAFER CARE</div>
 <section class="login-panel" aria-labelledby="welcome-title">
 <p class="login-eyebrow">AUTHORIZED ACCESS ONLY</p>
 <h2 id="welcome-title">Welcome <em>Back</em></h2>
-<p class="login-intro">Sign in to continue to MedForensics AI.</p>
+<p class="login-intro">Sign in to continue to MedForensics.</p>
 <p class="login-subtitle">Your work helps create a safer, more transparent<br>healthcare environment.</p>
-{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="login-error login-flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="login-error login-flash-{{ category }}" role="status">{{ message|replace('MedForensics AI','MedForensics')|replace('MedForensicsAI','MedForensics') }}</div>{% endfor %}{% endwith %}
 <form method="post" novalidate class="auth-form">
 {{ form.hidden_tag() }}
 {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
@@ -29,8 +30,6 @@
 <div class="login-options"><span title="Existing session policy is managed by the application">{{ icon('shield') }}Secure session</span><span title="Contact your administrator to reset your password">Administrator-assisted reset</span></div>
 <button class="login-submit" id="submit" name="submit" type="submit">{{ icon('arrow') }}Sign in</button>
 </form>
-<div class="login-or"><span></span>OR<span></span></div>
-<button class="login-sso" type="button" disabled title="Single sign-on is not configured">{{ icon('building') }}Sign in with SSO <small>(not configured)</small></button>
 <p class="login-help">No self-registration is available.<br>Contact an administrator for account assistance.</p>
 </section>
 </div>

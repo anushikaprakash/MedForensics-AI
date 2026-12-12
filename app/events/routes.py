@@ -210,12 +210,13 @@ def mfai_reanalyze(mfai_run_id):
 
 @events.get('/mfai/runs/<int:mfai_run_id>')
 def mfai_result(mfai_run_id):
-    from app.mfai.services import _v3_view
+    from app.mfai.services import _v3_view, v3_input_features
     import json
     run = get_or_404(MFAIAnalysisRun, mfai_run_id, 'MFAI analysis run')
     return render_template('mfai/detail.html', run=run, case=run.case,
         selected_event=run.normalized_event, mfai_result=_v3_view(run),
-        explanation=json.loads(run.explanation_json), form=MFAIAnalysisForm(), review_form=MFAIReviewForm())
+        explanation=json.loads(run.explanation_json), input_features=v3_input_features(run),
+        form=MFAIAnalysisForm(), review_form=MFAIReviewForm())
 
 
 @events.get('/cases/<int:case_id>/mfai/status')

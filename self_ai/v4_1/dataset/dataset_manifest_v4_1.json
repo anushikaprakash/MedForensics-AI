@@ -1,0 +1,140 @@
+{
+  "dataset_source_feature": false,
+  "sealed": {
+    "JUICE_FINAL": "unopened",
+    "LANL_FINAL": "unopened",
+    "MERIDIAN_INTERNAL": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 70,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 70,
+        "NORMAL": 70,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "events": 3809,
+      "sequences": 490
+    }
+  },
+  "source_hashes": {
+    "capture_sha256": "976b32c37c5bd7f3faec783d55844495454a36ebc26ab323d59677fb2e4e3023",
+    "development_sha256": "7a1b348c832b1947102c4baac6e9ec92b830a389ba12f0216e5835583ad28811",
+    "final_holdout_sha256": "38321371274424b81df107815ac904df54d54a29f3c310f0194be90c26010b5c",
+    "split_rule": "session numeric suffix 001-036 train, 037-048 validation, 049-060 final; both behavior strata"
+  },
+  "split_strategy": {
+    "JUICE": "session numeric suffix 001-036 train, 037-048 validation, 049-060 final; both behavior strata",
+    "LANL": "separate day/time blocks plus disjoint SHA-256 actor and host bucket cohorts",
+    "MERIDIAN": "pre-existing simulation-run partitions with identity isolation"
+  },
+  "train": {
+    "JUICE": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 9,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 27,
+        "NORMAL": 36,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "events": 570,
+      "sequences": 72
+    },
+    "LANL": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 0,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 0,
+        "NORMAL": 92,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "events": 2225,
+      "sequences": 92
+    },
+    "MERIDIAN": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 260,
+        "FILE_RANSOMWARE_ACTIVITY": 260,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+        "NETWORK_ANOMALY": 260,
+        "NORMAL": 260,
+        "SUSPICIOUS_EHR_ACCESS": 260,
+        "SYSTEM_AVAILABILITY_INCIDENT": 260
+      },
+      "events": 14046,
+      "sequences": 1820
+    },
+    "combined": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 269,
+        "FILE_RANSOMWARE_ACTIVITY": 260,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+        "NETWORK_ANOMALY": 287,
+        "NORMAL": 388,
+        "SUSPICIOUS_EHR_ACCESS": 260,
+        "SYSTEM_AVAILABILITY_INCIDENT": 260
+      },
+      "events": 16841,
+      "sequences": 1984
+    }
+  },
+  "validation": {
+    "JUICE": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 3,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 9,
+        "NORMAL": 12,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "events": 190,
+      "sequences": 24
+    },
+    "LANL": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 0,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 0,
+        "NORMAL": 90,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "events": 2852,
+      "sequences": 90
+    },
+    "MERIDIAN": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 70,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 70,
+        "NORMAL": 70,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "events": 3808,
+      "sequences": 490
+    },
+    "combined": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 73,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 79,
+        "NORMAL": 172,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "events": 6850,
+      "sequences": 604
+    }
+  },
+  "version": "4.1.0-research"
+}

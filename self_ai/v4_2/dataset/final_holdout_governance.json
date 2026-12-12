@@ -1,0 +1,18 @@
+{
+  "access_count": 1,
+  "evaluation_count": 1,
+  "freeze_manifest_sha256": "366941e8f45e4b9cca6341f14aba322119d9984a980eb9f90d9efbf1573cb8d9",
+  "juice_source": "research_evidence/mfai_v4_2_external/protected/juice_shop_v4_2_final.jsonl",
+  "lanl_bucket_range": [
+    20,
+    40
+  ],
+  "lanl_source": "research_evidence/mfai_v4_1_external/source/lanl_wls_day03_final_holdout.jsonl.part",
+  "meridian_generator_seed": 4202611,
+  "model_hash": "d110ec9555b56fd7e1351595c7cd96424b0172b6e94a3752a7fd0bb92c36dd1b",
+  "post_holdout_tuning": "NONE",
+  "promotion_candidate": false,
+  "report_sha256": "8de888a93037e101fee26cc1387904a55b7578b5b282ce656f1220947374f0c8",
+  "status": "CONSUMED ONCE",
+  "used_for_selection": false
+}

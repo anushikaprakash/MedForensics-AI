@@ -12,6 +12,7 @@ from app.evidence.services import evidence_path, sha256_file
 from app.extensions import db
 from app.forensic_tools.adapters.base import ToolValidationError
 from app.forensic_tools.constants import DISPLAY_NAMES
+from app.forensic_tools.compatibility import compatibility
 from app.forensic_tools.registry import registry
 from app.forensic_tools.adapters.volatility import ALLOWED_PLUGINS
 from app.forensic_tools.services import _custody, _write_artifact, next_reference
@@ -33,6 +34,9 @@ def _allowed(worker: ForensicWorker) -> set[str]:
 def queue_job(evidence, tool_id, user, options=None) -> ForensicToolRun:
     if tool_id not in WORKER_TOOLS:
         raise ToolValidationError("This tool cannot be executed by a remote forensic worker.")
+    route = compatibility(evidence, tool_id)
+    if not route["compatible"]:
+        raise ToolValidationError(route["reason"])
     adapter = registry().get(tool_id)
     source = evidence_path(evidence)
     adapter.validate_input(source)

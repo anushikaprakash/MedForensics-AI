@@ -1,8 +1,8 @@
 """CSRF-protected Phase 16 workflow forms."""
 
 from flask_wtf import FlaskForm
-from wtforms import BooleanField, SubmitField
-from wtforms.validators import DataRequired
+from wtforms import BooleanField, SelectField, StringField, SubmitField, TextAreaField
+from wtforms.validators import DataRequired, Length, URL
 
 
 class ActionForm(FlaskForm):
@@ -36,3 +36,45 @@ class PackageForm(FlaskForm):
                 "claims", "report_pdf", "report_json", "audit_summary", "lineage",
             ) if getattr(self, name).data
         )
+
+
+class ConnectedInvestigationForm(FlaskForm):
+    investigation_title = StringField(
+        "Investigation title", validators=[DataRequired(), Length(min=5, max=150)]
+    )
+    application_name = StringField(
+        "Application name", validators=[DataRequired(), Length(min=2, max=150)]
+    )
+    application_url = StringField(
+        "Application URL", validators=[DataRequired(), Length(max=500), URL(require_tld=False)]
+    )
+    connection_type = SelectField(
+        "Connection type",
+        choices=(
+            ("CONNECTED_APPLICATION", "Authorized local application — connected evidence"),
+            ("URL_ONLY_LIMITED", "External target — evidence upload required"),
+        ),
+        default="CONNECTED_APPLICATION",
+        validators=[DataRequired()],
+    )
+    authorization_confirmed = BooleanField(
+        "I confirm that I am authorized to investigate this application.",
+        validators=[DataRequired(message="Authorization confirmation is required.")],
+    )
+    submit = SubmitField("Start Investigation")
+
+
+class ConnectedReviewForm(FlaskForm):
+    human_review_state = SelectField(
+        "Human review",
+        choices=(
+            ("SUPPORTED", "Supported"),
+            ("NOT_SUPPORTED", "Not supported"),
+            ("INCONCLUSIVE", "Inconclusive"),
+        ),
+        validators=[DataRequired()],
+    )
+    human_review_note = TextAreaField(
+        "Investigator review note", validators=[Length(max=4000)]
+    )
+    submit = SubmitField("Save Human Review")

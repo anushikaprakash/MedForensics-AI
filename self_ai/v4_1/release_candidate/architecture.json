@@ -1,0 +1,13 @@
+{
+  "behavior_summary_skip": "masked per-feature mean, maximum, and bounded length fraction concatenated to pooled GRU state",
+  "class_outputs": 7,
+  "correlation_outputs": 3,
+  "family": "GRU",
+  "hidden_size": 12,
+  "input_features": 39,
+  "membership_output": 1,
+  "normal_anomaly_gate": "16-unit tanh hidden layer with one sigmoid output",
+  "parameter_count": 4294,
+  "pretrained": false,
+  "training": "random initialization; domain-balanced minibatches; exact head gradients; SPSA encoder updates"
+}

@@ -62,9 +62,11 @@ def test_dashboard_and_case_list_are_authorization_scoped(app):
     }).status_code == 302
     dashboard = role_client.get("/").get_data(as_text=True)
     listing = role_client.get("/cases").get_data(as_text=True)
-    assert "Authorized Synthetic Case" in dashboard and "Hidden Synthetic Case" not in dashboard
+    # The approved dashboard exposes aggregate metrics only; record names remain on the
+    # authorization-scoped case surface.
+    assert "Authorized Synthetic Case" not in dashboard and "Hidden Synthetic Case" not in dashboard
     assert "Authorized Synthetic Case" in listing and "Hidden Synthetic Case" not in listing
-    assert "Active Cases</span><strong>1</strong>" in dashboard
+    assert "<strong>1</strong><span>Active Cases</span>" in dashboard
 
 
 def test_case_list_paginates_without_losing_filters(client, app):

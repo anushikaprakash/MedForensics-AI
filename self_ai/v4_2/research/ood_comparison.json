@@ -1,0 +1,42 @@
+{
+  "comparisons": [
+    {
+      "method": "maximum_softmax",
+      "ood_false_positive_rate": 0.09602649006622517,
+      "ood_true_positive_rate": 0.004966887417218543,
+      "threshold": 0.49834181040538567
+    },
+    {
+      "method": "entropy",
+      "ood_false_positive_rate": 0.006622516556291391,
+      "ood_true_positive_rate": 0.0,
+      "threshold": 0.8333541485761679
+    },
+    {
+      "method": "mahalanobis_hidden",
+      "ood_false_positive_rate": 0.006622516556291391,
+      "ood_true_positive_rate": 1.0,
+      "threshold": 22.835712217912572
+    },
+    {
+      "method": "training_feature_distance",
+      "ood_false_positive_rate": 0.0,
+      "ood_true_positive_rate": 1.0,
+      "threshold": 0.0
+    },
+    {
+      "method": "energy_proxy",
+      "ood_false_positive_rate": 0.09602649006622517,
+      "ood_true_positive_rate": 0.004966887417218543,
+      "threshold": 0.6898362885659983
+    }
+  ],
+  "limitation": "Controlled corruptions are not proof of performance on a genuinely unseen real domain.",
+  "selected": {
+    "method": "training_feature_distance",
+    "ood_false_positive_rate": 0.0,
+    "ood_true_positive_rate": 1.0,
+    "threshold": 0.0
+  },
+  "status": "CONTROLLED DEVELOPMENT OOD ONLY"
+}

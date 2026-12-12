@@ -1,0 +1,1548 @@
+{
+  "cluster_counts": {
+    "authentication-heavy normal workflow": 16,
+    "normal network burst": 11,
+    "system/service activity": 1
+  },
+  "dominant_cause": "authentication-heavy normal workflow",
+  "false_positive_count": 28,
+  "sequences": [
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.9987366130448413,
+      "driving_events": [
+        6,
+        5,
+        4
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "ehr_access"
+        ],
+        [
+          "network"
+        ],
+        [
+          "ehr_access"
+        ],
+        [
+          "network"
+        ],
+        [
+          "ehr_access"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "mean:same_source_system_events_10m",
+        "mean:scheduled_authorized_context",
+        "maximum:same_source_system_events_10m",
+        "maximum:same_ip_network_events_10m",
+        "maximum:event_type_ehr_access",
+        "maximum:event_type_network",
+        "maximum:category_network",
+        "maximum:category_ehr_access"
+      ],
+      "normal_gate_output": 0.43084207559108245,
+      "predicted_class": "SUSPICIOUS_EHR_ACCESS",
+      "relationship_context": {
+        "same_actor_context": 0.8571428656578064,
+        "same_host_context": 0.8571428656578064,
+        "same_session_context": 0.0,
+        "same_source_context": 0.8571428656578064
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000124-000",
+      "sequence_length": 7,
+      "temporal_density": 0.14641216397285461
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.6655525459954605,
+      "driving_events": [
+        6,
+        5,
+        4
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:connection_blocked_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:scheduled_authorized_context",
+        "mean:availability_failure_indicator"
+      ],
+      "normal_gate_output": 0.7480861355150296,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.8571428656578064,
+        "same_host_context": 0.8571428656578064,
+        "same_session_context": 0.0,
+        "same_source_context": 0.8571428656578064
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-000",
+      "sequence_length": 7,
+      "temporal_density": 0.20305214822292328
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.2911399495250544,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:scheduled_authorized_context",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8280170942960511,
+      "predicted_class": "AUTHENTICATION_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-001",
+      "sequence_length": 8,
+      "temporal_density": 0.20245060324668884
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.32218439280827427,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:scheduled_authorized_context",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8236513562872854,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-002",
+      "sequence_length": 8,
+      "temporal_density": 0.17767062783241272
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.29610508565168436,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8194702130668635,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-003",
+      "sequence_length": 8,
+      "temporal_density": 0.16317525506019592
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.34128240424191564,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8232812108716431,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-004",
+      "sequence_length": 8,
+      "temporal_density": 0.22723059356212616
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.3599901060581075,
+      "driving_events": [
+        6,
+        5,
+        4
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.796777790856475,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.75,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-005",
+      "sequence_length": 8,
+      "temporal_density": 0.21694597601890564
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.29302525752776387,
+      "driving_events": [
+        7,
+        6,
+        4
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8144368429497443,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.625
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-006",
+      "sequence_length": 8,
+      "temporal_density": 0.18795524537563324
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.36343250062422056,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8384672737616148,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-007",
+      "sequence_length": 8,
+      "temporal_density": 0.17345988750457764
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.3093523857935264,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8202360557408372,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-008",
+      "sequence_length": 8,
+      "temporal_density": 0.16317525506019592
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.2917488337565832,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8181496301889035,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-009",
+      "sequence_length": 8,
+      "temporal_density": 0.2520105540752411
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.37391270300551677,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8369763539324311,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-010",
+      "sequence_length": 8,
+      "temporal_density": 0.17767062783241272
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.4664870488233341,
+      "driving_events": [
+        7,
+        5,
+        4
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.7791066120332661,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.625,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-011",
+      "sequence_length": 8,
+      "temporal_density": 0.1383952796459198
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.2849831033832679,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8228855136133116,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-012",
+      "sequence_length": 8,
+      "temporal_density": 0.20666134357452393
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.31340590941494234,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8136050336527003,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.625
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-013",
+      "sequence_length": 8,
+      "temporal_density": 0.17767062783241272
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.289987625680544,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8097531321572918,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-014",
+      "sequence_length": 8,
+      "temporal_density": 0.17767062783241272
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.2986012367522669,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8228855136133116,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-015",
+      "sequence_length": 8,
+      "temporal_density": 0.20245060324668884
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.35341237229547223,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:recent_system_failures_15m",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8280170942960511,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-016",
+      "sequence_length": 8,
+      "temporal_density": 0.20666134357452393
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.47067526367944174,
+      "driving_events": [
+        7,
+        6,
+        4
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.7783467643712789,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.625,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-017",
+      "sequence_length": 8,
+      "temporal_density": 0.24593669176101685
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.2913383540310866,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8232121945351456,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-018",
+      "sequence_length": 8,
+      "temporal_density": 0.1383952796459198
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.40765878369011693,
+      "driving_events": [
+        6,
+        5,
+        4
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8323668313703071,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.75
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-019",
+      "sequence_length": 8,
+      "temporal_density": 0.24172595143318176
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.3659964293588367,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8234482752180798,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-020",
+      "sequence_length": 8,
+      "temporal_density": 0.20245060324668884
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.2995199600330649,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8318447732496916,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-021",
+      "sequence_length": 8,
+      "temporal_density": 0.20666134357452393
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.39594338439168003,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:availability_failure_indicator",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.8417122373568392,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-022",
+      "sequence_length": 8,
+      "temporal_density": 0.18795524537563324
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.34244655299550336,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:availability_failure_indicator",
+        "mean:scheduled_authorized_context"
+      ],
+      "normal_gate_output": 0.802590011422794,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.625,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-023",
+      "sequence_length": 8,
+      "temporal_density": 0.19216597080230713
+    },
+    {
+      "conceptual_cluster": "authentication-heavy normal workflow",
+      "confidence": 0.3092947740423407,
+      "driving_events": [
+        7,
+        6,
+        5
+      ],
+      "event_categories": [
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ],
+        [
+          "system"
+        ],
+        [
+          "authentication"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "maximum:prior_auth_failure_then_current_network_30m",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "mean:prior_auth_failure_then_current_network_30m",
+        "mean:scheduled_authorized_context",
+        "mean:connection_blocked_indicator"
+      ],
+      "normal_gate_output": 0.8318447732496916,
+      "predicted_class": "NETWORK_ANOMALY",
+      "relationship_context": {
+        "same_actor_context": 0.875,
+        "same_host_context": 0.875,
+        "same_session_context": 0.0,
+        "same_source_context": 0.875
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-024",
+      "sequence_length": 8,
+      "temporal_density": 0.24172595143318176
+    },
+    {
+      "conceptual_cluster": "system/service activity",
+      "confidence": 0.9922207309084551,
+      "driving_events": [
+        0
+      ],
+      "event_categories": [
+        [
+          "system"
+        ]
+      ],
+      "important_features": [
+        "mean:availability_failure_indicator",
+        "maximum:availability_failure_indicator",
+        "maximum:recent_system_failures_15m",
+        "mean:recent_system_failures_15m",
+        "maximum:scheduled_authorized_context",
+        "maximum:same_source_context",
+        "maximum:same_actor_context",
+        "maximum:same_host_context"
+      ],
+      "normal_gate_output": 0.4898315073332648,
+      "predicted_class": "SYSTEM_AVAILABILITY_INCIDENT",
+      "relationship_context": {
+        "same_actor_context": 0.0,
+        "same_host_context": 0.0,
+        "same_session_context": 0.0,
+        "same_source_context": 0.0
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000129-025",
+      "sequence_length": 1,
+      "temporal_density": 0.0
+    },
+    {
+      "conceptual_cluster": "normal network burst",
+      "confidence": 0.9987332802100147,
+      "driving_events": [
+        6,
+        5,
+        4
+      ],
+      "event_categories": [
+        [
+          "network"
+        ],
+        [
+          "ehr_access"
+        ],
+        [
+          "network"
+        ],
+        [
+          "ehr_access"
+        ],
+        [
+          "network"
+        ],
+        [
+          "ehr_access"
+        ],
+        [
+          "network"
+        ]
+      ],
+      "important_features": [
+        "mean:same_source_system_events_10m",
+        "mean:scheduled_authorized_context",
+        "maximum:same_source_system_events_10m",
+        "maximum:same_ip_network_events_10m",
+        "maximum:event_type_ehr_access",
+        "maximum:event_type_network",
+        "maximum:category_network",
+        "maximum:category_ehr_access"
+      ],
+      "normal_gate_output": 0.43084207559108245,
+      "predicted_class": "SUSPICIOUS_EHR_ACCESS",
+      "relationship_context": {
+        "same_actor_context": 0.8571428656578064,
+        "same_host_context": 0.8571428656578064,
+        "same_session_context": 0.0,
+        "same_source_context": 0.8571428656578064
+      },
+      "sequence_id": "MERIDIAN-VALIDATION-SIM-2027-000133-000",
+      "sequence_length": 7,
+      "temporal_density": 0.12984605133533478
+    }
+  ],
+  "status": "DEVELOPMENT VALIDATION ONLY"
+}

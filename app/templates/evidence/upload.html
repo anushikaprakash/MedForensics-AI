@@ -13,8 +13,8 @@
         {{ form.hidden_tag() }}
         <div class="upload-zone">
             {{ form.evidence_file.label }}
-            {{ form.evidence_file(class="input", accept=".csv,.json,.txt,.log") }}
-            <p class="field-help">Allowed: CSV, JSON, TXT, LOG. Maximum 10 MB. UTF-8 text only.</p>
+            {{ form.evidence_file(class="input") }}
+            <p class="field-help">Approved forensic log, packet-capture, memory, disk/logical image, file, document, media and metadata formats. Maximum 10 MB in this local build.</p>
             {% for error in form.evidence_file.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
         </div>
         {% include "evidence/_metadata_form.html" %}

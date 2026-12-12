@@ -1,6 +1,4 @@
 """Case-scoped navigation and honest database-derived progress."""
-from pathlib import Path
-
 from flask import abort, current_app, request, url_for
 from flask_login import current_user
 
@@ -10,6 +8,7 @@ from app.security.permissions import case_scope_statement
 from app.investigation.workflow import case_workflow
 from app.forensic_tools.constants import DISPLAY_NAMES, EVIDENCE_COMPATIBILITY
 from app.forensic_tools.registry import registry
+from app.forensic_tools.compatibility import compatibility
 
 
 WORKSPACE = (
@@ -76,12 +75,16 @@ def tool_cards(evidence=None, availability=None):
     cards = []
     mode = current_app.config.get('FORENSIC_EXECUTION_MODE', 'local')
     for key, item in availability.items():
-        supported = None if evidence is None else registry().get(key).supports(Path(evidence.original_filename))
+        routing = None if evidence is None else compatibility(evidence, key)
+        supported = None if routing is None else routing["compatible"]
         purpose, formats, instructions = TOOL_HELP[key]
         status = 'Available' if item.detected and item.version else 'Probe incomplete' if item.detected else 'Not installed'
         if mode != 'local': status = 'Worker required' if mode == 'worker' else 'Execution disabled'
         cards.append({'id': key, 'name': DISPLAY_NAMES[key], 'purpose': purpose, 'formats': formats,
                       'how': instructions, 'version': item.version, 'status': status,
                       'mode': item.invocation_type, 'compatible': supported,
+                      'reason': routing["reason"] if routing else None,
+                      'requirement': routing["requirement"] if routing else None,
+                      'current_format': routing["current_format"] if routing else None,
                       'extensions': ', '.join(sorted(EVIDENCE_COMPATIBILITY[key] or [])) or 'Any file; format-specific output'})
     return cards

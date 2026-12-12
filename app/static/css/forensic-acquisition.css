@@ -1,0 +1,293 @@
+.acquisition-page {
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  padding-bottom: 48px;
+}
+
+.acquisition-page .acquisition-header {
+  min-height: 0;
+  align-items: flex-end;
+  padding: 18px 0 28px;
+}
+
+.acquisition-page .acquisition-header > div { max-width: 800px; }
+.acquisition-page .acquisition-header h1 { margin: 5px 0 10px; font-size: 52px; }
+.acquisition-page .acquisition-header p:not(.eyebrow) { max-width: 760px; line-height: 1.55; }
+.acquisition-page .acquisition-header > .button { min-width: 190px; margin: 0; }
+
+.acquisition-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 24px;
+}
+
+.acquisition-form {
+  min-width: 0;
+  padding: 28px;
+  border-radius: 22px;
+}
+
+.acquisition-section + .acquisition-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.acquisition-section-heading {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.acquisition-section-heading > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff;
+  background: #16181b;
+  font: 700 14px/1 var(--mono);
+}
+
+.acquisition-section-heading p {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font: 700 14px/1.2 var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.acquisition-page .acquisition-section-heading h2 {
+  margin: 0;
+  font: 700 24px/1.2 var(--display);
+}
+
+.acquisition-fields { display: grid; gap: 20px; }
+
+.acquisition-field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.acquisition-field {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.acquisition-field > label {
+  display: block;
+  margin: 0;
+  color: var(--ink);
+  font: 700 16px/1.35 var(--mono);
+}
+
+.acquisition-page .acquisition-field :is(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #cbd2da;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .92);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--mono);
+}
+
+.acquisition-page .acquisition-field input[type='file'] {
+  padding: 7px 9px;
+  cursor: pointer;
+}
+
+.acquisition-page .acquisition-field input[type='file']::file-selector-button {
+  min-height: 36px;
+  margin-right: 12px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #e7eaee;
+  color: #16181b;
+  font: 700 14px/1.2 var(--mono);
+  cursor: pointer;
+}
+
+.acquisition-page .acquisition-field textarea { min-height: 118px; resize: vertical; }
+
+.acquisition-page .field-help,
+.acquisition-page .field-error,
+.selected-file {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 400 14px/1.5 var(--mono);
+}
+
+.acquisition-page .field-help { color: #555e69; }
+.acquisition-page .field-error { color: #8a1f27; font-weight: 700; }
+.selected-file { color: var(--ink); font-weight: 700; }
+
+.investigation-context,
+.acquisition-safety-notice,
+.acquisition-status {
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #d9dee5;
+  border-radius: 14px;
+  background: #f1f3f5;
+}
+
+.investigation-context span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font: 700 14px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.investigation-context strong,
+.acquisition-safety-notice strong,
+.acquisition-status strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font: 700 16px/1.4 var(--mono);
+}
+
+.investigation-context p,
+.acquisition-safety-notice p,
+.acquisition-status p {
+  margin: 6px 0 0;
+  color: #555e69;
+  font: 400 14px/1.5 var(--mono);
+}
+
+.acquisition-information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.acquisition-information-grid article {
+  display: grid;
+  min-width: 0;
+  min-height: 116px;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #d9dee5;
+  border-radius: 14px;
+  background: #f5f6f8;
+}
+
+.acquisition-information-grid span {
+  color: var(--muted);
+  font: 700 14px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.acquisition-information-grid strong {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font: 700 16px/1.45 var(--mono);
+}
+
+.acquisition-authorization {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid #bfc6ce;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 16px/1.45 var(--mono);
+  cursor: pointer;
+}
+
+.acquisition-authorization input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: #101214;
+}
+
+.acquisition-actions-section { padding-bottom: 2px; }
+.acquisition-status[data-state='submitting'] { border-color: #9098a2; }
+
+.acquisition-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.acquisition-page .acquisition-actions .button {
+  min-width: 210px;
+  min-height: 52px;
+  margin: 0;
+}
+
+.acquisition-sidebar {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.acquisition-page .acquisition-sidebar .workflow-card {
+  margin: 0;
+  padding: 22px;
+  border-radius: 18px;
+}
+
+.acquisition-page .acquisition-sidebar h2 { margin: 0 0 16px; font-size: 22px; }
+.acquisition-page .acquisition-sidebar p { margin: 0 0 12px; color: #555e69; line-height: 1.5; }
+.acquisition-page .acquisition-sidebar p:last-child { margin-bottom: 0; }
+.acquisition-capability-card dl { display: grid; gap: 0; margin: 0; }
+.acquisition-capability-card dl > div { display: grid; gap: 5px; padding: 14px 0; border-top: 1px solid var(--line); }
+.acquisition-capability-card dt { color: var(--ink); font: 700 16px/1.3 var(--mono); }
+.acquisition-capability-card dd { margin: 0; color: #555e69; font: 400 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+
+html[data-color-scheme='dark'] .acquisition-page :is(.investigation-context, .acquisition-safety-notice, .acquisition-status, .acquisition-information-grid article) {
+  border-color: #515c6d;
+  background: #303741;
+}
+
+html[data-color-scheme='dark'] .acquisition-page :is(.investigation-context p, .acquisition-safety-notice p, .acquisition-status p, .field-help, .acquisition-sidebar p, .acquisition-capability-card dd) { color: #c1c9d5; }
+html[data-color-scheme='dark'] .acquisition-page .acquisition-authorization { border-color: #616c7c; background: #2c323b; }
+html[data-color-scheme='dark'] .acquisition-page .acquisition-section-heading > span { background: #f4f6fa; color: #15181c; }
+
+@media (max-width: 1000px) {
+  .acquisition-layout { grid-template-columns: minmax(0, 1fr); }
+  .acquisition-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .acquisition-page .acquisition-header { align-items: stretch; }
+  .acquisition-page .acquisition-header > .button { width: 100%; }
+  .acquisition-form { padding: 20px; }
+  .acquisition-field-grid,
+  .acquisition-information-grid,
+  .acquisition-sidebar { grid-template-columns: minmax(0, 1fr); }
+  .acquisition-actions { flex-direction: column-reverse; }
+  .acquisition-page .acquisition-actions .button { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .acquisition-page { padding-bottom: 70px; }
+  .acquisition-form { padding: 18px 14px; }
+  .acquisition-section-heading { grid-template-columns: 38px minmax(0, 1fr); }
+  .acquisition-section-heading > span { width: 38px; height: 38px; }
+}

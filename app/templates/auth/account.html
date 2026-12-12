@@ -1,15 +1,86 @@
 {% extends "base.html" %}
-{% block title %}My account · MedForensics AI{% endblock %}
+{% block title %}Settings | MedForensics{% endblock %}
 {% block content %}
-<section class="page-section">
-    <p class="eyebrow">Account</p><h1>{{ current_user.display_name }}</h1>
-    <div class="detail-grid">
-        <article class="scope-card"><h2>Identity</h2><dl>
-            <dt>Username</dt><dd>{{ current_user.username }}</dd>
-            <dt>Email</dt><dd>{{ current_user.email or 'Not set' }}</dd>
-            <dt>Application role</dt><dd>{{ current_user.role }}</dd>
-            <dt>Last sign-in</dt><dd>{{ current_user.last_login_at or 'Not recorded' }}</dd>
-        </dl><a class="button button-primary" href="{{ url_for('auth.change_password') }}">Change password</a></article>
+<section class="settings-grid">
+  <article class="glass-card account-settings-card">
+    <header><h2>{{ icon('user') }} Account Settings</h2>{% if current_user.role == 'Administrator' %}<a class="icon-link" href="{{ url_for('admin.user_edit', user_id=current_user.id) }}">Admin controls {{ icon('arrow') }}</a>{% endif %}</header>
+    <div class="settings-profile"><span class="user-avatar" aria-hidden="true">{{ icon('user') }}</span><div><strong>{{ current_user.display_name }}</strong><small>{{ current_user.role }}</small></div><span><small>Account Type</small><strong>{{ current_user.role }}</strong></span></div>
+    <form method="post" class="account-profile-form" novalidate>
+      {{ profile_form.hidden_tag() }}
+      <dl class="settings-fields">
+        <dt>{{ profile_form.display_name.label }}</dt><dd class="editable-field">{{ profile_form.display_name(class='settings-account-input', autocomplete='name') }}{% for error in profile_form.display_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</dd>
+        <dt>{{ profile_form.email.label }}</dt><dd class="editable-field">{{ profile_form.email(class='settings-account-input', type='email', autocomplete='email', placeholder='name@example.com') }}{% for error in profile_form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</dd>
+        <dt>Username</dt><dd class="managed-field">{{ current_user.username }}<small>Managed account identifier</small></dd>
+        <dt>Role</dt><dd class="managed-field">{{ current_user.role }}<small>Managed by an administrator</small></dd>
+      </dl>
+      <div class="account-profile-actions">{{ profile_form.submit(class='black-pill compact') }}<a class="pale-button compact" href="{{ url_for('auth.change_password') }}">Manage Password</a></div>
+    </form>
+  </article>
+
+  <header class="settings-hero">
+    <h1>Settings</h1>
+    <small>EVIDENCE · INTELLIGENCE · SAFER CARE</small>
+    <p>Manage your account, security, preferences, and system configuration.</p>
+    <div class="settings-artwork" aria-hidden="true"></div>
+  </header>
+
+  <article class="glass-card security-card">
+    <header><h2>{{ icon('lock') }} Security &amp; Authentication</h2><span>•••</span></header>
+    <dl class="setting-list">
+      <div><dt>Password</dt><dd><small>Last changed {{ current_user.password_changed_at.strftime('%b %d, %Y') if current_user.password_changed_at else 'not recorded' }}</small><a href="{{ url_for('auth.change_password') }}">Change</a></dd></div>
+      <div><dt>Multi-Factor Authentication</dt><dd><small>No MFA provider is configured</small><span class="setting-unavailable" title="A secure MFA provider must be configured before this feature can be enabled">Unavailable</span></dd></div>
+      <div><dt>Active Sessions</dt><dd><small>Current session authenticated</small><span>Active</span></dd></div>
+      <div><dt>Login Notifications</dt><dd><small>No email or messaging delivery service is configured</small><span class="setting-unavailable" title="A verified notification delivery service is required">Unavailable</span></dd></div>
+      <div><dt>Session Timeout</dt><dd><small>Application policy</small><span>Managed</span></dd></div>
+    </dl>
+  </article>
+
+  <article class="glass-card notifications-settings">
+    <header><h2>{{ icon('bell') }} Notifications</h2><span>•••</span></header>
+    <form method="post" action="{{ url_for('auth.notification_preferences') }}" data-notification-preferences>
+      {{ notification_form.hidden_tag() }}
+      <div class="notification-list" aria-label="Notification preferences">
+        <div><span><strong>Case Updates</strong><small>New case assignments and status changes</small></span>{{ notification_form.notify_case_updates(class='settings-switch', role='switch', aria_label='Case update notifications', data_notification_switch='') }}</div>
+        <div><span><strong>Evidence Analysis</strong><small>Analysis completion and AI insights</small></span>{{ notification_form.notify_evidence_analysis(class='settings-switch', role='switch', aria_label='Evidence analysis notifications', data_notification_switch='') }}</div>
+        <div><span><strong>Team Activity</strong><small>Mentions and collaboration updates</small></span>{{ notification_form.notify_team_activity(class='settings-switch', role='switch', aria_label='Team activity notifications', data_notification_switch='') }}</div>
+        <div><span><strong>System Alerts</strong><small>Security and system updates</small></span>{{ notification_form.notify_system_alerts(class='settings-switch', role='switch', aria_label='System alert notifications', data_notification_switch='') }}</div>
+      </div>
+      <div class="notification-preference-actions">
+        <p role="status" aria-live="polite" data-notification-preference-status>Preferences are saved to your account.</p>
+        {{ notification_form.submit(class='black-pill compact') }}
+      </div>
+    </form>
+  </article>
+
+  <article class="glass-card integrations-card">
+    <header><h2>{{ icon('link') }} Integrations</h2><span>•••</span></header>
+    <dl class="setting-list">
+      <div><dt>External Lab Evidence</dt><dd><small>Upload authorized Juice Shop logs or captures</small><a href="{{ url_for('cases.list_cases') }}">Choose Case</a></dd></div>
+      <div><dt>Forensic Tools</dt><dd><small>Verified local tool detection</small><a href="{{ url_for('forensic_tools.hub') }}">Open</a></dd></div>
+      <div><dt>Evidence Storage</dt><dd><small>Managed by the forensic platform</small><span>Configured</span></dd></div>
+      <div><dt>Audit Trail</dt><dd><small>Append-only security events</small>{% if current_user.role in ('Administrator','Auditor') %}<a href="{{ url_for('security.audit_list') }}">View</a>{% else %}<span>Restricted</span>{% endif %}</dd></div>
+    </dl>
+  </article>
+
+  <article class="glass-card theme-card">
+    <header><h2>{{ icon('sliders') }} Theme Preferences</h2><span>•••</span></header>
+    <div class="theme-options" role="group" aria-label="Color theme">
+      <button type="button" class="active" data-theme-option="light" aria-pressed="true"><span class="theme-preview theme-preview-light" aria-hidden="true"><i></i><i></i><i></i></span><strong>Light</strong><small>Clean and professional</small></button>
+      <button type="button" data-theme-option="dark" aria-pressed="false"><span class="theme-preview theme-preview-dark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Dark</strong><small>Reduced eye strain</small></button>
+      <button type="button" data-theme-option="auto" aria-pressed="false"><span class="theme-preview theme-preview-auto" aria-hidden="true">{{ icon('sun') }}{{ icon('moon') }}</span><strong>Auto</strong><small>Matches system</small></button>
     </div>
+    <label class="density-choice"><span><strong>Interface Density</strong><small>Adjust layout spacing</small></span><select data-density-select aria-label="Interface density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="auto">Auto</option></select></label>
+  </article>
+
+  <article class="glass-card system-preferences">
+    <header><h2>{{ icon('settings') }} System Preferences</h2><span>•••</span></header>
+    <div class="preference-grid"><div><small>Language</small><strong>English (US)</strong></div><div><small>Date Format</small><strong>MMM D, YYYY</strong></div><div><small>Time Zone</small><strong>Application default</strong></div><div><small>Data Retention</small><strong>Policy managed</strong></div></div>
+  </article>
+
+  <article class="glass-card audit-preview">
+    <header><h2>{{ icon('shield') }} Audit Log Preview</h2>{% if current_user.role in ('Administrator','Auditor') %}<a class="icon-link" href="{{ url_for('security.audit_list') }}">View All {{ icon('arrow') }}</a>{% endif %}</header>
+    <div class="audit-table" {% if current_user.role in ('Administrator','Auditor') %}data-audit-preview data-audit-url="{{ url_for('security.audit_list') }}"{% endif %}><div class="audit-row audit-head"><span>Date &amp; Time</span><span>User</span><span>Action</span><span>Details</span><span>IP Address</span></div>
+    <div data-audit-preview-rows></div><p class="audit-unavailable" data-audit-fallback>Audit records remain in the secured audit workspace.{% if current_user.role in ('Administrator','Auditor') %} <a class="icon-link" href="{{ url_for('security.audit_list') }}">Open verified audit log {{ icon('arrow') }}</a>{% else %} Contact an administrator for audit access.{% endif %}</p></div>
+  </article>
 </section>
 {% endblock %}

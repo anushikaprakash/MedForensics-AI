@@ -76,9 +76,12 @@ def test_command_center_counts_and_recent_records_respect_authorization(app):
         username = user.username
     role_client = _login(app, username)
     page = role_client.get("/investigation").get_data(as_text=True)
-    assert "Visible Phase 16 Synthetic Case" in page
+    listing = role_client.get("/cases").get_data(as_text=True)
+    assert "Visible Phase 16 Synthetic Case" not in page
     assert "Hidden Phase 16 Synthetic Case" not in page
-    assert "Active Cases</span><strong>1</strong>" in page
+    assert "Visible Phase 16 Synthetic Case" in listing
+    assert "Hidden Phase 16 Synthetic Case" not in listing
+    assert "<strong>1</strong><span>Active Cases</span>" in page
 
 
 def test_workflow_readiness_health_and_stale_states_are_deterministic(app):
@@ -226,7 +229,7 @@ def test_presentation_mode_is_ui_only_and_does_not_bypass_case_security(app):
         db.session.commit(); hidden_id = hidden.id; username = user.username
     role_client = _login(app, username)
     assert role_client.post("/presentation-mode", data={"next": "/investigation"}).status_code == 302
-    assert b'class="dashboard-page presentation-mode"' in role_client.get("/investigation").data
+    assert b"presentation-mode" in role_client.get("/investigation").data
     assert role_client.get(f"/cases/{hidden_id}").status_code == 404
 
 

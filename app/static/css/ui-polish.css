@@ -382,11 +382,11 @@ html[data-theme="light"] .workspace-page :is(.detail-card,.workflow-card,.dashbo
   box-shadow: var(--mf-shadow);
 }
 
-/* Footer is secondary information, not a second hero. */
+/* Keep the original mountain panorama as the closing visual on every page. */
 .workspace-page .mf-footer,
-.dashboard-page .mf-footer { display: flex; align-items: center; justify-content: space-between; max-width: none; min-height: 62px; margin: 0 0 0 var(--sidebar-width); padding: 14px clamp(22px, 3vw, 48px); gap: 24px; color: var(--mf-muted); background: var(--mf-bg); border-top: 1px solid var(--mf-border); }
+.dashboard-page .mf-footer { display: flex; align-items: flex-end; justify-content: space-between; max-width: none; min-height: 125px; margin: 0 0 0 var(--sidebar-width); padding: 38px clamp(22px, 3vw, 48px) 20px; gap: 24px; color: var(--mf-muted); background: transparent; border-top: 0; }
 .workspace-page .mf-footer::before,
-.dashboard-page .mf-footer::before { display: none; }
+.dashboard-page .mf-footer::before { display: block; height: 125px; background: url('../images/medforensics/mountain-panorama.webp') center bottom / 100% 125px no-repeat; opacity: 1; mask-image: linear-gradient(transparent, #000 22%); }
 .mf-footer > p { margin: 0; color: var(--mf-muted); font-size: 9px; letter-spacing: 2.2px; white-space: normal; }
 .mf-footer b { margin: 0 8px; }
 .mf-footer > div { color: var(--mf-text-secondary); font: 16px Georgia, serif; text-align: right; white-space: nowrap; }
@@ -425,7 +425,9 @@ html[data-theme="light"] .workspace-page :is(.detail-card,.workflow-card,.dashbo
   html[data-theme="light"] .workspace-page .mf-sidebar,
   html[data-theme="light"] .dashboard-page .mf-sidebar { display: none; top: var(--header-height); bottom: 0; width: min(86vw, 292px); height: calc(100dvh - var(--header-height)); box-shadow: 20px 0 50px rgba(0, 0, 0, .45); }
   .workspace-page .mf-sidebar.is-open,
-  .dashboard-page .mf-sidebar.is-open { display: flex; }
+  .dashboard-page .mf-sidebar.is-open,
+  html[data-theme="light"] .workspace-page .mf-sidebar.is-open,
+  html[data-theme="light"] .dashboard-page .mf-sidebar.is-open { display: flex; }
   .mf-sidebar .sidebar-brand { display: none; }
   .workspace-page main,
   .dashboard-page main { margin-left: 0; overflow: visible; }
@@ -471,7 +473,7 @@ html[data-theme="light"] .workspace-page :is(.detail-card,.workflow-card,.dashbo
   .dashboard-page .recent-cases td:nth-child(3) { font-size: 11px; }
   .dashboard-page .recent-cases td:last-child { position: absolute; top: 50%; right: 6px; width: auto; transform: translateY(-50%); }
   .workspace-page .mf-footer,
-  .dashboard-page .mf-footer { display: block; min-height: 0; margin-left: 0; padding: 22px 14px; text-align: center; }
+  .dashboard-page .mf-footer { display: block; min-height: 125px; margin-left: 0; padding: 40px 14px 18px; text-align: center; }
   .mf-footer > div { margin-top: 10px; text-align: center; }
   .popover { position: fixed; top: 67px; right: 12px; width: min(300px, calc(100vw - 24px)); }
 }
@@ -486,4 +488,44 @@ html[data-theme="light"] .workspace-page :is(.detail-card,.workflow-card,.dashbo
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* Focus Mode is a restrained presentation layer over genuine stored results. */
+.focus-header { align-items: flex-end; }
+.focus-status { display: flex; flex-wrap: wrap; gap: 10px; max-width: 1500px; margin: 0 auto 18px; }
+.focus-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; color: var(--mf-warning); background: color-mix(in srgb, var(--mf-warning) 8%, var(--mf-panel)); border: 1px solid color-mix(in srgb, var(--mf-warning) 42%, var(--mf-border)); border-radius: 999px; font-size: 11px; font-weight: 750; letter-spacing: .55px; }
+.focus-chip::before { width: 7px; height: 7px; content: ""; background: currentColor; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+.focus-chip.is-ready { color: var(--mf-success); background: color-mix(in srgb, var(--mf-success) 8%, var(--mf-panel)); border-color: color-mix(in srgb, var(--mf-success) 42%, var(--mf-border)); }
+.focus-chip.is-unavailable { color: var(--mf-danger); }
+.focus-capabilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1500px; margin: 0 auto; }
+.focus-capabilities > article { position: relative; min-height: 310px; padding: 24px; color: var(--mf-text); background: var(--mf-panel); border: 1px solid var(--mf-border); border-radius: var(--mf-radius); box-shadow: var(--mf-shadow); }
+.focus-capabilities h2 { margin: 7px 0 9px; font-size: clamp(23px, 2vw, 31px); }
+.focus-capabilities p:not(.eyebrow) { max-width: 620px; min-height: 48px; color: var(--mf-text-secondary); }
+.focus-card-icon { position: absolute; top: 22px; right: 22px; color: var(--mf-cyan); font: 600 26px Georgia, serif; opacity: .55; }
+.focus-capabilities dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 22px 0; }
+.focus-capabilities dl div { padding: 10px 12px; background: var(--mf-panel-soft); border: 1px solid var(--mf-border); border-radius: 8px; }
+.focus-capabilities dt { margin-bottom: 4px; color: var(--mf-muted); font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.focus-capabilities dd { margin: 0; color: var(--mf-text); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.focus-truth { max-width: 1500px; margin: 16px auto 0; padding: 15px 18px; color: var(--mf-text-secondary); background: var(--mf-panel-soft); border-left: 3px solid var(--mf-cyan); border-radius: 7px; }
+.focus-workflow { display: grid; gap: 10px; max-width: 1500px; margin: 0 auto; }
+.focus-workflow > article { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 18px; min-height: 120px; padding: 18px 20px; background: var(--mf-panel); border: 1px solid var(--mf-border); border-radius: var(--mf-radius); box-shadow: var(--mf-shadow); }
+.focus-workflow > article > span { display: grid; width: 44px; height: 44px; place-items: center; color: var(--mf-cyan); background: var(--mf-panel-soft); border: 1px solid var(--mf-border-strong); border-radius: 10px; font-weight: 800; }
+.focus-workflow h2 { margin: 3px 0 5px; font-size: 20px; }
+.focus-workflow p { margin: 0; color: var(--mf-text-secondary); }
+.focus-workflow strong { display: inline-block; margin-top: 7px; color: var(--mf-cyan); font-size: 10px; letter-spacing: .65px; }
+.presentation-mode .mf-search,
+.presentation-mode .notifications,
+.presentation-mode .case-workspace-nav { display: none !important; }
+.presentation-mode .mf-header { justify-content: flex-end; }
+.presentation-mode .sidebar-nav { padding-top: 18px; }
+.presentation-mode .sidebar-nav > a { min-height: 48px; }
+
+@media (max-width: 900px) {
+  .focus-capabilities { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .focus-header { align-items: stretch; }
+  .focus-workflow > article { grid-template-columns: 44px minmax(0, 1fr); }
+  .focus-workflow > article > .button { grid-column: 1 / -1; width: 100%; }
 }

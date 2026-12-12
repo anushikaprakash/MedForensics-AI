@@ -18,6 +18,6 @@ class ReportForm(FlaskForm):
  include_evidence_gaps=BooleanField("Evidence Gaps",default=True)
  include_recommendations=BooleanField("Recommendations",default=True)
  include_appendices=BooleanField("Appendices",default=True)
- submit=SubmitField("Generate Report")
+ submit=SubmitField("Generate PDF Report")
 class ActionForm(FlaskForm):submit=SubmitField("Submit")
 def selected(form):return [k for k,_ in SECTIONS if getattr(form,f"include_{k}").data]

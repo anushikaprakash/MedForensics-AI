@@ -5,6 +5,7 @@ from __future__ import annotations
 from flask import (
     abort,
     flash,
+    jsonify,
     redirect,
     render_template,
     request,
@@ -21,26 +22,40 @@ from app.extensions import db
 from app.models import (
     Case,
     Claim,
+    ConnectedInvestigation,
     Evidence,
     ForensicFinding,
     ForensicToolRun,
     InvestigationPackage,
+    MFAIAnalysisRun,
     NormalizedEvent,
     ParsingRun,
     ReportGenerationRun,
     utc_now,
 )
 from app.security.audit import record_event
-from app.security.permissions import case_scope_statement
+from app.security.permissions import can_read_case, can_write_case, case_scope_statement
 from app.services.parsing_service import ParsingServiceError, parse_evidence
 
 from . import investigation
 from .demo import demo_readiness
-from .forms import ActionForm, ArchiveForm, PackageForm
+from .forms import ActionForm, ArchiveForm, ConnectedInvestigationForm, ConnectedReviewForm, PackageForm
 from .lineage import build_lineage
 from .packages import PackageServiceError, create_package, package_path, verify_package
 from .pipeline import run_forensic_pipeline
 from .workflow import case_workflow, command_center
+
+
+CONNECTED_TABS = {"overview", "evidence", "ai", "forensics", "report"}
+
+
+def _connected(investigation_id: int, *, write: bool = False) -> ConnectedInvestigation:
+    row = db.session.get(ConnectedInvestigation, investigation_id)
+    if row is None or not can_read_case(current_user, row.case_id):
+        abort(404)
+    if write and not can_write_case(current_user, row.case_id):
+        abort(403)
+    return row
 
 
 def _case(case_id: int) -> Case:
@@ -60,6 +75,201 @@ def _package(package_id: int) -> InvestigationPackage:
 @investigation.get("/investigation")
 def command_center_route():
     return render_template("index.html", dashboard=command_center(current_user))
+
+
+@investigation.get("/cases-and-incidents")
+def detected_incidents():
+    """One read-only projection joining incidents, investigations, and cases."""
+    from app.monitoring.models import IncidentCandidate
+
+    cases = db.session.scalars(
+        case_scope_statement(current_user, include_research=True)
+        .order_by(Case.updated_at.desc(), Case.id.desc())
+    ).all()
+    case_ids = [case.id for case in cases]
+    incidents = db.session.scalars(
+        db.select(IncidentCandidate).where(
+            db.or_(IncidentCandidate.case_id.is_(None), IncidentCandidate.case_id.in_(case_ids or [-1]))
+        ).order_by(IncidentCandidate.updated_at.desc(), IncidentCandidate.id.desc())
+    ).all()
+    incident_by_case = {}
+    for item in incidents:
+        if item.case_id is not None:
+            incident_by_case.setdefault(item.case_id, item)
+    rows = []
+    for case in cases:
+        connected = case.connected_investigation
+        mfai = db.session.scalar(db.select(MFAIAnalysisRun).where(
+            MFAIAnalysisRun.case_id == case.id, MFAIAnalysisRun.status == "Completed"
+        ).order_by(MFAIAnalysisRun.completed_at.desc(), MFAIAnalysisRun.id.desc()))
+        report = db.session.scalar(db.select(ReportGenerationRun).where(
+            ReportGenerationRun.case_id == case.id,
+            ReportGenerationRun.status.in_(("Completed", "Completed With Warnings")),
+        ).order_by(ReportGenerationRun.completed_at.desc(), ReportGenerationRun.id.desc()))
+        findings = db.session.scalars(db.select(ForensicFinding).where(
+            ForensicFinding.case_id == case.id,
+            ForensicFinding.status.notin_(("Dismissed",)),
+        ).order_by(ForensicFinding.created_at.desc(), ForensicFinding.id.desc())).all()
+        incident = incident_by_case.get(case.id)
+        rows.append({"incident": incident, "investigation": connected, "case": case,
+                     "findings": findings, "mfai": mfai, "report": report})
+    for incident in incidents:
+        if incident.case_id is None:
+            rows.append({"incident": incident, "investigation": None, "case": None,
+                         "findings": [], "mfai": None, "report": None})
+    all_rows = rows
+    active_rows = [row for row in all_rows if row["case"] and row["case"].status in {"Open", "Under Investigation"}]
+    alert_rows = [row for row in all_rows if (row["incident"] and row["incident"].status in {"New", "Under Review", "Investigating"}) or any(f.status in {"New", "Under Review", "Needs More Evidence"} for f in row["findings"])]
+    counts = {"all": len(all_rows), "active": len(active_rows), "alerts": len(alert_rows)}
+    state = request.args.get("state", "all")
+    if state == "active":
+        rows = active_rows
+    elif state == "alerts":
+        rows = alert_rows
+    return render_template("investigation/detected_incidents.html", rows=rows, state=state, counts=counts)
+
+
+@investigation.route("/investigations/start", methods=["GET", "POST"])
+def connected_start():
+    if current_user.role not in {"Administrator", "Investigator"}:
+        abort(403)
+    from .connected import ConnectedInvestigationError, create_connected_investigation
+    form = ConnectedInvestigationForm()
+    if form.validate_on_submit():
+        submitted_url = form.application_url.data
+        submitted_connection_type = form.connection_type.data
+        try:
+            row = create_connected_investigation({
+                "investigation_title": form.investigation_title.data,
+                "application_name": form.application_name.data,
+                "application_url": form.application_url.data,
+                "connection_type": form.connection_type.data,
+            }, current_user)
+        except ConnectedInvestigationError as error:
+            flash(str(error), "error")
+        else:
+            if row.application_url != submitted_url.rstrip("/"):
+                flash("Tracking parameters and URL fragments were removed from the application URL.", "success")
+            if row.connection_type != submitted_connection_type:
+                flash("This external URL was saved in evidence-upload mode because connected collection is limited to the authorized local demonstration source.", "success")
+            flash(f"Investigation {row.investigation_reference} created. No application data is accessed until Analyze Application is selected.", "success")
+            return redirect(url_for("investigation.connected_workspace", investigation_id=row.id, tab="overview"))
+    elif request.method == "POST":
+        for errors in form.errors.values():
+            for error in errors:
+                flash(error, "error")
+    return render_template("investigation/connected_start.html", form=form)
+
+
+@investigation.get("/investigations/source-status")
+def source_status():
+    if current_user.role not in {"Administrator", "Investigator"}:
+        abort(403)
+    from .connected import connector_status
+    return jsonify(connector_status())
+
+
+@investigation.get("/investigations/current")
+def connected_current():
+    tab = request.args.get("tab", "overview")
+    if tab not in CONNECTED_TABS:
+        abort(404)
+    allowed = case_scope_statement(current_user, include_research=True).with_only_columns(Case.id).order_by(None)
+    row = db.session.scalar(db.select(ConnectedInvestigation).where(
+        ConnectedInvestigation.case_id.in_(allowed)
+    ).order_by(ConnectedInvestigation.updated_at.desc(), ConnectedInvestigation.id.desc()))
+    return redirect(url_for("investigation.connected_workspace", investigation_id=row.id, tab=tab)) if row else redirect(url_for("investigation.connected_start"))
+
+
+@investigation.get("/investigations/<int:investigation_id>")
+def connected_workspace(investigation_id: int):
+    row = _connected(investigation_id)
+    tab = request.args.get("tab", "overview")
+    if tab not in CONNECTED_TABS:
+        abort(404)
+    from .connected import workspace_data
+    review_form = ConnectedReviewForm(human_review_state=(
+        row.human_review_state if row.human_review_state != "PENDING" else "INCONCLUSIVE"
+    ), human_review_note=row.human_review_note)
+    return render_template("investigation/connected_workspace.html", investigation=row,
+        tab=tab, review_form=review_form, action_form=ActionForm(), **workspace_data(row))
+
+
+@investigation.post("/investigations/<int:investigation_id>/analyze")
+def connected_analyze(investigation_id: int):
+    row = _connected(investigation_id, write=True)
+    form = ActionForm()
+    if not form.validate_on_submit():
+        abort(400)
+    from .connected import ConnectedInvestigationError, analyze_application
+    try:
+        result = analyze_application(row, current_user)
+        if not result.get("limited"):
+            message = "Application analysis completed from preserved connector evidence."
+        elif result.get("evidence_ids"):
+            message = "Authorized investigator-supplied evidence analyzed; URL-only access remains limited."
+        else:
+            message = "URL-only investigation recorded with its evidence limitation."
+        flash(message, "success")
+    except ConnectedInvestigationError as error:
+        flash(str(error), "error")
+    return redirect(url_for("investigation.connected_workspace", investigation_id=row.id, tab="overview"))
+
+
+@investigation.post("/investigations/<int:investigation_id>/review")
+def connected_review(investigation_id: int):
+    row = _connected(investigation_id, write=True)
+    form = ConnectedReviewForm()
+    if not form.validate_on_submit():
+        flash("Select a valid review state and keep the note within 4,000 characters.", "error")
+    else:
+        from .connected import save_review
+        save_review(row, form.human_review_state.data, form.human_review_note.data, current_user)
+        flash("Human investigator review saved.", "success")
+    destination_tab = request.args.get("next", "ai")
+    if destination_tab not in {"ai", "report"}:
+        destination_tab = "ai"
+    return redirect(url_for("investigation.connected_workspace", investigation_id=row.id, tab=destination_tab))
+
+
+@investigation.post("/investigations/<int:investigation_id>/report")
+def connected_report(investigation_id: int):
+    row = _connected(investigation_id, write=True)
+    form = ActionForm()
+    if not form.validate_on_submit():
+        abort(400)
+    from .connected import ConnectedInvestigationError, generate_final_report
+    try:
+        report = generate_final_report(row, current_user)
+        flash(f"Final report {report.run_reference} generated and SHA-256 verified.", "success")
+    except ConnectedInvestigationError as error:
+        flash(str(error), "error")
+    return redirect(url_for("investigation.connected_workspace", investigation_id=row.id, tab="report"))
+
+
+@investigation.post("/investigations/<int:investigation_id>/report/verify")
+def connected_report_verify(investigation_id: int):
+    row = _connected(investigation_id, write=True)
+    form = ActionForm()
+    if not form.validate_on_submit() or row.report_run is None:
+        abort(400)
+    from app.reports.services import verify_pdf
+    status = verify_pdf(row.report_run)
+    flash(f"Final report integrity: {status}.", "success" if status == "Verified" else "error")
+    return redirect(url_for("investigation.connected_workspace", investigation_id=row.id, tab="report"))
+
+
+@investigation.post("/investigations/<int:investigation_id>/evidence/<int:evidence_id>/verify")
+def connected_evidence_verify(investigation_id: int, evidence_id: int):
+    row = _connected(investigation_id, write=True)
+    form = ActionForm()
+    item = db.session.scalar(db.select(Evidence).where(Evidence.id == evidence_id, Evidence.case_id == row.case_id))
+    if not form.validate_on_submit() or item is None:
+        abort(400)
+    from app.evidence.services import verify_evidence_integrity
+    status = verify_evidence_integrity(item, current_user.username)
+    flash(f"{item.evidence_number} integrity: {status}.", "success" if status == "Verified" else "error")
+    return redirect(url_for("investigation.connected_workspace", investigation_id=row.id, tab="evidence"))
 
 
 @investigation.get("/cases/<int:case_id>/lineage")
@@ -307,7 +517,11 @@ def presentation_mode():
     form = ActionForm()
     if not form.validate_on_submit():
         abort(400)
-    session["presentation_mode"] = not bool(session.get("presentation_mode"))
+    requested = request.form.get("mode")
+    if requested in {"on", "off"}:
+        session["presentation_mode"] = requested == "on"
+    else:
+        session["presentation_mode"] = not bool(session.get("presentation_mode"))
     destination = safe_next_url(request.form.get("next")) or url_for("investigation.command_center_route")
     return redirect(destination)
 

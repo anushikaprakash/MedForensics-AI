@@ -1,0 +1,176 @@
+{
+  "architecture": "GRU",
+  "dataset_counts": {
+    "dataset_source_feature": false,
+    "sealed": {
+      "JUICE_FINAL": "unopened",
+      "LANL_FINAL": "unopened",
+      "MERIDIAN_INTERNAL": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 70,
+          "FILE_RANSOMWARE_ACTIVITY": 70,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+          "NETWORK_ANOMALY": 70,
+          "NORMAL": 70,
+          "SUSPICIOUS_EHR_ACCESS": 70,
+          "SYSTEM_AVAILABILITY_INCIDENT": 70
+        },
+        "events": 3809,
+        "sequences": 490
+      }
+    },
+    "source_hashes": {
+      "capture_sha256": "976b32c37c5bd7f3faec783d55844495454a36ebc26ab323d59677fb2e4e3023",
+      "development_sha256": "7a1b348c832b1947102c4baac6e9ec92b830a389ba12f0216e5835583ad28811",
+      "final_holdout_sha256": "38321371274424b81df107815ac904df54d54a29f3c310f0194be90c26010b5c",
+      "split_rule": "session numeric suffix 001-036 train, 037-048 validation, 049-060 final; both behavior strata"
+    },
+    "split_strategy": {
+      "JUICE": "session numeric suffix 001-036 train, 037-048 validation, 049-060 final; both behavior strata",
+      "LANL": "separate day/time blocks plus disjoint SHA-256 actor and host bucket cohorts",
+      "MERIDIAN": "pre-existing simulation-run partitions with identity isolation"
+    },
+    "train": {
+      "JUICE": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 9,
+          "FILE_RANSOMWARE_ACTIVITY": 0,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+          "NETWORK_ANOMALY": 27,
+          "NORMAL": 36,
+          "SUSPICIOUS_EHR_ACCESS": 0,
+          "SYSTEM_AVAILABILITY_INCIDENT": 0
+        },
+        "events": 570,
+        "sequences": 72
+      },
+      "LANL": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 0,
+          "FILE_RANSOMWARE_ACTIVITY": 0,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+          "NETWORK_ANOMALY": 0,
+          "NORMAL": 92,
+          "SUSPICIOUS_EHR_ACCESS": 0,
+          "SYSTEM_AVAILABILITY_INCIDENT": 0
+        },
+        "events": 2225,
+        "sequences": 92
+      },
+      "MERIDIAN": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 260,
+          "FILE_RANSOMWARE_ACTIVITY": 260,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+          "NETWORK_ANOMALY": 260,
+          "NORMAL": 260,
+          "SUSPICIOUS_EHR_ACCESS": 260,
+          "SYSTEM_AVAILABILITY_INCIDENT": 260
+        },
+        "events": 14046,
+        "sequences": 1820
+      },
+      "combined": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 269,
+          "FILE_RANSOMWARE_ACTIVITY": 260,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+          "NETWORK_ANOMALY": 287,
+          "NORMAL": 388,
+          "SUSPICIOUS_EHR_ACCESS": 260,
+          "SYSTEM_AVAILABILITY_INCIDENT": 260
+        },
+        "events": 16841,
+        "sequences": 1984
+      }
+    },
+    "validation": {
+      "JUICE": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 3,
+          "FILE_RANSOMWARE_ACTIVITY": 0,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+          "NETWORK_ANOMALY": 9,
+          "NORMAL": 12,
+          "SUSPICIOUS_EHR_ACCESS": 0,
+          "SYSTEM_AVAILABILITY_INCIDENT": 0
+        },
+        "events": 190,
+        "sequences": 24
+      },
+      "LANL": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 0,
+          "FILE_RANSOMWARE_ACTIVITY": 0,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+          "NETWORK_ANOMALY": 0,
+          "NORMAL": 90,
+          "SUSPICIOUS_EHR_ACCESS": 0,
+          "SYSTEM_AVAILABILITY_INCIDENT": 0
+        },
+        "events": 2852,
+        "sequences": 90
+      },
+      "MERIDIAN": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 70,
+          "FILE_RANSOMWARE_ACTIVITY": 70,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+          "NETWORK_ANOMALY": 70,
+          "NORMAL": 70,
+          "SUSPICIOUS_EHR_ACCESS": 70,
+          "SYSTEM_AVAILABILITY_INCIDENT": 70
+        },
+        "events": 3808,
+        "sequences": 490
+      },
+      "combined": {
+        "classes": {
+          "AUTHENTICATION_ANOMALY": 73,
+          "FILE_RANSOMWARE_ACTIVITY": 70,
+          "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+          "NETWORK_ANOMALY": 79,
+          "NORMAL": 172,
+          "SUSPICIOUS_EHR_ACCESS": 70,
+          "SYSTEM_AVAILABILITY_INCIDENT": 70
+        },
+        "events": 6850,
+        "sequences": 604
+      }
+    },
+    "version": "4.1.0-research"
+  },
+  "dataset_manifest_sha256": "e6c291472546edad0da3b7c8197e7d35fea8281e3c0a213c5e4a1af5ed8be619",
+  "feature_count": 39,
+  "files": {
+    "architecture.json": "f27c1ce3a06663caa4d22019b9884f9b261bdfa1a46288b5d14713874bc8590a",
+    "feature_contract_v4_1.json": "1486ff8503bb957f0ed2427c823e637c9e875dc740da6a806c60ca148ffa867d",
+    "metadata.json": "96de107a8876b72cd9e61b01c24c0a77d68b4ee6b5ff605ca3eb2d691a2f19a6",
+    "ood_state.json": "286ad4360c4bef0d9c763a198814ecace47b8c4e9e176ab5a51fcd2cd46068da",
+    "weights.npz": "c54e94b463f36b87d4af8c195ec8ec1127eb0e93a36ed0c4791c4e8a6b5f650d"
+  },
+  "final_holdout_access_before_freeze": 0,
+  "final_holdout_evaluation_before_freeze": false,
+  "model_hash": "07a23d991a51a088babc67b45dc29696956ea33d079230c25dd3ce3c038f386f",
+  "model_name": "MFAI-Core v4.1 Domain-Generalized Sequence Intelligence",
+  "model_version": "4.1.0-research",
+  "parameter_count": 4294,
+  "pretrained": false,
+  "promoted": false,
+  "runtime_source_hashes": {
+    "audit.py": "ef88601474fc45f9bb1ff1a03730841905aaff71d9abf43398e1edd6e0693021",
+    "contracts.py": "bdae77af38df318708c1d5edf5168ee68de3fac3440121f94e8906b9a451645f",
+    "dataset.py": "ab2fff05234413bfe49222b342e35a4f50fa613c9ce6c7a9a26eebd78d24d414",
+    "evaluation.py": "4a4156d21384893ba2ff45360b9411d20298b46c7c9df37ea811426aee9d2193",
+    "features.py": "d9d317cef94e738f5476a2612e71fd2df2bcb51a5d16e55bfa4bee1095864b99",
+    "inference.py": "6bffca40c11b83b7de566b0eb648df3d410f7863a83f1f88023aa17c9422dfcc",
+    "models.py": "7df4aecb63f7f638eabd988c284e2a667c6a216bb6857b0c00e5bc80806e907f",
+    "training.py": "af88028cc43307e6549b7e39ca5d6a93ce8f38fc68eddc58ca5bee5a35c6f398"
+  },
+  "selection_partition": "V4.1 VALIDATION only",
+  "sequence_policy": {
+    "maximum_events": 32,
+    "ordering": "chronological",
+    "window_seconds": 900
+  }
+}

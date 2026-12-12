@@ -23,7 +23,14 @@ def config_dict(configuration):
 
 
 def snapshot_hash(context, configuration):
-    payload = {"context": context, "configuration": config_dict(configuration)}
+    # ``Case.updated_at`` is an ORM bookkeeping timestamp. Creating the report
+    # records themselves can advance it even though no forensic source changed,
+    # which made a newly generated report immediately appear stale. The actual
+    # case fields, evidence, events, findings, reviews, tools, and configuration
+    # remain in the snapshot and still detect material changes.
+    stable_context = json.loads(json.dumps(context, default=str))
+    stable_context.get("case", {}).pop("updated", None)
+    payload = {"context": stable_context, "configuration": config_dict(configuration)}
     return hashlib.sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str).encode()
     ).hexdigest()

@@ -1,91 +1,52 @@
-# Professor demonstration — final research interface
+# Final professor demonstration
 
-Use synthetic evidence only. Start MedForensics on port 5077 and the separate Meridian application on 5088 using FINAL_OPERATION_GUIDE.md. Keep both running. Open HTTP login, not a template file; never display passwords or secrets on the projector.
+Use only the local services in this guide. OWASP Juice Shop is an **authorized external validation application** at `http://127.0.0.1:3000`; MedForensics runs at `http://127.0.0.1:5077`.
 
-## Rehearse first
+## Before the presentation
 
-1. Sign in and select **Feature Status**. Check current MFAI and tool availability: a historical test does not mean a tool or original file is present today.
-2. Select **Training History**. Confirm lineage checks and frozen model identity. Do not retrain or evaluate locked-test rows.
-3. Prepare a new Meridian package or known synthetic log, plus a genuine PCAP or benign YARA fixture for specialist analysis.
-4. Use a dedicated synthetic case. Historical tool originals may be missing; upload fresh authorized fixtures as new evidence, never replacements.
-5. Keep a previously generated, clearly labelled synthetic report as fallback. Never present it as an operation just completed live.
+Open PowerShell in the project directory and run:
 
-## 15–20 minute presentation
+```powershell
+.\scripts\start_final_demo.ps1
+.\scripts\verify_final_demo.ps1
+```
 
-| Click | Show | Explain |
-|---|---|---|
-| How It Works | Ten connected steps with status and links | “This supports investigation from preserved evidence to a traceable report.” |
-| Demonstration Mode → Investigation context → Show this case | Your next step | “Progress comes from saved records, not an auto-completed demo.” |
-| Meridian Workflow → Open Meridian | Independent source application | “Meridian generates synthetic hospital activity; no patient data is used.” |
-| Live Monitoring | Received, normalized, rule and MFAI states | “Authenticated polling crosses an API boundary; the two applications do not share a database.” |
-| Incident Inbox → open candidate | Correlation basis and evidence buffer | “Rules and context create the candidate; AI alone cannot. A human decides whether to create a case.” |
-| Create Case & Preserve Evidence | Incident-origin case, SHA-256 evidence, events, timeline and findings | “The source window and analysis provenance arrive without manual re-entry.” |
-| Generate/finish a Meridian scenario and export its evidence package | Package and manifest | “Ground truth is separate from inference evidence.” |
-| Import Meridian Package → choose package/destination → Validate and import package | Receipt and case reference | “The importer validates structure and hashes before preserving files.” |
-| Case Workspace → Evidence → View → Verify Integrity | Source SHA-256, result and audit trail | “We rehash preserved bytes. Missing bytes cannot be declared intact.” |
-| Parse Evidence → Events | Parsed count, warnings and source links | “Parsing standardizes events, not accusations.” |
-| Timeline → Build Timeline | Sequence and source references | “Chronology retains uncertainty and provenance.” |
-| Findings → run detection → View | Rule, reasons and supporting events | “Explicit rules are independent of learned predictions.” |
-| AI Insights → Analyze Event | Local inference and seven scores | “Our frozen local network uses 41 inputs and no external AI API.” |
-| View Predictions → Review AI Result | Event, evidence, context count/cutoff/hash, model identity and sensitivities | “This is a persisted, reviewable result; sensitivities are not causal proof.” |
-| Forensic Tools → Use TShark in a case (PCAP), or Use YARA in a case (benign fixture) → Start verified tool workflow | Tool version, captured result and before/after hashes | “A real specialist executable supplies independent analysis.” |
-| Review AI Result → select review + note → Save review; review findings/claims too | Human assessment | “AI suggestion is not a confirmed incident. The investigator owns the conclusion.” |
-| Custody / Provenance | Connected source and derived records | “Results trace back to their inputs.” |
-| Reports → Configure Report → relevant sections → Generate Report | Completed report including stored MFAI and evidence-gap warnings | “The report consumes saved v3 results, without silently rerunning the model.” |
-| Report verification and permitted downloads | Integrity result and manifest | “Report integrity and evidence integrity are different checks.” |
+The second command must end with `DEMO ENVIRONMENT READY`. The pinned Juice Shop image is `bkimminich/juice-shop:v20.3.0`, already cached locally. No internet download or manually entered environment variable is required.
 
-An existing timeline uses **Rebuild Timeline**. Use the visible detection action for the case's current state. To prove a fresh operation, show its new run reference/output, not only a dashboard.
+## Live presentation
 
-## Explain what you built
+1. **Start services.** Show the two URLs printed by `start_final_demo.ps1`.
+2. **Open Juice Shop.** Visit `http://127.0.0.1:3000` and explain that it is a separate, deliberately vulnerable local application used with authorization.
+3. **Open MedForensics.** Visit `http://127.0.0.1:5077`, sign in, and show the Dashboard.
+4. **Start Investigation.** Select **Start Investigation**. The form is prefilled with **Juice Shop External Validation**, **OWASP Juice Shop**, and `http://127.0.0.1:3000`.
+5. **Verify the connector.** Show **Source Connector Status = CONNECTED**. If needed, select **Retry connection check**. It must finish as `CONNECTED`, `OFFLINE`, `LIMITED`, or `ERROR`; it never remains at `CHECKING`.
+6. **Confirm authorization.** Select the authorization checkbox and create the investigation. Explain that arbitrary remote URLs receive limited mode and cannot use this connector.
+7. **Collect and analyze.** On Overview, select **Collect & Analyze Live Activity**. MedForensics performs a benign control session and a controlled suspicious session against the local service, recording actual HTTP requests and responses.
+8. **Show the case.** Point out the new Investigation ID and Case ID. This run does not reuse a Meridian case.
+9. **Show evidence.** Open **Evidence**. Show the two canonical JSON artifacts, SHA-256 values, `Verified` integrity, collection method, provenance, and event links.
+10. **Show the timeline.** Explain that source timestamps are sorted chronologically with stable event-ID tie breaking. Each event links to preserved evidence.
+11. **Show event MFAI.** Open **AI Analysis**. Show persisted seven-class scores and the frozen event-model hash. Explain that model output is advisory.
+12. **Show sequence MFAI.** Open technical sequence details. The benign-only stage uses seven events; the combined stage uses 23 events and the frozen 39-feature contract. Do not promise a label before the model runs.
+13. **Explain correlation.** Compare the normal control result with the combined result. The final verified run produced `NO_CORRELATED_ATTACK` for the normal sequence and `CORRELATED_ATTACK_CHAIN` after failed logins, successful login, and rapid requests. These are persisted model results, not hard-coded labels.
+14. **Show forensic tools.** Open **Forensics**. YARA runs on compatible JSON evidence. Autopsy, Volatility, TShark, Wireshark, and ExifTool truthfully show **NO COMPATIBLE EVIDENCE** for this HTTP-artifact workflow, while the environment verifier separately confirms all six tools are installed.
+15. **Complete human review.** In **AI Analysis**, choose `INCONCLUSIVE` (or another supported decision justified by your review), enter a note, and save it. Explain that the investigator owns the conclusion.
+16. **Generate the PDF.** Open **Report** and generate the final forensic PDF. Open Report Details and show the page count, stored SHA-256, and `Verified` state.
+17. **Download the PDF.** Select **Download Report (PDF)**. It is a real `application/pdf` file generated from persisted records.
+18. **Verify report integrity.** Select **Verify Integrity**. Explain that MedForensics re-reads the finalized PDF; the downloaded-byte hash must equal the stored report hash.
 
-“The application organizes cases, preserves originals, normalizes events, reconstructs timelines, runs explainable rules, coordinates external tools, stores local AI predictions and human reviews, and generates traceable reports. Our own local MFAI network was trained on synthetic Meridian data. Autopsy, Volatility, TShark/Wireshark, YARA and ExifTool are third-party forensic tools we integrated, not tools we invented.”
+## What to say about the model
 
-## Show training without source code
+“The event classifier and final sequence model are frozen. The sequence model accepts exactly 39 ordered features, verifies its model bundle before inference, and does not receive the Juice Shop source name as a label. Correlation uses separately hash-verified frozen logic. MedForensics preserves the source evidence, stores every prediction and relationship, and requires a human decision.”
 
-Open **Model Information → Training History**:
+## Honest limitations
 
-- Dataset v3.0.0: 24,200 training, 6,400 validation, 3,200 robustness, 4,800 locked-test samples; 38,600 total.
-- Six candidates; C32_WEIGHTED selected. Architecture 41 → 32 → 16 → 8 → 7; 2,071 parameters.
-- One-time locked test: 85.35% accuracy, 88.03% macro F1, 93.99% balanced accuracy, **34.79% normal false-positive rate**.
-- Hash checks connect manifest, configuration/candidate/weights, freeze, evaluation and application bundle.
-- The final evaluation date is recorded; a separately unrecorded training date is not invented.
+- The collector uses bounded local HTTP instrumentation because a localhost packet capture is not required for this workflow; no PCAP is claimed.
+- No disk or memory image is collected, so Autopsy and Volatility have no compatible evidence in this investigation.
+- Juice Shop is an independent validation application, not a hospital or production healthcare system.
+- MFAI classifications and correlation are research outputs that require investigator review.
 
-Say: “This is a synthetic research prototype, not validated autonomous hospital defense. Normal false positives and occasional missed anomalies require review. The page checks release records without training or opening locked-test rows.”
+Stop the two demo services afterward with:
 
-## Likely questions
-
-**Is this ChatGPT?** No. MFAI is a local small neural network with a frozen bundle. The optional assistant is separate.
-
-**How do you know it ran?** Show run reference, event/evidence links, seven scores, timestamp, operator, model hash and context fingerprint. Repeating identical analysis reuses its result; explicit reanalysis is separate.
-
-**Is it always correct?** No. Show false-positive metrics and counterexamples. The existing acceptance record includes a repeated-login probe classified NORMAL; do not hide it or promise a particular live prediction.
-
-**Is there live hospital monitoring?** There is authenticated continuous monitoring of the separate synthetic Meridian environment. Real EHR, SIEM, Active Directory and medical-device gateway connectors are explicitly not configured; this is not a hospital deployment.
-
-**Does launching Autopsy prove completion?** No. Show handoff, real desktop ingest, genuine export and imported receipt. Wireshark is an interactive companion; TShark captures reportable output. Demonstrating every tool live takes longer than this presentation.
-
-**How will it improve?** Use authorized representative data, investigate false positives/misses, strengthen features and independent validation, then version a new model/dataset with a fresh untouched holdout. Preserve frozen v3. Design any future hospital connector explicitly.
-
-## Safe recovery
-
-### Saved live verification example (23 September 2026)
-
-The local case **MF-2026-0019 — Phase A live verification - synthetic 2026-09-23** was created through the authenticated browser, not by inserting pretend results. Find it through Cases, or select it in Demonstration Mode.
-
-- Authentication evidence EV-2026-0057: uploaded original, verified SHA-256, six normalized events.
-- Timeline TL-2026-0019; detection DR-2026-0014 with two findings.
-- Six persisted MFAI predictions. MFAI-2026-000007 was inspected and reviewed as INCONCLUSIVE for the UI acceptance exercise. It predicted NORMAL; this is not concealed or relabelled as an anomaly.
-- YARA FTR-2026-000008: one benign managed-rule marker match.
-- TShark FTR-2026-000009 and ExifTool FTR-2026-000010: actual completed CLI workflows on repository synthetic fixtures.
-- The generated “Phase A live synthetic verification report” is available under the case's Reports. Its PDF passed Verify PDF Integrity and downloaded as a valid PDF (21,440 bytes in this run).
-
-The example demonstrates operation, not a completed incident investigation: not every finding/prediction has a substantive review, and specialist evidence does not automatically become parsed log events. Rehearse fresh actions if you want to claim a live result during the presentation. The browser receipt is `outputs/closure-a/live-workflow.json`.
-
-- Unreachable site: check process/port before changing configuration.
-- Rejected login: use the issued account; avoid repeated guesses or disabling security.
-- Unavailable model: show Local MFAI Status; do not claim success or bypass verification.
-- Missing/unsupported evidence: choose a fresh compatible synthetic source and explain.
-- Unavailable tool: show its status and, if useful, a clearly identified historical report.
-- Unexpected prediction: inspect scores/context/source and record an honest review.
-
-Full guide: FINAL_USER_GUIDE.md. Use the dated Phase A verification receipt for test counts, not an older phase's numbers.
+```powershell
+.\scripts\stop_final_demo.ps1
+```

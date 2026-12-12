@@ -260,7 +260,11 @@ def test_fresh_migration_creates_provenance_table(tmp_path):
     with application.app_context():
         upgrade(directory=str(migrations))
         columns = {row[1] for row in db.session.execute(db.text("PRAGMA table_info(digital_twin_artifact_imports)"))}
+        sequence_columns = {row[1] for row in db.session.execute(db.text("PRAGMA table_info(mfai_sequence_runs)"))}
+        membership_columns = {row[1] for row in db.session.execute(db.text("PRAGMA table_info(mfai_sequence_event_links)"))}
         revision = db.session.execute(db.text("SELECT version_num FROM alembic_version")).scalar_one()
         assert {"simulation_session_id", "case_id", "evidence_id", "artifact_id", "artifact_sha256"} <= columns
-        assert revision == "k24a20260923"
+        assert {"model_hash", "context_fingerprint", "attack_chain_probability", "review_state"} <= sequence_columns
+        assert {"normalized_event_id", "sequence_position", "membership_probability", "membership_state"} <= membership_columns
+        assert revision == "m29a20261010"
         db.engine.dispose()

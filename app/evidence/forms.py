@@ -2,8 +2,8 @@
 
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileRequired
-from wtforms import RadioField, SelectField, StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Length
+from wtforms import DateTimeLocalField, RadioField, SelectField, StringField, SubmitField, TextAreaField
+from wtforms.validators import DataRequired, Length, Optional
 
 from app.models import EVIDENCE_TYPES
 
@@ -42,6 +42,18 @@ class EvidenceUploadForm(FlaskForm):
         validators=[Length(max=4000)],
         filters=[strip_optional],
     )
+    collection_method = StringField(
+        "Collection method", validators=[Length(max=160)], filters=[strip_optional]
+    )
+    collected_at = DateTimeLocalField(
+        "Collection timestamp", format="%Y-%m-%dT%H:%M", validators=[Optional()]
+    )
+    acquisition_information = TextAreaField(
+        "Acquisition information", validators=[Length(max=4000)], filters=[strip_optional]
+    )
+    provenance = TextAreaField(
+        "Provenance", validators=[Length(max=4000)], filters=[strip_optional]
+    )
     submit = SubmitField("Upload evidence")
 
 
@@ -62,6 +74,18 @@ class EvidenceMetadataForm(FlaskForm):
     )
     notes = TextAreaField(
         "Notes", validators=[Length(max=4000)], filters=[strip_optional]
+    )
+    collection_method = StringField(
+        "Collection method", validators=[Length(max=160)], filters=[strip_optional]
+    )
+    collected_at = DateTimeLocalField(
+        "Collection timestamp", format="%Y-%m-%dT%H:%M", validators=[Optional()]
+    )
+    acquisition_information = TextAreaField(
+        "Acquisition information", validators=[Length(max=4000)], filters=[strip_optional]
+    )
+    provenance = TextAreaField(
+        "Provenance", validators=[Length(max=4000)], filters=[strip_optional]
     )
     submit = SubmitField("Save metadata")
 

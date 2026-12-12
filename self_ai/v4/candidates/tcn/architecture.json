@@ -1,0 +1,11 @@
+{
+  "class_outputs": 7,
+  "correlation_outputs": 3,
+  "family": "TCN",
+  "hidden_size": 12,
+  "input_features": 53,
+  "membership_output": 1,
+  "parameter_count": 2507,
+  "pretrained": false,
+  "training": "random initialization; exact supervised head gradients; SPSA encoder updates"
+}

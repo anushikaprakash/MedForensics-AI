@@ -1,0 +1,90 @@
+{
+  "development": {
+    "correlation_validation": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 73,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 79,
+        "NORMAL": 172,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "domains": {
+        "JUICE": 24,
+        "LANL": 90,
+        "MERIDIAN": 490
+      },
+      "events": 6850,
+      "sequences": 604
+    },
+    "hard_normal_expansion": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 0,
+        "FILE_RANSOMWARE_ACTIVITY": 0,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 0,
+        "NETWORK_ANOMALY": 0,
+        "NORMAL": 260,
+        "SUSPICIOUS_EHR_ACCESS": 0,
+        "SYSTEM_AVAILABILITY_INCIDENT": 0
+      },
+      "domains": {
+        "JUICE": 0,
+        "LANL": 0,
+        "MERIDIAN": 260
+      },
+      "events": 1937,
+      "sequences": 260
+    },
+    "train": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 269,
+        "FILE_RANSOMWARE_ACTIVITY": 260,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 260,
+        "NETWORK_ANOMALY": 287,
+        "NORMAL": 648,
+        "SUSPICIOUS_EHR_ACCESS": 260,
+        "SYSTEM_AVAILABILITY_INCIDENT": 260
+      },
+      "domains": {
+        "JUICE": 72,
+        "LANL": 92,
+        "MERIDIAN": 2080
+      },
+      "events": 18778,
+      "sequences": 2244
+    },
+    "validation": {
+      "classes": {
+        "AUTHENTICATION_ANOMALY": 73,
+        "FILE_RANSOMWARE_ACTIVITY": 70,
+        "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY": 70,
+        "NETWORK_ANOMALY": 79,
+        "NORMAL": 172,
+        "SUSPICIOUS_EHR_ACCESS": 70,
+        "SYSTEM_AVAILABILITY_INCIDENT": 70
+      },
+      "domains": {
+        "JUICE": 24,
+        "LANL": 90,
+        "MERIDIAN": 490
+      },
+      "events": 6850,
+      "sequences": 604
+    }
+  },
+  "excluded_historical_finals": [
+    "V4 LOCKED_TEST",
+    "V4.1 Meridian locked",
+    "V4.1 LANL final",
+    "V4.1 Juice final",
+    "V4.2 Meridian final",
+    "V4.2 LANL final",
+    "V4.2 Juice final"
+  ],
+  "new_final_specs": {
+    "JUICE_FINAL": "post-freeze sessions 085-108",
+    "LANL_FINAL": "day03 actor+host buckets 40-59, disjoint from all prior day03 final slices",
+    "MERIDIAN_FINAL": "post-freeze seed 5101909, new scenario/entity/host/device/IP identifiers"
+  }
+}

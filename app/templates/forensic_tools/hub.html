@@ -1,7 +1,32 @@
 {% extends "base.html" %}
-{% block title %}Forensic Tools | MedForensics AI{% endblock %}
+{% block title %}Forensic Tools | MedForensics{% endblock %}
 {% block content %}
-<header class="page-header page-header-actions"><div><p class="eyebrow">Verified external capability</p><h1>Forensic Tools</h1><p>MedForensics preserves and coordinates evidence. Specialist applications perform specialist analysis; only captured results count as completed runs.</p></div></header>
-<section class="guide-grid" aria-label="Tool availability">{% for tool in tool_cards %}<article class="detail-card"><h2>{{ tool.name }}</h2><p>{{ tool.purpose }}</p><p><strong>{{ tool.status }}</strong> · {{ tool.version or 'Version unavailable' }} · {{ tool.mode }}</p><p>{{ tool.formats }}</p><details><summary>How to use {{ tool.name }}</summary><p>{{ tool.how }}</p><p>Accepted extensions: {{ tool.extensions }}</p></details><a class="button button-primary" href="{{ url_for('guidance.choose_case',destination='forensic_tools.case_tools',tool=tool.id) }}">Use {{ tool.name }} in a case</a></article>{% endfor %}</section>
-<section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Truthful status</p><h2>Recent authorized runs</h2></div></div>{% if recent %}<div class="activity-list">{% for run in recent %}<a href="{{ url_for('forensic_tools.run_detail',run_id=run.id) }}"><span class="badge">{{ run.status }}</span><strong>{{ run.run_reference }} · {{ run.tool_name }}</strong><small>{{ run.case.case_number }} · {{ run.evidence.evidence_number }} · {{ run.started_at.strftime('%d %b %Y, %H:%M UTC') }}</small></a>{% endfor %}</div>{% else %}<p class="section-empty">No external-tool runs are visible yet. Choose Use … in a case above, then select compatible preserved evidence and start the workflow.</p>{% endif %}</section>
+<header class="tools-hero">
+  <div class="tools-original-art" aria-hidden="true"></div>
+  <div><p>FORENSIC ANALYSIS TOOLS</p><h1>Forensic Tools</h1><strong>MedForensics preserves and coordinates evidence.</strong><p class="tool-hero-description">Specialist applications perform forensic analysis; only<br>captured results count as completed runs.</p></div>
+</header>
+
+<section class="acquisition-hero">
+  <div class="acquisition-original-art" aria-hidden="true"></div>
+  <div><p>AUTHORIZED READ-ONLY PRESERVATION</p><h2>Forensic Acquisition</h2><p class="acquisition-description">Create a real byte-for-byte RAW/DD image from an authorized source file<br>or existing image. The source and image are independently hashed and<br>compared before an evidence record is created.</p><a class="black-pill" href="{{ url_for('forensic_tools.acquisition_create') }}">Create Forensic Image {{ icon('arrow') }}</a></div>
+
+</section>
+
+<section class="tool-section">
+  <header class="tool-section-heading"><h2>Forensic Analysis Tools</h2><details class="acquisition-capabilities"><summary>View acquisition capabilities</summary><div class="acquisition-truth" aria-label="Acquisition capability status"><span><strong>RAW/DD</strong><small>{{ acquisition_capabilities.raw_dd }}</small></span><span><strong>E01</strong><small>{{ acquisition_capabilities.e01 }}</small></span><span><strong>Physical device</strong><small>{{ acquisition_capabilities.physical }}</small></span></div></details></header>
+  <div class="tool-card-grid">
+    {% for tool in tool_cards %}
+    <article class="glass-card tool-card">
+      <div class="tool-image tool-image-{{ loop.index }}"></div>
+      <div><h3>{{ tool.name }}</h3><p>{{ tool.purpose }}</p><small>{{ tool.status }} · {{ tool.version or 'Version unavailable' }}</small><details><summary>How to use {{ tool.name }}</summary><p>{{ tool.how }}</p><small>Mode: {{ tool.mode }} · Accepted: {{ tool.extensions }}</small></details></div>
+      <a class="round-action" href="{{ url_for('guidance.choose_case', destination='forensic_tools.case_tools', tool=tool.id) }}" aria-label="Use {{ tool.name }}">{{ icon('arrow') }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% if recent or acquisitions %}<section class="tool-history-grid">
+  <article class="glass-card"><header><h2>Recent Authorized Runs</h2><span>•••</span></header>{% for run in recent[:4] %}<a class="history-row" href="{{ url_for('forensic_tools.run_detail', run_id=run.id) }}"><strong>{{ run.run_reference }} · {{ run.tool_name }}</strong><small>{{ run.case.case_number }} · {{ run.status }}</small><b>{{ icon('arrow') }}</b></a>{% else %}<p>No external-tool runs are visible yet.</p>{% endfor %}</article>
+  <article class="glass-card"><header><h2>Verified Acquisitions</h2><span>•••</span></header>{% for item in acquisitions[:4] %}<a class="history-row" href="{{ url_for('forensic_tools.acquisition_detail', acquisition_id=item.id) }}"><strong>{{ item.acquisition_reference }} · {{ item.image_format }}</strong><small>{{ item.case.case_number }} · {{ item.integrity_status }}</small><b>{{ icon('arrow') }}</b></a>{% else %}<p>No authorized forensic acquisition has been recorded.</p>{% endfor %}</article>
+</section>{% endif %}
 {% endblock %}

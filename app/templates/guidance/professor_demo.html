@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Professor Demo | MedForensics{% endblock %}
+{% block content %}
+<header class="page-header"><p class="eyebrow">Local synthetic demonstration</p><h1>Professor Demo</h1><p>Shortcuts to existing verified records. These buttons do not create, alter, or simulate investigation results.</p></header>
+<section class="detail-card"><div class="action-row">{% for label, destination, external in shortcuts %}{% if destination %}<a class="button {{ 'button-primary' if loop.index in (1,5) else 'button-secondary' }}" href="{{ destination }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ label }}</a>{% else %}<span class="button button-secondary" aria-disabled="true">{{ label }} — UNAVAILABLE</span>{% endif %}{% endfor %}</div></section>
+{% endblock %}

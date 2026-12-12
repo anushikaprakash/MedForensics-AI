@@ -1,0 +1,3659 @@
+{
+  "summary": {
+    "pages": 21,
+    "widths": [
+      1366,
+      1448,
+      1672
+    ],
+    "fontFloorPassed": true,
+    "twoFontsPassed": true,
+    "brandingPassed": true,
+    "overflowPassed": true,
+    "alignmentPassed": true,
+    "navGroups": [
+      {
+        "width": 1366,
+        "constantDockAndLinkBounds": true,
+        "height": 87.98672485351562
+      },
+      {
+        "width": 1448,
+        "constantDockAndLinkBounds": true,
+        "height": 87.98672485351562
+      },
+      {
+        "width": 1672,
+        "constantDockAndLinkBounds": true,
+        "height": 87.98672485351562
+      }
+    ]
+  },
+  "pages": [
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card account-settings-card",
+          "height": 471.3716735839844,
+          "width": 416.2168273925781,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "settings-hero",
+          "height": 471.3716735839844,
+          "width": 416.2168273925781,
+          "x": 460.1991271972656,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card security-card",
+          "height": 471.3716735839844,
+          "width": 416.2389221191406,
+          "x": 892.4114990234375,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card notifications-settings",
+          "height": 435.1106262207031,
+          "width": 416.2168273925781,
+          "x": 27.986724853515625,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card integrations-card",
+          "height": 435.1106262207031,
+          "width": 416.2168273925781,
+          "x": 460.1991271972656,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card theme-card",
+          "height": 435.1106262207031,
+          "width": 416.2389221191406,
+          "x": 892.4114990234375,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card system-preferences",
+          "height": 263.9822998046875,
+          "width": 416.2168273925781,
+          "x": 27.986724853515625,
+          "y": 1066.460205078125
+        },
+        {
+          "cls": "glass-card audit-preview",
+          "height": 263.9822998046875,
+          "width": 848.4512939453125,
+          "x": 460.1991271972656,
+          "y": 1066.460205078125
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Account Settings"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Settings"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Security & Authentication"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Integrations"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Theme Preferences"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "System Preferences"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Audit Log Preview"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 132.5885009765625,
+          "x": 311.3716735839844,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 88.4070816040039,
+          "x": 447.9424743652344,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 116.03982543945312,
+          "x": 540.3318481445312,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 93.93804931640624,
+          "x": 660.35400390625,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 104.97787475585938,
+          "x": 758.2743530273438,
+          "y": 684.8672485351562
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 116.03982543945312,
+          "x": 867.2344970703125,
+          "y": 684.8672485351562
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1466,
+      "small": [],
+      "title": "Settings | MedForensics",
+      "url": "/account",
+      "viewport": {
+        "clientWidth": 1336,
+        "height": 768,
+        "width": 1366
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "settings"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "command-left",
+          "height": 700.2212524414062,
+          "width": 371.3716735839844,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card lead-card",
+          "height": 268.252197265625,
+          "width": 371.3716735839844,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card overview-card",
+          "height": 411.9690246582031,
+          "width": 371.3716735839844,
+          "x": 27.986724853515625,
+          "y": 416.2389221191406
+        },
+        {
+          "cls": "command-hero",
+          "height": 700.2212524414062,
+          "width": 521.1504516601562,
+          "x": 417.3451232910156,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "command-right",
+          "height": 700.2212524414062,
+          "width": 352.16815185546875,
+          "x": 956.4822998046876,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card ai-card",
+          "height": 381.3274230957031,
+          "width": 352.16815185546875,
+          "x": 956.4822998046876,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card status-card",
+          "height": 301.90264892578125,
+          "width": 352.16815185546875,
+          "x": 956.4822998046876,
+          "y": 526.3052978515625
+        },
+        {
+          "cls": "glass-card risk-card",
+          "height": 279.6239013671875,
+          "width": 371.3716735839844,
+          "x": 27.986724853515625,
+          "y": 846.1947021484375
+        },
+        {
+          "cls": "glass-card recent-case-strip",
+          "height": 279.6239013671875,
+          "width": 891.3052978515625,
+          "x": 417.3451232910156,
+          "y": 846.1947021484375
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Lead Investigator"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Case Overview"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "MedForensics"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "22px",
+          "text": "Turning Medical Evidence into Safer Care."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "AI Analysis"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Investigation Status"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Risk Assessment"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Recent Cases"
+        }
+      ],
+      "links": [
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 132.5885009765625,
+          "x": 311.3716735839844,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 88.4070816040039,
+          "x": 447.9424743652344,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 116.03982543945312,
+          "x": 540.3318481445312,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 93.93804931640624,
+          "x": 660.35400390625,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 104.97787475585938,
+          "x": 758.2743530273438,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 116.03982543945312,
+          "x": 867.2344970703125,
+          "y": 684.8672485351562
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1261,
+      "small": [],
+      "title": "Dashboard | MedForensics",
+      "url": "/",
+      "viewport": {
+        "clientWidth": 1336,
+        "height": 768,
+        "width": 1366
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "dashboard"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card cases-table-card",
+          "height": 819.7787475585938,
+          "width": 1280.6636962890625,
+          "x": 27.986724853515625,
+          "y": 382.964599609375
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Cases & Detected Incidents"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Detected incident is suspicious activity found by the platform. Investigation is the workingarea used to examine it. Case is the underlying forensic record."
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 132.5885009765625,
+          "x": 311.3716735839844,
+          "y": 684.8672485351562
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 88.4070816040039,
+          "x": 447.9424743652344,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 116.03982543945312,
+          "x": 540.3318481445312,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 93.93804931640624,
+          "x": 660.35400390625,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 104.97787475585938,
+          "x": 758.2743530273438,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 116.03982543945312,
+          "x": 867.2344970703125,
+          "y": 684.8672485351562
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1338,
+      "small": [],
+      "title": "Cases & Detected Incidents | MedForensics",
+      "url": "/cases-and-incidents",
+      "viewport": {
+        "clientWidth": 1336,
+        "height": 768,
+        "width": 1366
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "cases"
+    },
+    {
+      "branding": [],
+      "cards": [],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "48px",
+          "text": "Final E2E Meridian Investigation 2026-10-12"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "24px",
+          "text": "Evidence Inventory"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "24px",
+          "text": "Event Timeline"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 132.5885009765625,
+          "x": 311.3716735839844,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 88.4070816040039,
+          "x": 447.9424743652344,
+          "y": 684.8672485351562
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 116.03982543945312,
+          "x": 540.3318481445312,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 93.93804931640624,
+          "x": 660.35400390625,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 104.97787475585938,
+          "x": 758.2743530273438,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 116.03982543945312,
+          "x": 867.2344970703125,
+          "y": 684.8672485351562
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 10142,
+      "small": [],
+      "title": "INV-2026-0007 | MedForensics",
+      "url": "/investigations/7?tab=evidence",
+      "viewport": {
+        "clientWidth": 1336,
+        "height": 768,
+        "width": 1366
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "evidence"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 418.893798828125,
+          "x": 27.986724853515625,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 418.893798828125,
+          "x": 458.8716735839844,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 418.893798828125,
+          "x": 889.7566528320312,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 194.73451232910156,
+          "width": 418.893798828125,
+          "x": 27.986724853515625,
+          "y": 923.6725463867188
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 194.73451232910156,
+          "width": 418.893798828125,
+          "x": 458.8716735839844,
+          "y": 923.6725463867188
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 194.73451232910156,
+          "width": 418.893798828125,
+          "x": 889.7566528320312,
+          "y": 923.6725463867188
+        },
+        {
+          "cls": "glass-card",
+          "height": 335.97344970703125,
+          "width": 633.8274536132812,
+          "x": 27.986724853515625,
+          "y": 1131.393798828125
+        },
+        {
+          "cls": "glass-card",
+          "height": 335.97344970703125,
+          "width": 633.8495483398438,
+          "x": 674.8009033203125,
+          "y": 1131.393798828125
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Forensic Tools"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Specialist applications perform forensic analysis; onlycaptured results count as completed runs."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "36px",
+          "text": "Forensic Acquisition"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "22px",
+          "text": "Forensic Analysis Tools"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Recent Authorized Runs"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Verified Acquisitions"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 132.5885009765625,
+          "x": 311.3716735839844,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 88.4070816040039,
+          "x": 447.9424743652344,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 116.03982543945312,
+          "x": 540.3318481445312,
+          "y": 684.8672485351562
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 93.93804931640624,
+          "x": 660.35400390625,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 104.97787475585938,
+          "x": 758.2743530273438,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 116.03982543945312,
+          "x": 867.2344970703125,
+          "y": 684.8672485351562
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1602,
+      "small": [],
+      "title": "Forensic Tools | MedForensics",
+      "url": "/forensic-tools",
+      "viewport": {
+        "clientWidth": 1336,
+        "height": 768,
+        "width": 1366
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "forensic-tools"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card report-source-panel",
+          "height": 442.27874755859375,
+          "width": 418.2300720214844,
+          "x": 27.986724853515625,
+          "y": 802.8982543945312
+        },
+        {
+          "cls": "glass-card evidence-metrics-panel",
+          "height": 442.27874755859375,
+          "width": 418.2300720214844,
+          "x": 459.20355224609375,
+          "y": 802.8982543945312
+        },
+        {
+          "cls": "glass-card report-actions-panel",
+          "height": 442.27874755859375,
+          "width": 418.2300720214844,
+          "x": 890.4203491210938,
+          "y": 802.8982543945312
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "FINAL FORENSIC REPORT"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Meridian Digital Hospital · INV-2026-0007 \n\n\n VERIFIED"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Report Source Summary"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Key Evidence Metrics"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Report Actions"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 132.5885009765625,
+          "x": 311.3716735839844,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 88.4070816040039,
+          "x": 447.9424743652344,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 116.03982543945312,
+          "x": 540.3318481445312,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 93.93804931640624,
+          "x": 660.35400390625,
+          "y": 684.8672485351562
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 104.97787475585938,
+          "x": 758.2743530273438,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 116.03982543945312,
+          "x": 867.2344970703125,
+          "y": 684.8672485351562
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1380,
+      "small": [],
+      "title": "Final Forensic Report | MedForensics",
+      "url": "/investigations/7?tab=report",
+      "viewport": {
+        "clientWidth": 1336,
+        "height": 768,
+        "width": 1366
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "report"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card investigation-setup",
+          "height": 640.177001953125,
+          "width": 720.6858520507812,
+          "x": 27.986724853515625,
+          "y": 307.9867248535156
+        },
+        {
+          "cls": "glass-card connector-live-card",
+          "height": 425.2654724121094,
+          "width": 545.9734497070312,
+          "x": 762.6548461914062,
+          "y": 307.9867248535156
+        },
+        {
+          "cls": "glass-card connection-type-card",
+          "height": 194.35841369628903,
+          "width": 545.9734497070312,
+          "x": 762.6548461914062,
+          "y": 747.2344970703125
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Start Investigation"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Identify the application and connect to the trusted evidence source. A URL aloneis not forensic access — MedForensics uses authorized connectors for verified,read-only analysis."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Investigation Setup"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Meridian Connector Status"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Connection Type"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 132.5885009765625,
+          "x": 311.3716735839844,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 88.4070816040039,
+          "x": 447.9424743652344,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 116.03982543945312,
+          "x": 540.3318481445312,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 93.93804931640624,
+          "x": 660.35400390625,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 104.97787475585938,
+          "x": 758.2743530273438,
+          "y": 684.8672485351562
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 116.03982543945312,
+          "x": 867.2344970703125,
+          "y": 684.8672485351562
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1084,
+      "small": [],
+      "title": "Start Investigation | MedForensics",
+      "url": "/investigations/start",
+      "viewport": {
+        "clientWidth": 1336,
+        "height": 768,
+        "width": 1366
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "start"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card account-settings-card",
+          "height": 471.3716735839844,
+          "width": 443.5840759277344,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "settings-hero",
+          "height": 471.3716735839844,
+          "width": 443.606201171875,
+          "x": 487.5663757324219,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card security-card",
+          "height": 471.3716735839844,
+          "width": 443.5840759277344,
+          "x": 947.1681518554688,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card notifications-settings",
+          "height": 404.4026489257813,
+          "width": 443.5840759277344,
+          "x": 27.986724853515625,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card integrations-card",
+          "height": 404.4026489257813,
+          "width": 443.606201171875,
+          "x": 487.5663757324219,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card theme-card",
+          "height": 404.4026489257813,
+          "width": 443.5840759277344,
+          "x": 947.1681518554688,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card system-preferences",
+          "height": 263.9822998046875,
+          "width": 443.5840759277344,
+          "x": 27.986724853515625,
+          "y": 1035.752197265625
+        },
+        {
+          "cls": "glass-card audit-preview",
+          "height": 263.9822998046875,
+          "width": 903.1858520507812,
+          "x": 487.5663757324219,
+          "y": 1035.752197265625
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1362.78759765625,
+        "x": 27.986724853515625,
+        "y": 982.035400390625
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Account Settings"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Settings"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Security & Authentication"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Integrations"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Theme Preferences"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "System Preferences"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Audit Log Preview"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 149.2920379638672,
+          "x": 311.3716735839844,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 99.5575180053711,
+          "x": 464.6460266113281,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 130.64158630371094,
+          "x": 568.1858520507812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 105.75221252441406,
+          "x": 702.8097534179688,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 118.2079620361328,
+          "x": 812.5442504882812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 130.66371154785156,
+          "x": 934.7344970703124,
+          "y": 1002.035400390625
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1435,
+      "small": [],
+      "title": "Settings | MedForensics",
+      "url": "/account",
+      "viewport": {
+        "clientWidth": 1418,
+        "height": 1086,
+        "width": 1448
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "settings"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "command-left",
+          "height": 700.2212524414062,
+          "width": 395.1991271972656,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card lead-card",
+          "height": 253.7610626220703,
+          "width": 395.1991271972656,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card overview-card",
+          "height": 426.4601745605469,
+          "width": 395.1991271972656,
+          "x": 27.986724853515625,
+          "y": 401.7477722167969
+        },
+        {
+          "cls": "command-hero",
+          "height": 700.2212524414062,
+          "width": 556.8583984375,
+          "x": 441.1725769042969,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "command-right",
+          "height": 700.2212524414062,
+          "width": 374.7566223144531,
+          "x": 1016.0177001953124,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card ai-card",
+          "height": 381.3274230957031,
+          "width": 374.7566223144531,
+          "x": 1016.0177001953124,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card status-card",
+          "height": 301.90264892578125,
+          "width": 374.7566223144531,
+          "x": 1016.0177001953124,
+          "y": 526.3052978515625
+        },
+        {
+          "cls": "glass-card risk-card",
+          "height": 279.6239013671875,
+          "width": 395.1991271972656,
+          "x": 27.986724853515625,
+          "y": 846.1947021484375
+        },
+        {
+          "cls": "glass-card recent-case-strip",
+          "height": 279.6239013671875,
+          "width": 949.6017456054688,
+          "x": 441.1725769042969,
+          "y": 846.1947021484375
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1362.78759765625,
+        "x": 27.986724853515625,
+        "y": 982.035400390625
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Lead Investigator"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Case Overview"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "MedForensics"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "22px",
+          "text": "Turning Medical Evidence into Safer Care."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "AI Analysis"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Investigation Status"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Risk Assessment"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Recent Cases"
+        }
+      ],
+      "links": [
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 149.2920379638672,
+          "x": 311.3716735839844,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 99.5575180053711,
+          "x": 464.6460266113281,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 130.64158630371094,
+          "x": 568.1858520507812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 105.75221252441406,
+          "x": 702.8097534179688,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 118.2079620361328,
+          "x": 812.5442504882812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 130.66371154785156,
+          "x": 934.7344970703124,
+          "y": 1002.035400390625
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1261,
+      "small": [],
+      "title": "Dashboard | MedForensics",
+      "url": "/",
+      "viewport": {
+        "clientWidth": 1418,
+        "height": 1086,
+        "width": 1448
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "dashboard"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card cases-table-card",
+          "height": 819.7787475585938,
+          "width": 1362.78759765625,
+          "x": 27.986724853515625,
+          "y": 382.964599609375
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1362.78759765625,
+        "x": 27.986724853515625,
+        "y": 982.035400390625
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Cases & Detected Incidents"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Detected incident is suspicious activity found by the platform. Investigation is the workingarea used to examine it. Case is the underlying forensic record."
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 149.2920379638672,
+          "x": 311.3716735839844,
+          "y": 1002.035400390625
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 99.5575180053711,
+          "x": 464.6460266113281,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 130.64158630371094,
+          "x": 568.1858520507812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 105.75221252441406,
+          "x": 702.8097534179688,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 118.2079620361328,
+          "x": 812.5442504882812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 130.66371154785156,
+          "x": 934.7344970703124,
+          "y": 1002.035400390625
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1338,
+      "small": [],
+      "title": "Cases & Detected Incidents | MedForensics",
+      "url": "/cases-and-incidents",
+      "viewport": {
+        "clientWidth": 1418,
+        "height": 1086,
+        "width": 1448
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "cases"
+    },
+    {
+      "branding": [],
+      "cards": [],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1362.78759765625,
+        "x": 27.986724853515625,
+        "y": 982.035400390625
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "48px",
+          "text": "Final E2E Meridian Investigation 2026-10-12"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "24px",
+          "text": "Evidence Inventory"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "24px",
+          "text": "Event Timeline"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 149.2920379638672,
+          "x": 311.3716735839844,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 99.5575180053711,
+          "x": 464.6460266113281,
+          "y": 1002.035400390625
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 130.64158630371094,
+          "x": 568.1858520507812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 105.75221252441406,
+          "x": 702.8097534179688,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 118.2079620361328,
+          "x": 812.5442504882812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 130.66371154785156,
+          "x": 934.7344970703124,
+          "y": 1002.035400390625
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 10118,
+      "small": [],
+      "title": "INV-2026-0007 | MedForensics",
+      "url": "/investigations/7?tab=evidence",
+      "viewport": {
+        "clientWidth": 1418,
+        "height": 1086,
+        "width": 1448
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "evidence"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 446.2610473632813,
+          "x": 27.986724853515625,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 446.2610473632813,
+          "x": 486.2389221191406,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 446.2831726074219,
+          "x": 944.4911499023438,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 446.2610473632813,
+          "x": 27.986724853515625,
+          "y": 923.6725463867188
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 446.2610473632813,
+          "x": 486.2389221191406,
+          "y": 923.6725463867188
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 175.2433624267578,
+          "width": 446.2831726074219,
+          "x": 944.4911499023438,
+          "y": 923.6725463867188
+        },
+        {
+          "cls": "glass-card",
+          "height": 335.97344970703125,
+          "width": 674.889404296875,
+          "x": 27.986724853515625,
+          "y": 1111.9027099609375
+        },
+        {
+          "cls": "glass-card",
+          "height": 335.97344970703125,
+          "width": 674.9114990234375,
+          "x": 715.8628540039062,
+          "y": 1111.9027099609375
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1362.78759765625,
+        "x": 27.986724853515625,
+        "y": 982.035400390625
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Forensic Tools"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Specialist applications perform forensic analysis; onlycaptured results count as completed runs."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "36px",
+          "text": "Forensic Acquisition"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "22px",
+          "text": "Forensic Analysis Tools"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Recent Authorized Runs"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Verified Acquisitions"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 149.2920379638672,
+          "x": 311.3716735839844,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 99.5575180053711,
+          "x": 464.6460266113281,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 130.64158630371094,
+          "x": 568.1858520507812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 105.75221252441406,
+          "x": 702.8097534179688,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 118.2079620361328,
+          "x": 812.5442504882812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 130.66371154785156,
+          "x": 934.7344970703124,
+          "y": 1002.035400390625
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1584,
+      "small": [],
+      "title": "Forensic Tools | MedForensics",
+      "url": "/forensic-tools",
+      "viewport": {
+        "clientWidth": 1418,
+        "height": 1086,
+        "width": 1448
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "forensic-tools"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card report-source-panel",
+          "height": 382.07965087890625,
+          "width": 445.5973510742187,
+          "x": 27.986724853515625,
+          "y": 802.8982543945312
+        },
+        {
+          "cls": "glass-card evidence-metrics-panel",
+          "height": 382.07965087890625,
+          "width": 445.5973510742187,
+          "x": 486.57080078125,
+          "y": 802.8982543945312
+        },
+        {
+          "cls": "glass-card report-actions-panel",
+          "height": 382.07965087890625,
+          "width": 445.6194763183594,
+          "x": 945.1548461914062,
+          "y": 802.8982543945312
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1362.78759765625,
+        "x": 27.986724853515625,
+        "y": 982.035400390625
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "FINAL FORENSIC REPORT"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Meridian Digital Hospital · INV-2026-0007 \n\n\n VERIFIED"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Report Source Summary"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Key Evidence Metrics"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Report Actions"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 149.2920379638672,
+          "x": 311.3716735839844,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 99.5575180053711,
+          "x": 464.6460266113281,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 130.64158630371094,
+          "x": 568.1858520507812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 105.75221252441406,
+          "x": 702.8097534179688,
+          "y": 1002.035400390625
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 118.2079620361328,
+          "x": 812.5442504882812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 130.66371154785156,
+          "x": 934.7344970703124,
+          "y": 1002.035400390625
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1321,
+      "small": [],
+      "title": "Final Forensic Report | MedForensics",
+      "url": "/investigations/7?tab=report",
+      "viewport": {
+        "clientWidth": 1418,
+        "height": 1086,
+        "width": 1448
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "report"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card investigation-setup",
+          "height": 592.21240234375,
+          "width": 767.4114990234375,
+          "x": 27.986724853515625,
+          "y": 307.9867248535156
+        },
+        {
+          "cls": "glass-card connector-live-card",
+          "height": 425.2654724121094,
+          "width": 581.3717041015625,
+          "x": 809.3805541992188,
+          "y": 307.9867248535156
+        },
+        {
+          "cls": "glass-card connection-type-card",
+          "height": 194.35841369628903,
+          "width": 581.3717041015625,
+          "x": 809.3805541992188,
+          "y": 747.2344970703125
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1362.78759765625,
+        "x": 27.986724853515625,
+        "y": 982.035400390625
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Start Investigation"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Identify the application and connect to the trusted evidence source. A URL aloneis not forensic access — MedForensics uses authorized connectors for verified,read-only analysis."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Investigation Setup"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Meridian Connector Status"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Connection Type"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 149.2920379638672,
+          "x": 311.3716735839844,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 99.5575180053711,
+          "x": 464.6460266113281,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 130.64158630371094,
+          "x": 568.1858520507812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 105.75221252441406,
+          "x": 702.8097534179688,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 118.2079620361328,
+          "x": 812.5442504882812,
+          "y": 1002.035400390625
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 130.66371154785156,
+          "x": 934.7344970703124,
+          "y": 1002.035400390625
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1086,
+      "small": [],
+      "title": "Start Investigation | MedForensics",
+      "url": "/investigations/start",
+      "viewport": {
+        "clientWidth": 1448,
+        "height": 1086,
+        "width": 1448
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "start"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card account-settings-card",
+          "height": 471.3716735839844,
+          "width": 518.1636962890625,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "settings-hero",
+          "height": 471.3716735839844,
+          "width": 518.1636962890625,
+          "x": 562.14599609375,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card security-card",
+          "height": 471.3716735839844,
+          "width": 518.1858520507812,
+          "x": 1096.3052978515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card notifications-settings",
+          "height": 404.4026489257813,
+          "width": 518.1636962890625,
+          "x": 27.986724853515625,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card integrations-card",
+          "height": 404.4026489257813,
+          "width": 518.1636962890625,
+          "x": 562.14599609375,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card theme-card",
+          "height": 404.4026489257813,
+          "width": 518.1858520507812,
+          "x": 1096.3052978515625,
+          "y": 615.35400390625
+        },
+        {
+          "cls": "glass-card system-preferences",
+          "height": 240,
+          "width": 518.1636962890625,
+          "x": 27.986724853515625,
+          "y": 1035.752197265625
+        },
+        {
+          "cls": "glass-card audit-preview",
+          "height": 240,
+          "width": 1052.3450927734375,
+          "x": 562.14599609375,
+          "y": 1035.752197265625
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Account Settings"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Settings"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Security & Authentication"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Integrations"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Theme Preferences"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "System Preferences"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Audit Log Preview"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 194.80088806152344,
+          "x": 311.3716735839844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 129.86724853515625,
+          "x": 510.1548767089844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 170.464599609375,
+          "x": 644.00439453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 138.00885009765625,
+          "x": 818.4512939453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 154.2256622314453,
+          "x": 960.4424438476562,
+          "y": 859.0265502929688
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 170.464599609375,
+          "x": 1118.650390625,
+          "y": 859.0265502929688
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1411,
+      "small": [],
+      "title": "Settings | MedForensics",
+      "url": "/account",
+      "viewport": {
+        "clientWidth": 1642,
+        "height": 943,
+        "width": 1672
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "settings"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "command-left",
+          "height": 673.893798828125,
+          "width": 460.0663757324219,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card lead-card",
+          "height": 240.59735107421875,
+          "width": 460.0663757324219,
+          "x": 27.986724853515625,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card overview-card",
+          "height": 413.29644775390625,
+          "width": 460.0663757324219,
+          "x": 27.986724853515625,
+          "y": 388.5840759277344
+        },
+        {
+          "cls": "command-hero",
+          "height": 673.893798828125,
+          "width": 654.181396484375,
+          "x": 506.0398254394531,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "command-right",
+          "height": 673.893798828125,
+          "width": 436.2831726074219,
+          "x": 1178.2080078125,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card ai-card",
+          "height": 355,
+          "width": 436.2831726074219,
+          "x": 1178.2080078125,
+          "y": 127.98672485351562
+        },
+        {
+          "cls": "glass-card status-card",
+          "height": 301.90264892578125,
+          "width": 436.2831726074219,
+          "x": 1178.2080078125,
+          "y": 499.9778747558594
+        },
+        {
+          "cls": "glass-card risk-card",
+          "height": 279.6239013671875,
+          "width": 460.0663757324219,
+          "x": 27.986724853515625,
+          "y": 819.8672485351562
+        },
+        {
+          "cls": "glass-card recent-case-strip",
+          "height": 279.6239013671875,
+          "width": 1108.4512939453125,
+          "x": 506.0398254394531,
+          "y": 819.8672485351562
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Lead Investigator"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Case Overview"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "MedForensics"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "22px",
+          "text": "Turning Medical Evidence into Safer Care."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "AI Analysis"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Investigation Status"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Risk Assessment"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Recent Cases"
+        }
+      ],
+      "links": [
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 194.80088806152344,
+          "x": 311.3716735839844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 129.86724853515625,
+          "x": 510.1548767089844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 170.464599609375,
+          "x": 644.00439453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 138.00885009765625,
+          "x": 818.4512939453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 154.2256622314453,
+          "x": 960.4424438476562,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 170.464599609375,
+          "x": 1118.650390625,
+          "y": 859.0265502929688
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1236,
+      "small": [],
+      "title": "Dashboard | MedForensics",
+      "url": "/",
+      "viewport": {
+        "clientWidth": 1642,
+        "height": 943,
+        "width": 1672
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "dashboard"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card cases-table-card",
+          "height": 819.7787475585938,
+          "width": 1586.50439453125,
+          "x": 27.986724853515625,
+          "y": 382.964599609375
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Cases & Detected Incidents"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Detected incident is suspicious activity found by the platform. Investigation is the workingarea used to examine it. Case is the underlying forensic record."
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 194.80088806152344,
+          "x": 311.3716735839844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 129.86724853515625,
+          "x": 510.1548767089844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 170.464599609375,
+          "x": 644.00439453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 138.00885009765625,
+          "x": 818.4512939453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 154.2256622314453,
+          "x": 960.4424438476562,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 170.464599609375,
+          "x": 1118.650390625,
+          "y": 859.0265502929688
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1338,
+      "small": [],
+      "title": "Cases & Detected Incidents | MedForensics",
+      "url": "/cases-and-incidents",
+      "viewport": {
+        "clientWidth": 1642,
+        "height": 943,
+        "width": 1672
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "cases"
+    },
+    {
+      "branding": [],
+      "cards": [],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "48px",
+          "text": "Final E2E Meridian Investigation 2026-10-12"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "24px",
+          "text": "Evidence Inventory"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "24px",
+          "text": "Event Timeline"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 194.80088806152344,
+          "x": 311.3716735839844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 129.86724853515625,
+          "x": 510.1548767089844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 170.464599609375,
+          "x": 644.00439453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 138.00885009765625,
+          "x": 818.4512939453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 154.2256622314453,
+          "x": 960.4424438476562,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 170.464599609375,
+          "x": 1118.650390625,
+          "y": 859.0265502929688
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 9863,
+      "small": [],
+      "title": "INV-2026-0007 | MedForensics",
+      "url": "/investigations/7?tab=evidence",
+      "viewport": {
+        "clientWidth": 1642,
+        "height": 943,
+        "width": 1672
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "evidence"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card tool-card",
+          "height": 151.2610626220703,
+          "width": 520.8406982421875,
+          "x": 27.986724853515625,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 151.2610626220703,
+          "width": 520.8406982421875,
+          "x": 560.818603515625,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 151.2610626220703,
+          "width": 520.8406982421875,
+          "x": 1093.650390625,
+          "y": 736.4380493164062
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 151.2610626220703,
+          "width": 520.8406982421875,
+          "x": 27.986724853515625,
+          "y": 899.6902465820312
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 151.2610626220703,
+          "width": 520.8406982421875,
+          "x": 560.818603515625,
+          "y": 899.6902465820312
+        },
+        {
+          "cls": "glass-card tool-card",
+          "height": 151.2610626220703,
+          "width": 520.8406982421875,
+          "x": 1093.650390625,
+          "y": 899.6902465820312
+        },
+        {
+          "cls": "glass-card",
+          "height": 335.97344970703125,
+          "width": 786.747802734375,
+          "x": 27.986724853515625,
+          "y": 1063.93798828125
+        },
+        {
+          "cls": "glass-card",
+          "height": 335.97344970703125,
+          "width": 786.7698974609375,
+          "x": 827.7212524414062,
+          "y": 1063.93798828125
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Forensic Tools"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Specialist applications perform forensic analysis; onlycaptured results count as completed runs."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "36px",
+          "text": "Forensic Acquisition"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "22px",
+          "text": "Forensic Analysis Tools"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Recent Authorized Runs"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Verified Acquisitions"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 194.80088806152344,
+          "x": 311.3716735839844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 129.86724853515625,
+          "x": 510.1548767089844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 170.464599609375,
+          "x": 644.00439453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 138.00885009765625,
+          "x": 818.4512939453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 154.2256622314453,
+          "x": 960.4424438476562,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 170.464599609375,
+          "x": 1118.650390625,
+          "y": 859.0265502929688
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1536,
+      "small": [],
+      "title": "Forensic Tools | MedForensics",
+      "url": "/forensic-tools",
+      "viewport": {
+        "clientWidth": 1642,
+        "height": 943,
+        "width": 1672
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "forensic-tools"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card report-source-panel",
+          "height": 382.07965087890625,
+          "width": 520.177001953125,
+          "x": 27.986724853515625,
+          "y": 665.7301025390625
+        },
+        {
+          "cls": "glass-card evidence-metrics-panel",
+          "height": 382.07965087890625,
+          "width": 520.177001953125,
+          "x": 561.1504516601562,
+          "y": 665.7301025390625
+        },
+        {
+          "cls": "glass-card report-actions-panel",
+          "height": 382.07965087890625,
+          "width": 520.177001953125,
+          "x": 1094.314208984375,
+          "y": 665.7301025390625
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "FINAL FORENSIC REPORT"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Meridian Digital Hospital · INV-2026-0007 \n\n\n VERIFIED"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Report Source Summary"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Key Evidence Metrics"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Report Actions"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 194.80088806152344,
+          "x": 311.3716735839844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 129.86724853515625,
+          "x": 510.1548767089844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 170.464599609375,
+          "x": 644.00439453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 138.00885009765625,
+          "x": 818.4512939453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": true,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 154.2256622314453,
+          "x": 960.4424438476562,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 170.464599609375,
+          "x": 1118.650390625,
+          "y": 859.0265502929688
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1183,
+      "small": [],
+      "title": "Final Forensic Report | MedForensics",
+      "url": "/investigations/7?tab=report",
+      "viewport": {
+        "clientWidth": 1642,
+        "height": 943,
+        "width": 1672
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "report"
+    },
+    {
+      "branding": [],
+      "cards": [
+        {
+          "cls": "glass-card investigation-setup",
+          "height": 592.21240234375,
+          "width": 894.6902465820312,
+          "x": 27.986724853515625,
+          "y": 307.9867248535156
+        },
+        {
+          "cls": "glass-card connector-live-card",
+          "height": 401.2831726074219,
+          "width": 677.8097534179688,
+          "x": 936.6593017578124,
+          "y": 307.9867248535156
+        },
+        {
+          "cls": "glass-card connection-type-card",
+          "height": 194.35841369628903,
+          "width": 677.8097534179688,
+          "x": 936.6593017578124,
+          "y": 723.252197265625
+        }
+      ],
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "headings": [
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "19px",
+          "text": "Notifications"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "52px",
+          "text": "Start Investigation"
+        },
+        {
+          "font": "\"Courier New\", monospace",
+          "size": "16px",
+          "text": "Identify the application and connect to the trusted evidence source. A URL aloneis not forensic access — MedForensics uses authorized connectors for verified,read-only analysis."
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Investigation Setup"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Meridian Connector Status"
+        },
+        {
+          "font": "\"Times New Roman\", serif",
+          "size": "23px",
+          "text": "Connection Type"
+        }
+      ],
+      "links": [
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/",
+          "text": "Dashboard",
+          "width": 194.80088806152344,
+          "x": 311.3716735839844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/cases-and-incidents",
+          "text": "Cases",
+          "width": 129.86724853515625,
+          "x": 510.1548767089844,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=evidence",
+          "text": "Evidence",
+          "width": 170.464599609375,
+          "x": 644.00439453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/forensic-tools",
+          "text": "Tools",
+          "width": 138.00885009765625,
+          "x": 818.4512939453125,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/investigations/current?tab=report",
+          "text": "Reports",
+          "width": 154.2256622314453,
+          "x": 960.4424438476562,
+          "y": 859.0265502929688
+        },
+        {
+          "active": false,
+          "height": 47.986724853515625,
+          "href": "/account",
+          "text": "Settings",
+          "width": 170.464599609375,
+          "x": 1118.650390625,
+          "y": 859.0265502929688
+        }
+      ],
+      "paddingBottom": "136px",
+      "pageOverflow": false,
+      "scrollHeight": 1053,
+      "small": [],
+      "title": "Start Investigation | MedForensics",
+      "url": "/investigations/start",
+      "viewport": {
+        "clientWidth": 1642,
+        "height": 943,
+        "width": 1672
+      },
+      "collisions": [],
+      "minimumRenderedFontPx": 14,
+      "visibleOverflow": [],
+      "page": "start"
+    }
+  ],
+  "history": [
+    {
+      "page": "/cases-and-incidents",
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "links": [
+        {
+          "text": "Dashboard",
+          "x": 311.3716735839844,
+          "y": 684.8672485351562,
+          "width": 132.5885009765625,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Cases",
+          "x": 447.9424743652344,
+          "y": 684.8672485351562,
+          "width": 88.4070816040039,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Evidence",
+          "x": 540.3318481445312,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Tools",
+          "x": 660.35400390625,
+          "y": 684.8672485351562,
+          "width": 93.93804931640624,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Reports",
+          "x": 758.2743530273438,
+          "y": 684.8672485351562,
+          "width": 104.97787475585938,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Settings",
+          "x": 867.2344970703125,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        }
+      ],
+      "small": [],
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "pageOverflow": false,
+      "branding": []
+    },
+    {
+      "page": "/forensic-tools",
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "links": [
+        {
+          "text": "Dashboard",
+          "x": 311.3716735839844,
+          "y": 684.8672485351562,
+          "width": 132.5885009765625,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Cases",
+          "x": 447.9424743652344,
+          "y": 684.8672485351562,
+          "width": 88.4070816040039,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Evidence",
+          "x": 540.3318481445312,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Tools",
+          "x": 660.35400390625,
+          "y": 684.8672485351562,
+          "width": 93.93804931640624,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Reports",
+          "x": 758.2743530273438,
+          "y": 684.8672485351562,
+          "width": 104.97787475585938,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Settings",
+          "x": 867.2344970703125,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        }
+      ],
+      "small": [],
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "pageOverflow": false,
+      "branding": []
+    },
+    {
+      "page": "/cases-and-incidents",
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "links": [
+        {
+          "text": "Dashboard",
+          "x": 311.3716735839844,
+          "y": 684.8672485351562,
+          "width": 132.5885009765625,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Cases",
+          "x": 447.9424743652344,
+          "y": 684.8672485351562,
+          "width": 88.4070816040039,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Evidence",
+          "x": 540.3318481445312,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Tools",
+          "x": 660.35400390625,
+          "y": 684.8672485351562,
+          "width": 93.93804931640624,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Reports",
+          "x": 758.2743530273438,
+          "y": 684.8672485351562,
+          "width": 104.97787475585938,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Settings",
+          "x": 867.2344970703125,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        }
+      ],
+      "small": [],
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "pageOverflow": false,
+      "branding": []
+    },
+    {
+      "page": "/forensic-tools",
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "links": [
+        {
+          "text": "Dashboard",
+          "x": 311.3716735839844,
+          "y": 684.8672485351562,
+          "width": 132.5885009765625,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Cases",
+          "x": 447.9424743652344,
+          "y": 684.8672485351562,
+          "width": 88.4070816040039,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Evidence",
+          "x": 540.3318481445312,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Tools",
+          "x": 660.35400390625,
+          "y": 684.8672485351562,
+          "width": 93.93804931640624,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Reports",
+          "x": 758.2743530273438,
+          "y": 684.8672485351562,
+          "width": 104.97787475585938,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Settings",
+          "x": 867.2344970703125,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        }
+      ],
+      "small": [],
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "pageOverflow": false,
+      "branding": []
+    },
+    {
+      "page": "/forensic-tools",
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1280.6636962890625,
+        "x": 27.986724853515625,
+        "y": 664.8672485351562
+      },
+      "links": [
+        {
+          "text": "Dashboard",
+          "x": 311.3716735839844,
+          "y": 684.8672485351562,
+          "width": 132.5885009765625,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Cases",
+          "x": 447.9424743652344,
+          "y": 684.8672485351562,
+          "width": 88.4070816040039,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Evidence",
+          "x": 540.3318481445312,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Tools",
+          "x": 660.35400390625,
+          "y": 684.8672485351562,
+          "width": 93.93804931640624,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Reports",
+          "x": 758.2743530273438,
+          "y": 684.8672485351562,
+          "width": 104.97787475585938,
+          "height": 47.986724853515625
+        },
+        {
+          "text": "Settings",
+          "x": 867.2344970703125,
+          "y": 684.8672485351562,
+          "width": 116.03982543945312,
+          "height": 47.986724853515625
+        }
+      ],
+      "small": [],
+      "fonts": [
+        "\"Courier New\", monospace",
+        "\"Times New Roman\", serif"
+      ],
+      "pageOverflow": false,
+      "branding": []
+    }
+  ],
+  "clearance": [
+    {
+      "page": "settings",
+      "clearance": 31.9468994140625,
+      "contentBottom": 807.0796508789062,
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "dockTop": 839.0265502929688,
+      "maxScroll": 468,
+      "scrollY": 468.6725463867187
+    },
+    {
+      "page": "dashboard",
+      "clearance": 32.632781982421875,
+      "contentBottom": 806.3937683105469,
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "dockTop": 839.0265502929688,
+      "maxScroll": 293,
+      "scrollY": 293.09735107421875
+    },
+    {
+      "page": "cases",
+      "clearance": 31.327448844909668,
+      "contentBottom": 807.6991014480591,
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "dockTop": 839.0265502929688,
+      "maxScroll": 395,
+      "scrollY": 395.0442504882813
+    },
+    {
+      "page": "evidence",
+      "clearance": 45.50897216796875,
+      "contentBottom": 793.517578125,
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "dockTop": 839.0265502929688,
+      "maxScroll": 8920,
+      "scrollY": 8920.353515625
+    },
+    {
+      "page": "forensic-tools",
+      "clearance": 32.389373779296875,
+      "contentBottom": 806.6371765136719,
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "dockTop": 839.0265502929688,
+      "maxScroll": 593,
+      "scrollY": 593.2743530273438
+    },
+    {
+      "clearance": 31.924774169921875,
+      "contentBottom": 807.1017761230469,
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "dockTop": 839.0265502929688,
+      "maxScroll": 240,
+      "page": "report",
+      "scrollY": 240.7079620361328
+    },
+    {
+      "page": "start",
+      "clearance": 31.8583984375,
+      "contentBottom": 807.1681518554688,
+      "dock": {
+        "height": 87.98672485351562,
+        "width": 1586.50439453125,
+        "x": 27.986724853515625,
+        "y": 839.0265502929688
+      },
+      "dockTop": 839.0265502929688,
+      "maxScroll": 110,
+      "scrollY": 110.44247436523438
+    }
+  ],
+  "publicLogin": {
+    "branding": [],
+    "fonts": [
+      "\"Times New Roman\", serif",
+      "\"Courier New\", monospace"
+    ],
+    "pageOverflow": false,
+    "small": [],
+    "title": "Sign in · MedForensics"
+  },
+  "filterAudit": {
+    "shown": [
+      "Not generated\tINV-2026-0008\tMF-2026-0033\t\nOther\nMeridian Digital Hospital\n\tHigh\t2026-10-12 18:15:28\n2026-10-12 18:15:28\n\t0\tNot analyzed\t\nOpe"
+    ],
+    "url": "/cases-and-incidents?q=MF-2026-0033"
+  },
+  "detailsAudit": {
+    "cardHeight": 409.0486755371094,
+    "open": true,
+    "pageOverflow": false
+  },
+  "themeAudit": {
+    "dockBackground": "rgba(25, 27, 29, 0.91)",
+    "linkColor": "rgb(213, 216, 218)",
+    "theme": "dark"
+  },
+  "captureSizes": [
+    {
+      "page": "settings",
+      "height": 1500,
+      "scrollHeight": 1500,
+      "width": 1448
+    },
+    {
+      "page": "dashboard",
+      "height": 1280,
+      "scrollHeight": 1280,
+      "width": 1448
+    },
+    {
+      "page": "forensic-tools",
+      "height": 1600,
+      "scrollHeight": 1600,
+      "width": 1672
+    }
+  ]
+}

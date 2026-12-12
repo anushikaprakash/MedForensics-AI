@@ -180,6 +180,35 @@ def _v3_view(run: MFAIAnalysisRun, *, duplicate: bool = False) -> dict:
     }
 
 
+def v3_input_features(run: MFAIAnalysisRun) -> dict:
+    """Rebuild and disclose the 41 runtime inputs only when lineage still matches.
+
+    This is a read-only explanation helper.  It does not invoke inference and it
+    refuses to present current features as historical inputs if the saved case
+    context fingerprint or count no longer matches the persisted run.
+    """
+    if run.status != "Completed" or run.model_version != "3.0.0":
+        return {"verified": False, "count": 0, "expected": 41, "features": []}
+    try:
+        record, snapshot_hash, context_count = _v3_context(run.normalized_event)
+    except (KeyError, StopIteration, TypeError, ValueError):
+        return {"verified": False, "count": 0, "expected": 41, "features": []}
+    features = record.get("features", {})
+    verified = (
+        snapshot_hash == run.context_snapshot_hash
+        and context_count == run.context_event_count
+        and len(features) == 41
+    )
+    if not verified:
+        return {"verified": False, "count": 0, "expected": 41, "features": []}
+    return {
+        "verified": True,
+        "count": len(features),
+        "expected": 41,
+        "features": [{"name": name, "value": value} for name, value in features.items()],
+    }
+
+
 def _analyze_v3(event: NormalizedEvent, *, force_reanalysis: bool = False) -> dict:
     engine = _v3_engine(); feature_record, snapshot_hash, context_count = _v3_context(event)
     manifest = json.loads((engine.root / "MODEL_BUNDLE_MANIFEST.json").read_text(encoding="utf-8"))
@@ -278,9 +307,19 @@ def availability() -> dict:
 
 
 def analyze_case_for_report(case) -> list[dict]:
+    # Reporting is a read of persisted forensic-support records, not a new
+    # inference request.  Existing verified v3 results remain reportable when
+    # live inference is administratively disabled.
+    limit = max(1, min(int(current_app.config.get("MFAI_REPORT_MAX_EVENTS", 10)), 50))
+    persisted_v3 = db.session.scalars(db.select(MFAIAnalysisRun).where(
+        MFAIAnalysisRun.case_id == case.id,
+        MFAIAnalysisRun.status == "Completed",
+        MFAIAnalysisRun.model_version == "3.0.0",
+    ).order_by(MFAIAnalysisRun.created_at.desc(), MFAIAnalysisRun.id.desc()).limit(limit)).all()
+    if persisted_v3:
+        return [_v3_view(run) for run in reversed(persisted_v3)]
     if not is_enabled():
         return [{"status": "Unavailable", "reason": "MFAI-Core is disabled.", "disclaimer": DISCLAIMER}]
-    limit = max(1, min(int(current_app.config.get("MFAI_REPORT_MAX_EVENTS", 10)), 50))
     if _model_version() == "v3":
         runs = db.session.scalars(db.select(MFAIAnalysisRun).where(
             MFAIAnalysisRun.case_id == case.id, MFAIAnalysisRun.status == "Completed"

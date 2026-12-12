@@ -67,7 +67,7 @@ def test_bounded_collection_normalization_correlation_and_case_preservation(app,
 
 
 def test_monitoring_ui_is_visible_role_guarded_and_not_fake(client, app):
-    for path, text in (("/monitoring/live", b"Live Monitoring"), ("/monitoring/incidents", b"Incident Inbox"), ("/", b"Monitor Hospital")):
+    for path, text in (("/monitoring/live", b"Live Monitoring"), ("/monitoring/incidents", b"Incident Inbox"), ("/", b"Start Investigation")):
         response = client.get(path); assert response.status_code == 200 and text in response.data
     html = client.get("/monitoring/live").get_data(as_text=True)
     assert "EHR Connector" in html and "NOT CONFIGURED" in html and "No telemetry has been received" in html

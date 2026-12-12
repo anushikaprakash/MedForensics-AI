@@ -75,6 +75,11 @@ def test_v3_persists_reuses_reanalyzes_reviews_and_reports(client, app):
     run = db.session.scalar(db.select(MFAIAnalysisRun).where(MFAIAnalysisRun.normalized_event_id == event.id))
     assert run and run.model_version == "3.0.0" and run.review_state == "UNREVIEWED"
     assert len(json.loads(run.class_scores_json)) == 7 and run.model_hash
+    detail = client.get(f"/mfai/runs/{run.id}")
+    assert detail.status_code == 200
+    assert b"41 / 41 features created" in detail.data
+    assert b"VIEW INPUT FEATURES" in detail.data
+    assert detail.data.count(b"data-mfai-feature=") == 41
     second = client.post(f"/cases/{case.id}/mfai", data={"event_id": event.id})
     assert second.status_code == 200 and b"identical persisted result reused" in second.data
     assert db.session.scalar(db.select(db.func.count(MFAIAnalysisRun.id))) == 1

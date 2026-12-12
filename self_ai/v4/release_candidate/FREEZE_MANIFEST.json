@@ -1,0 +1,45 @@
+{
+  "dataset_counts": {
+    "locked_test_v4": 420,
+    "robustness_v4": 280,
+    "train_v4": 1400,
+    "validation_v4": 420
+  },
+  "dataset_manifest_hash": "926f792a6afbca9755a5a81127b4f81c31e3c508cf6fa7a79f85fe9a9d7eedb2",
+  "external_blind_evaluation_before_freeze": false,
+  "files": {
+    "architecture.json": "8fa2108d27dac80ed9ee3446e3c8c12684c6fd0b3baeab3daad560c6f1d16923",
+    "metadata.json": "7bdfd53da8b879947c7cc621e2a59d7a9a316b17e0543ea1705f4ccf044e814b",
+    "weights.npz": "f007068238d12e693e8fad26bc41e12fc256a248200ca9901526407f514b37d5"
+  },
+  "locked_test_access_before_freeze": 0,
+  "model_hash": "bca234607fefcd643f87e6e40500d59bf3892405a3608df2c91f0306afc844ce",
+  "model_name": "MFAI-Core v4 Sequence Intelligence",
+  "model_version": "4.0.0-research",
+  "pretrained": false,
+  "promoted": false,
+  "runtime_source_hashes": {
+    "adapters.py": "5284755f89ff67cab8a91eb7464a6f1e8f4035c0fe0aea51b35e021d5292e386",
+    "contracts.py": "8299fc929babfab883701972d467c077acd597d8520984cdea8e7992de1310fd",
+    "correlation.py": "cf647ac9f94366e86c3633389eabfd01948372391b7cf45ae75fcc63695417cc",
+    "dataset.py": "aaab476f17f8260a38861efd513d9d3131f80625846a3706c90145c36fdcbb6d",
+    "inference.py": "e0fcce82576b62267b818471f2de58b667904fa925b1bb1c91c0fd4279511d99",
+    "metrics.py": "a419efaa7e153b5795e7fb0347d9016ce1fe02348e84f5ef248f1b5368aa2a85",
+    "models.py": "a74e4d8e198a9b0ef4bed87c618eadb8e0536c15fc7de2b33311e7ae9c4d5a84",
+    "training.py": "d5919e9d1427227ebeb382f0d02a4425f37d46aaa922f4c40e5fd18fa1bd014e"
+  },
+  "sequence_policy": {
+    "eligible_relationship": "any shared actor/account, source, destination/host, device, session, evidence source, or case plus temporal proximity",
+    "maximum_events": 32,
+    "ordering": "ascending timestamp; stable event ID tie-break",
+    "window_seconds": 900
+  },
+  "thresholds": {
+    "correlation": 0.8,
+    "membership": 0.32,
+    "normal": 0.26,
+    "temperature": 0.65
+  },
+  "why_selected": "validation-only multi-objective ranking: NORMAL recall gate, macro F1, balanced accuracy, anomaly recall, correlation F1, then simplicity",
+  "winning_architecture": "GRU"
+}

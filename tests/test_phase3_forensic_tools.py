@@ -112,7 +112,8 @@ def test_real_exiftool_read_only_metadata(app):
         run = execute_cli(evidence, "exiftool", db.session.get(User, user_id))
         assert run.status == "Completed" and run.actual_execution
         assert "MedForensics Synthetic Lab" in run.structured_result_json
-        assert "SourceFile" not in run.structured_result_json
+        assert '"SourceFile": "metadata-input.png"' in run.structured_result_json
+        assert str(evidence_path(evidence)) not in run.structured_result_json
         assert evidence_path(evidence).read_bytes() == before
 
 
@@ -126,7 +127,7 @@ def test_volatility_rejects_non_memory_and_unknown_plugin(app):
 
 
 def test_autopsy_handoff_and_attested_import_parser(app):
-    case_id, evidence_id, user_id = seed_case(app, "yara_marker.txt")
+    case_id, evidence_id, user_id = seed_case(app, "synthetic_disk.img", "Disk / Logical Forensic Image")
     with app.app_context():
         evidence, user = db.session.get(Evidence, evidence_id), db.session.get(User, user_id)
         run = prepare_autopsy(evidence, user)
@@ -141,7 +142,7 @@ def test_autopsy_handoff_and_attested_import_parser(app):
 
 
 def test_autopsy_import_requires_investigator_attestation(app):
-    _, evidence_id, user_id = seed_case(app, "yara_marker.txt")
+    _, evidence_id, user_id = seed_case(app, "synthetic_disk.img", "Disk / Logical Forensic Image")
     with app.app_context():
         run = prepare_autopsy(db.session.get(Evidence, evidence_id), db.session.get(User, user_id))
         export = FileStorage(stream=io.BytesIO(f"Case,Name,Type\n{run.case.case_number},file.txt,File\n".encode()), filename="export.csv")
@@ -238,6 +239,16 @@ def test_completed_tool_provenance_is_in_report(app):
         report = generate_report(case, config)
         payload = json.loads((run_dir(report) / "report.json").read_text(encoding="utf-8"))
         assert run.run_reference in json.dumps(payload)
+        appendices = next(section for section in payload["sections"] if section["key"] == "appendices")
+        tool_result = next(
+            item for item in appendices["data"]["external_forensic_tool_results"]
+            if item["reference"] == run.run_reference
+        )
+        assert len(tool_result["structured_results"]) == run.result_count == 1
+        assert tool_result["structured_results"][0]["result"] == "match"
+        assert tool_result["interpretation"]["human_review_required"] is True
+        assert tool_result["artifacts"][0]["sha256"]
+        assert tool_result["custody"]
         assert any(link.reference_type == "Forensic Tool Run" and link.reference_id == run.id for link in report.references)
 
 

@@ -1,8 +1,18 @@
 <section class="mf-hero" aria-labelledby="hero-title">
-<div class="hero-environment" aria-hidden="true"></div>
-<div class="hero-copy"><h1 id="hero-title">Where<br>Healthcare Truth<br>Comes to <em>Light.</em></h1><p>Advanced digital forensics for a safer, more<br class="desktop-break"> transparent healthcare environment.</p>
-{% if current_user.role in ('Administrator','Investigator') %}<a class="investigation-button" href="{{ url_for('cases.create') }}">{{ icon('arrow') }}Start New Investigation</a>{% else %}<a class="investigation-button" href="{{ url_for('cases.list_cases') }}">{{ icon('arrow') }}View Investigations</a>{% endif %}</div>
-<img class="heart-art" src="{{ url_for('static',filename='images/dashboard/heart.webp') }}" alt="" width="300" height="426">
-<div class="hero-annotations" aria-hidden="true"><span>EVIDENCE</span><span>ANALYSIS</span><span>INTELLIGENCE</span><span>ACCOUNTABILITY</span><span>SAFER CARE</span><p>BECAUSE<br>LIVES DEPEND<br>ON THE TRUTH.</p></div>
+  <div class="hero-environment" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="hero-welcome">Welcome Back,</p>
+    <h1 id="hero-title">Where<br>Healthcare Truth<br>Comes to <em>Light.</em></h1>
+    <p>Advanced digital forensics for a safer, more<br class="desktop-break"> transparent healthcare environment.</p>
+    {% if current_user.role in ('Administrator','Investigator') %}
+      <a class="investigation-button" href="{{ url_for('investigation.connected_start') }}">{{ icon('arrow') }}Start Investigation</a>
+    {% else %}
+      <a class="investigation-button" href="{{ url_for('cases.list_cases') }}">{{ icon('arrow') }}View Investigations</a>
+    {% endif %}
+  </div>
+  <img class="heart-art" src="{{ url_for('static',filename='images/dashboard/heart-hero-v3.png') }}" alt="" width="1096" height="1638">
+  <div class="hero-annotations" aria-hidden="true">
+    <span>EVIDENCE</span><span>ANALYSIS</span><span>INTELLIGENCE</span><span>ACCOUNTABILITY</span><span>SAFER CARE</span>
+    <p>BECAUSE<br>LIVES DEPEND<br>ON THE TRUTH.</p>
+  </div>
 </section>
-

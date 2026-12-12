@@ -119,6 +119,41 @@ def test_only_authorized_baseline_phase9_phase11_and_phase12_weight_artifacts_ex
         ROOT / "experiments" / "phase11" / candidate_id / "weights.npz"
         for candidate_id in ("A1", "A2", "A3", "A4", "A5", "A6", "selected_reproduction")
     )
+    allowed.update({
+        ROOT / "v4/dataset/train_v4.npz",
+        ROOT / "v4/dataset/validation_v4.npz",
+        ROOT / "v4/dataset/robustness_v4.npz",
+        ROOT / "v4/dataset/locked_test_v4.npz",
+        ROOT / "v4/dataset/protected/locked_test_v4_truth.npz",
+        ROOT / "v4/candidates/lstm/weights.npz",
+        ROOT / "v4/candidates/gru/weights.npz",
+        ROOT / "v4/candidates/tcn/weights.npz",
+        ROOT / "v4/candidates/transformer_encoder/weights.npz",
+        ROOT / "v4/release_candidate/weights.npz",
+        ROOT / "v4_1/dataset/train_v4_1.npz",
+        ROOT / "v4_1/dataset/validation_v4_1.npz",
+        ROOT / "v4_1/dataset/internal_locked_v4_1.npz",
+        ROOT / "v4_1/dataset/protected/internal_locked_v4_1_truth.npz",
+        ROOT / "v4_1/candidates/domain_balanced_gru/weights.npz",
+        ROOT / "v4_1/release_candidate/weights.npz",
+            ROOT / "v4_2/dataset/train_v4_2.npz",
+            ROOT / "v4_2/dataset/validation_v4_2.npz",
+            ROOT / "v4_2/dataset/hard_normal_pool_v4_2.npz",
+            ROOT / "v4_2/dataset/protected/meridian_v42_final.npz",
+            ROOT / "v4_2/candidates/cross_domain_hierarchical_gru/weights.npz",
+            ROOT / "v4_2/candidates/cross_domain_hierarchical_gru/preprocessing.npz",
+            ROOT / "v4_2/release_candidate/weights.npz",
+            ROOT / "v4_2/release_candidate/preprocessing.npz",
+            ROOT / "final_mfai/dataset/hard_normal_expansion.npz",
+            ROOT / "final_mfai/dataset/train_final_mfai.npz",
+            ROOT / "final_mfai/dataset/validation_final_mfai.npz",
+            ROOT / "final_mfai/dataset/meridian_corr_dev_validation.npz",
+            ROOT / "final_mfai/dataset/lanl_corr_dev_validation.npz",
+            ROOT / "final_mfai/dataset/juice_corr_dev_validation.npz",
+            ROOT / "final_mfai/dataset/protected/meridian_final.npz",
+            ROOT / "final_mfai/release_candidate/weights.npz",
+            ROOT / "final_mfai/release_candidate/preprocessing.npz",
+    })
     checkpoint_files = [path for path in (ROOT / "checkpoints").rglob("*") if path.is_file() and path.name != ".gitkeep"]
     assert not [path for path in artifacts if path not in allowed]
     if artifacts:

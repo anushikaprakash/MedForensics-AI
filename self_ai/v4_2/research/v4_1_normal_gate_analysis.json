@@ -1,0 +1,125 @@
+{
+  "class_head_parameter_norm": 10.090291861290623,
+  "direct_macro_f1": 0.9443215211482402,
+  "direct_meridian_normal_recall": 0.6285714285714286,
+  "finding": "The V4.1 gate learned a bimodal Meridian-normal response. A substantial hard-normal mode saturates near anomaly probability 1.0, while LANL/Juice normals remain near zero. The direct head also confuses these sequences, proving that the regression is shared representation overlap rather than a threshold-only defect.",
+  "gate_fit": {
+    "epochs": 900,
+    "learning_rate": 0.018,
+    "weighted_binary_cross_entropy": 0.03474057261403599
+  },
+  "gate_output_distributions": {
+    "JUICE_ANOMALY": {
+      "maximum": 0.9999999997508708,
+      "mean": 0.9465628550220077,
+      "median": 0.9985913880672961,
+      "minimum": 0.7888215057387746,
+      "missing_or_default_rate": 0.0,
+      "percentiles": {
+        "1": 0.788832575359178,
+        "10": 0.7889766941303629,
+        "25": 0.9454883027986315,
+        "5": 0.7888768538407911,
+        "50": 0.9985913880672961,
+        "75": 0.9997622468383442,
+        "90": 0.9999999997507555,
+        "95": 0.9999999997508151,
+        "99": 0.9999999997508597
+      },
+      "sequences": 12,
+      "variance": 0.008268900907355036,
+      "zero_rate": 0.0
+    },
+    "JUICE_NORMAL": {
+      "maximum": 0.3581792583512393,
+      "mean": 0.08409817121709272,
+      "median": 0.03827167062450685,
+      "minimum": 5.7138845584593286e-05,
+      "missing_or_default_rate": 0.0,
+      "percentiles": {
+        "1": 5.7151277143375065e-05,
+        "10": 0.0005324007681540574,
+        "25": 0.004810625443853093,
+        "5": 5.720100337850219e-05,
+        "50": 0.03827167062450685,
+        "75": 0.06547931865143437,
+        "90": 0.32810171760356843,
+        "95": 0.3576852493028205,
+        "99": 0.35808045654155557
+      },
+      "sequences": 12,
+      "variance": 0.015462327584153918,
+      "zero_rate": 0.0
+    },
+    "LANL_NORMAL": {
+      "maximum": 1.59849896118671e-05,
+      "mean": 1.7761108822390603e-07,
+      "median": 9.357622968839299e-14,
+      "minimum": 9.357622968839299e-14,
+      "missing_or_default_rate": 0.0,
+      "percentiles": {
+        "1": 9.357622968839299e-14,
+        "10": 9.357622968839299e-14,
+        "25": 9.357622968839299e-14,
+        "5": 9.357622968839299e-14,
+        "50": 9.357622968839299e-14,
+        "75": 9.357622968839299e-14,
+        "90": 9.357622968839299e-14,
+        "95": 9.357622968839299e-14,
+        "99": 1.7583489405882166e-06
+      },
+      "sequences": 90,
+      "variance": 2.807564222356586e-12,
+      "zero_rate": 0.0
+    },
+    "MERIDIAN_ANOMALY": {
+      "maximum": 0.9999999999999065,
+      "mean": 0.990385893743138,
+      "median": 0.9999958752898563,
+      "minimum": 0.010102337334362665,
+      "missing_or_default_rate": 0.0,
+      "percentiles": {
+        "1": 0.7009133625824644,
+        "10": 0.9995064251432548,
+        "25": 0.9999261862897444,
+        "5": 0.9980254522935862,
+        "50": 0.9999958752898563,
+        "75": 0.9999999380384259,
+        "90": 0.9999999996767142,
+        "95": 0.9999999999586167,
+        "99": 0.9999999999977629
+      },
+      "sequences": 420,
+      "variance": 0.006391864342257128,
+      "zero_rate": 0.0
+    },
+    "MERIDIAN_NORMAL": {
+      "maximum": 0.999999998451014,
+      "mean": 0.36531409202048154,
+      "median": 0.006337696851750719,
+      "minimum": 3.0518155873512173e-13,
+      "missing_or_default_rate": 0.0,
+      "percentiles": {
+        "1": 4.727981547754244e-06,
+        "10": 0.0022393374077387574,
+        "25": 0.004227011705726777,
+        "5": 0.0007000828952699143,
+        "50": 0.006337696851750719,
+        "75": 0.9999999651198834,
+        "90": 0.9999999968696599,
+        "95": 0.9999999974457853,
+        "99": 0.9999999983396208
+      },
+      "sequences": 70,
+      "variance": 0.22432483603065187,
+      "zero_rate": 0.0
+    }
+  },
+  "gate_parameter_norm": 17.246582885755114,
+  "gated_macro_f1": 0.9568349615676841,
+  "gated_meridian_normal_recall": 0.6428571428571429,
+  "predictions_changed_by_gate": 9,
+  "status": "DEVELOPMENT DATA ONLY",
+  "threshold": 0.61,
+  "training_weighting": "domain-weighted ridge after GRU development; separate balanced normal/anomaly gate; equal total weight per domain"
+}

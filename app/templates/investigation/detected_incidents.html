@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Cases &amp; Detected Incidents | MedForensics{% endblock %}
+{% block content %}
+{% set query = request.args.get('q', '')|trim %}
+{% set severity = request.args.get('severity', '')|trim %}
+<header class="mono-page-hero cases-page-hero">
+  <p>OPERATIONAL VIEW</p>
+  <h1>Cases &amp; Detected Incidents</h1>
+  <p class="page-description">Detected incident is suspicious activity found by the platform. Investigation is the working<br>area used to examine it. Case is the underlying forensic record.</p>
+</header>
+
+<section class="case-summary-row">
+  <a href="{{ url_for('investigation.detected_incidents') }}"><strong>{{ counts.all }}</strong><span>Total Cases</span><b aria-hidden="true">{{ icon('arrow') }}</b></a>
+  <a href="{{ url_for('investigation.detected_incidents', state='active') }}"><strong>{{ counts.active }}</strong><span>Active Cases</span><b aria-hidden="true">{{ icon('arrow') }}</b></a>
+  <a href="{{ url_for('investigation.detected_incidents', state='alerts') }}"><strong>{{ counts.alerts }}</strong><span>Open Alerts</span><b aria-hidden="true">{{ icon('arrow') }}</b></a>
+</section>
+
+<section class="glass-card cases-table-card">
+  <form class="case-filter-bar" method="get" data-case-filter-form>
+    <label class="case-search">{{ icon('search') }}<span class="sr-only">Search cases</span><input name="q" value="{{ query }}" placeholder="Search by incident ID, case ID, source, or keywords…"></label>
+    <select name="period" aria-label="Time period"><option value="">All Time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+    <input type="hidden" name="state" value="{{ state }}">
+    <details class="case-more-filters"><summary>{{ icon('sliders') }}<span>More Filters</span>{{ icon('chevron') }}</summary><div><label>Severity<select name="severity" aria-label="Severity"><option value="">All Severities</option>{% for level in ['Critical','High','Medium','Low'] %}<option value="{{ level }}"{% if severity == level %} selected{% endif %}>{{ level }} Risk</option>{% endfor %}</select></label><button class="pale-button" type="submit">Apply Filters</button><button type="button" class="text-action" data-reset-case-filters>Reset filters</button></div></details>
+  </form>
+  <nav class="case-tabs" aria-label="Case state">
+    <a class="{{ 'active' if state == 'all' else '' }}" href="{{ url_for('investigation.detected_incidents', q=query, severity=severity) }}">All ({{ counts.all }})</a>
+    <a class="{{ 'active' if state == 'active' else '' }}" href="{{ url_for('investigation.detected_incidents', state='active', q=query, severity=severity) }}">Active ({{ counts.active }})</a>
+    <a class="{{ 'active' if state == 'alerts' else '' }}" href="{{ url_for('investigation.detected_incidents', state='alerts', q=query, severity=severity) }}">Open Alerts ({{ counts.alerts }})</a>
+    <button type="button" data-severity-filter="High">High Risk</button>
+    <button type="button" data-severity-filter="Medium">Medium Risk</button>
+    <button type="button" data-severity-filter="Low">Low Risk</button>
+  </nav>
+  <div class="mono-table-wrap"><table class="mono-data-table"><thead><tr><th>Incident ID</th><th>Investigation ID</th><th>Case ID</th><th>Incident Type / Source</th><th>Severity</th><th>First / Last Seen</th><th>Rules</th><th>MFAI Result</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for row in rows %}{% set incident=row.incident %}{% set investigation=row.investigation %}{% set case=row.case %}
+  <tr data-case-row data-first-seen="{{ (incident.first_seen if incident else case.created_at).isoformat() }}" data-severity="{{ incident.severity if incident else case.priority }}" data-search="{{ [incident.incident_number if incident else '', incident.title if incident else '', investigation.investigation_reference if investigation else '', investigation.application_name if investigation else '', case.case_number if case else '', case.title if case else '', case.incident_type if case else '', case.hospital_name if case else '']|join(' ')|lower }}">
+    <td>{{ incident.incident_number if incident else 'Not generated' }}</td>
+    <td>{% if investigation %}<a href="{{ url_for('investigation.connected_workspace', investigation_id=investigation.id) }}">{{ investigation.investigation_reference }}</a>{% else %}Not created{% endif %}</td>
+    <td>{% if case %}<a href="{{ url_for('cases.detail', case_id=case.id) }}">{{ case.case_number }}</a>{% else %}Not created{% endif %}</td>
+    <td><strong>{{ incident.title if incident else case.incident_type }}</strong><small>{{ investigation.application_name if investigation else (case.hospital_name if case else 'Monitoring source') }}</small></td>
+    <td><span class="severity-pill severity-{{ (incident.severity if incident else case.priority)|lower }}">{{ incident.severity if incident else case.priority }}</span></td>
+    <td>{{ (incident.first_seen if incident else case.created_at).strftime('%Y-%m-%d %H:%M:%S') }}<small>{{ (incident.last_seen if incident else case.updated_at).strftime('%Y-%m-%d %H:%M:%S') }}</small></td>
+    <td>{% if row.findings %}<details class="rule-details"><summary aria-label="Show {{ row.findings|length }} rule findings">{{ row.findings|length }}</summary><ul>{% for finding in row.findings %}<li>{{ finding.title }}</li>{% endfor %}</ul></details>{% else %}0{% endif %}</td>
+    <td>{% if row.mfai %}<strong>{{ row.mfai.predicted_class }}</strong><small>{{ '%.2f%%'|format(row.mfai.calibrated_confidence * 100) }}</small>{% else %}Not analyzed{% endif %}</td>
+    <td><span class="status-pill"><i></i>{{ case.status if case else incident.status }}</span></td>
+    <td>{% if investigation %}<a class="round-action" href="{{ url_for('investigation.connected_workspace', investigation_id=investigation.id) }}" aria-label="Open investigation">{{ icon('arrow') }}</a>{% elif case %}<a class="round-action" href="{{ url_for('cases.detail', case_id=case.id) }}" aria-label="Open case">{{ icon('arrow') }}</a>{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="10" class="empty-state">No authorized persisted cases or detected incidents are available.</td></tr>{% endfor %}
+  {% if rows %}<tr data-case-empty hidden><td colspan="10" class="empty-state">No persisted cases or incidents match the selected filters.</td></tr>{% endif %}
+  </tbody></table></div>
+  <p class="filter-result" data-filter-result role="status" aria-live="polite"></p>
+</section>
+{% endblock %}

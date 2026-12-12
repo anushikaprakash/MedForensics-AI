@@ -19,6 +19,8 @@ ENV/
 # Python packaging
 build/
 dist/
+release_staging/
+release_validation/
 *.egg-info/
 .eggs/
 
@@ -66,6 +68,9 @@ forensic_workspaces/
 # Workstation-installed forensic binaries/images are never web-deployment inputs.
 tools/forensic_runtime/
 forensic_worker_handoffs/
+# Generated local Meridian scenario packages are runtime evidence; selected
+# synthetic runs are copied explicitly into release staging when required.
+meridian_data/generated/digital-twin/SIM-*/
 *.db
 *.sqlite
 *.sqlite3

@@ -15,6 +15,7 @@
 .mf-sidebar .sidebar-nav a.selected .icon{color:#5bdcff}
 .mf-sidebar a:focus-visible,.sidebar-footer button:focus-visible{outline:2px solid #6ed9fa;outline-offset:-2px}
 .sidebar-footer{flex:0 0 auto;padding:8px 10px 12px;border-top:1px solid #294151;background:#091925}
+.sidebar-utilities{flex:0 1 auto;max-height:46%;overflow-y:auto;border-top:1px solid #294151;background:#0a1b28;scrollbar-width:thin}.sidebar-utilities details{margin:0}.sidebar-utilities summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;color:#b8cede;cursor:pointer;list-style:none;font:600 12px 'Segoe UI',sans-serif;letter-spacing:.5px}.sidebar-utilities summary::-webkit-details-marker{display:none}.sidebar-utilities summary>span:last-child{margin-left:auto;transition:transform .2s}.sidebar-utilities details[open] summary>span:last-child{transform:rotate(180deg)}.sidebar-utilities .utility-nav{display:grid;gap:2px;padding:0 10px 10px}.sidebar-utilities .utility-nav a{display:flex;align-items:center;gap:11px;min-height:38px;padding:0 16px;border:1px solid transparent;border-radius:8px;color:#9fb7c8;text-decoration:none;font:13px 'Segoe UI',sans-serif}.sidebar-utilities .utility-nav a:hover{background:#173246;color:#fff}.sidebar-utilities .utility-nav a.selected{background:#173b52;border-color:#31566e;color:#fff}.sidebar-utilities .utility-nav .icon,.sidebar-utilities summary .icon{width:17px;height:17px;flex-shrink:0;color:#7fa7c0}
 .sidebar-footer form{margin:0}
 .sidebar-footer button{cursor:pointer;color:#adc3d3;text-align:left}
 .sidebar-version{margin:8px 16px 0;color:#91a9ba;font:11px 'Segoe UI',sans-serif;line-height:1.5}
@@ -29,4 +30,18 @@
  .workspace-page .mf-sidebar.is-open,.dashboard-page .mf-sidebar.is-open{display:flex}
  .workspace-page main,.dashboard-page main{margin-left:0;overflow-x:auto}
  .workspace-page .mf-footer,.dashboard-page .mf-footer{margin-left:0;max-width:100%}
+}
+
+/* Keep all four normal navigation groups discoverable on common laptop heights. */
+.workspace-page .mf-sidebar .sidebar-brand,.dashboard-page .mf-sidebar .sidebar-brand{flex-basis:72px;padding-top:10px;padding-bottom:10px}
+.workspace-page .mf-sidebar .sidebar-nav,.dashboard-page .mf-sidebar .sidebar-nav{padding-top:4px;padding-bottom:6px;gap:0}
+.workspace-page .mf-sidebar .sidebar-nav h2,.dashboard-page .mf-sidebar .sidebar-nav h2{margin:6px 16px 1px;font-size:9px}
+.workspace-page .mf-sidebar .sidebar-nav a,.dashboard-page .mf-sidebar .sidebar-nav a{height:34px;min-height:34px;font-size:13px}
+.sidebar-utilities summary{min-height:42px}
+.sidebar-footer{padding-top:5px;padding-bottom:7px}
+.sidebar-footer button{min-height:34px}
+.sidebar-version{margin-top:4px;line-height:1.25}
+@media(max-width:760px){
+ .workspace-page .mf-sidebar .sidebar-nav a,.dashboard-page .mf-sidebar .sidebar-nav a{height:44px;min-height:44px;font-size:14px}
+ .workspace-page .mf-sidebar .sidebar-nav h2,.dashboard-page .mf-sidebar .sidebar-nav h2{margin-top:14px;margin-bottom:5px}
 }

@@ -1,0 +1,14 @@
+{
+  "access_count": 1,
+  "evaluation_count": 1,
+  "internal_locked_note": "Historical V3 locked partition; never used for V4.1 selection and evaluated after freeze.",
+  "juice_final_source": "research_evidence/mfai_v4_1_external/source/protected/juice_shop_v4_1_final_holdout.jsonl",
+  "juice_final_source_sha256": "38321371274424b81df107815ac904df54d54a29f3c310f0194be90c26010b5c",
+  "lanl_final_source": "lanl_wls_day03_final_holdout.jsonl.part",
+  "lanl_final_source_sha256": "e77c278a1751a7d0cd676301a64031590270fa23510f937db518b57e0e767977",
+  "model_hash": "07a23d991a51a088babc67b45dc29696956ea33d079230c25dd3ce3c038f386f",
+  "post_holdout_tuning": "NONE",
+  "report_sha256": "998ba2bfcc80ac90a1d8f919966fc00a33b6364419dc50d1f6c24cdd52d09df5",
+  "status": "CONSUMED ONCE",
+  "used_for_selection": false
+}

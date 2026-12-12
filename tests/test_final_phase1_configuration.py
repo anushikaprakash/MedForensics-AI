@@ -29,6 +29,7 @@ def secure_config(app):
                   UPLOAD_FOLDER=str(storage_root / "uploads"), REPORT_FOLDER=str(storage_root / "reports"),
                   BACKUP_FOLDER=str(storage_root / "backups"), PACKAGE_FOLDER=str(storage_root / "packages"),
                   FORENSIC_WORKSPACE_ROOT=str(storage_root / "forensic-workspaces"),
+                  FORENSIC_ACQUISITION_ROOT=str(storage_root / "forensic-acquisitions"),
                   FORENSIC_EXECUTION_MODE="worker",
                   WORKER_TOKEN_PEPPER="Synthetic-worker-pepper-93!Compass")
     return config

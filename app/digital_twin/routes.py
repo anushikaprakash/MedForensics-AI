@@ -35,6 +35,18 @@ from .validators import DigitalTwinValidationError
 from .ui import run_view
 
 
+def _medforensics_import_url():
+    """Bounded operator URL used only as a visible hand-off destination."""
+    from urllib.parse import urlsplit
+    destination = current_app.config.get("MEDFORENSICS_BASE_URL", "")
+    if not destination and current_app.config.get("ENVIRONMENT_NAME") != "production":
+        destination = "http://127.0.0.1:5077/evidence/import-meridian"
+    parsed = urlsplit(destination)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
+        return None
+    return destination
+
+
 def _hospital(hospital_id):
     row = db.session.get(DigitalTwinHospital, hospital_id)
     if row is None:
@@ -69,6 +81,7 @@ def dashboard():
         sessions=visible_sessions, warning=SYNTHETIC_WARNING,
         scenarios=scenario_manifest(), volumes=tuple(VOLUME_CYCLES),
         intensities=tuple(INTENSITY_COUNTS),
+        demo_start=datetime.now(timezone.utc).replace(second=0, microsecond=0).strftime("%Y-%m-%dT%H:%M"),
     )
 
 
@@ -233,6 +246,7 @@ def live(hospital_id):
         "digital_twin/live.html", hospital=hospital, session=session,
         state=session_state(session) if session and session.run_mode == "Scenario" else None,
         view=run_view(session) if session else None, reproduction=None,
+        medforensics_import_url=_medforensics_import_url(),
     )
 
 
@@ -261,6 +275,7 @@ def reproduce(session_id):
         return render_template(
             "digital_twin/live.html", hospital=session.hospital, session=session,
             state=None, view=run_view(session), reproduction=result,
+            medforensics_import_url=_medforensics_import_url(),
         )
     except SimulationRunError as error:
         flash(str(error), "error")

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Provision Edge Device · MedForensics AI{% endblock %}
+{% block title %}Provision Edge Device · MedForensics{% endblock %}
 {% block content %}
 <header class="page-header page-header-actions"><div><p class="eyebrow">Administrator-controlled enrollment</p><h1>Provision synthetic edge source</h1><p>The generated bearer token is shown once and stored only as a SHA-256 digest.</p></div><a class="button button-secondary" href="{{ url_for('edge.devices') }}">Back to devices</a></header>
 {% if error %}<div class="flash flash-error">{{ error }}</div>{% endif %}

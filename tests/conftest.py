@@ -1,3 +1,10 @@
+import os
+from pathlib import Path
+
+_temproot = Path(__file__).resolve().parents[1] / ".pytest_temp"
+_temproot.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("PYTEST_DEBUG_TEMPROOT", str(_temproot))
+
 import pytest
 
 from app import create_app
@@ -31,6 +38,7 @@ def app(tmp_path):
             "SECRET_KEY": "test-only-secret",
             "SQLALCHEMY_DATABASE_URI": f"sqlite:///{database_path.as_posix()}",
             "UPLOAD_FOLDER": str(tmp_path / "uploads"),
+            "FORENSIC_ACQUISITION_ROOT": str(tmp_path / "forensic-acquisitions"),
             "WTF_CSRF_ENABLED": False,
         }
     )

@@ -10,7 +10,7 @@ from pathlib import PurePosixPath
 SCHEMA_VERSION = "1.0"
 MANIFEST_NAME = "evidence_manifest.json"
 SOURCE_ENVIRONMENT = "Meridian Care Hospital Digital Twin"
-SUPPORTED_FORMATS = {"JSON", "CSV", "LOG"}
+SUPPORTED_FORMATS = {"JSON", "CSV", "LOG", "TXT", "PCAP", "PNG", "ZIP"}
 SUPPORTED_CATEGORIES = {
     "authentication", "firewall_network", "ehr_audit", "file_activity",
     "system_application", "device_telemetry",

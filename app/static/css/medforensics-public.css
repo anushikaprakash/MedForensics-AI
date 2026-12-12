@@ -1,0 +1,25 @@
+:root { --public-ink:#292a2b; --public-muted:#565a5e; }
+body.login-spec,body.public-app { font:400 16px/1.5 "Courier New",monospace; color:var(--public-ink); background:#eae9e6; }
+.login-spec :is(p,li,label,input,button),.public-app :is(p,li,label,input,button) { font-family:"Courier New",monospace; font-size:16px; }
+.login-spec :is(h1,h2),.public-app :is(h1,h2) { font-family:"Times New Roman",serif; color:var(--public-ink); }
+.login-spec h1,.public-app h1 { font-size:52px; line-height:1.1; }
+.login-spec h2 { font-size:48px; line-height:1.1; white-space:normal; }
+.public-app h2 { font-size:24px; }
+.login-spec :is(small,cite,.login-masthead,.login-eyebrow,.truth-caption,.glass-annotations,.login-options,.login-error,.field-error),.public-app :is(small,.phase-label) { font:400 14px/1.5 "Courier New",monospace; letter-spacing:0; }
+.login-spec .login-composition { background-image:linear-gradient(rgba(233,232,229,.6),rgba(233,232,229,.6)),url('../images/medforensics/login-hospital.webp'); background-blend-mode:saturation; }
+.login-spec .login-panel { background:rgba(251,250,248,.96); border-color:#fff; }
+.login-spec :is(.login-intro,.login-subtitle,.login-help,.login-options,.login-masthead,.truth-caption,.story-intro,.login-benefits,.glass-annotations),.login-spec h1 em,.login-spec h2 em { color:var(--public-ink); }
+.login-spec .login-input { background:#fff; border-color:#c7c8c9; }
+.login-spec .login-input :is(input,.icon),.login-spec .password-toggle { color:var(--public-ink); }
+.login-spec .login-submit { background:#151617; color:#fff; }
+.login-spec .login-story blockquote { color:var(--public-muted); font:italic 22px/1.4 "Times New Roman",serif; }
+.login-spec .login-story cite { margin-left:0; }
+.login-spec .login-brand,.public-app .brand { display:flex; align-items:center; gap:12px; color:var(--public-ink); text-decoration:none; }
+.login-spec .mono-brand-mark,.public-app .mono-brand-mark { width:65px; height:66px; flex:none; }
+.login-spec .mono-brand-copy,.public-app .mono-brand-copy { display:flex; flex-direction:column; }
+.login-spec .mono-brand-copy strong,.public-app .mono-brand-copy strong { font:700 36px/1.1 "Times New Roman",serif; white-space:nowrap; letter-spacing:-.5px; }
+.login-spec .mono-brand-copy small,.public-app .mono-brand-copy small { font:400 14px/1.5 "Courier New",monospace; margin-top:6px; letter-spacing:0; }
+.login-spec :focus-visible,.public-app :focus-visible { outline:3px solid #36393b; outline-offset:3px; }
+.public-app #main-content { padding:24px; }
+@media(max-width:999px) { .login-spec .login-brand .mono-brand-copy small { display:none; } }
+@media(max-width:540px) { .login-spec .login-brand { left:16px; } .login-spec .mono-brand-mark { width:48px; height:56px; } .login-spec .mono-brand-copy strong { font-size:30px; } .login-spec h2 { font-size:42px; } }

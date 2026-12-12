@@ -1,0 +1,113 @@
+{
+  "comparisons": [
+    {
+      "controlled_ood_score_percentiles": {
+        "50": 0.12823299536265453,
+        "90": 0.47824511750917587,
+        "95": 0.5417642526905088,
+        "99": 0.6168418797956832
+      },
+      "method": "maximum_softmax",
+      "ood_false_positive_rate": 0.09933774834437085,
+      "ood_true_positive_rate": 0.2052980132450331,
+      "threshold": 0.3583026491320796,
+      "validation_score_percentiles": {
+        "50": 0.053077422614108416,
+        "90": 0.3543697386681264,
+        "95": 0.4595774740611558,
+        "99": 0.5270295915546773
+      }
+    },
+    {
+      "controlled_ood_score_percentiles": {
+        "50": 0.22924527005949447,
+        "90": 0.5381795206220689,
+        "95": 0.5994674098404893,
+        "99": 0.6941097504030815
+      },
+      "method": "entropy",
+      "ood_false_positive_rate": 0.09602649006622517,
+      "ood_true_positive_rate": 0.10099337748344371,
+      "threshold": 0.5375720591364482,
+      "validation_score_percentiles": {
+        "50": 0.147810507751292,
+        "90": 0.535665656725273,
+        "95": 0.6201153788135275,
+        "99": 0.7436121063221678
+      }
+    },
+    {
+      "controlled_ood_score_percentiles": {
+        "50": 88.4003198038926,
+        "90": 97.99192169076768,
+        "95": 100.76353037439772,
+        "99": 104.72093847962297
+      },
+      "method": "mahalanobis_hidden",
+      "ood_false_positive_rate": 0.006622516556291391,
+      "ood_true_positive_rate": 1.0,
+      "threshold": 29.45943345090284,
+      "validation_score_percentiles": {
+        "50": 6.137445441106109,
+        "90": 28.991657841041253,
+        "95": 28.991657841041253,
+        "99": 29.458984716366853
+      }
+    },
+    {
+      "controlled_ood_score_percentiles": {
+        "50": 594719.5887565613,
+        "90": 1000000.0,
+        "95": 1000000.0,
+        "99": 1000000.0
+      },
+      "method": "training_feature_distance",
+      "ood_false_positive_rate": 0.0016556291390728477,
+      "ood_true_positive_rate": 1.0,
+      "threshold": 0.037946428571428555,
+      "validation_score_percentiles": {
+        "50": 0.0,
+        "90": 0.037946428571428555,
+        "95": 0.037946428571428555,
+        "99": 0.037946428571428555
+      }
+    },
+    {
+      "controlled_ood_score_percentiles": {
+        "50": 0.1372330875862499,
+        "90": 0.6505601663769228,
+        "95": 0.7803812708593834,
+        "99": 0.9593075287591207
+      },
+      "method": "energy_proxy",
+      "ood_false_positive_rate": 0.09933774834437085,
+      "ood_true_positive_rate": 0.2052980132450331,
+      "threshold": 0.4436423104199056,
+      "validation_score_percentiles": {
+        "50": 0.0545380545331584,
+        "90": 0.43752888545813184,
+        "95": 0.6154041472643575,
+        "99": 0.7487273638673695
+      }
+    }
+  ],
+  "controlled_ood_definition": "validation sequences with per-sequence feature permutation and impossible multi-hot category/type patterns",
+  "selected": {
+    "controlled_ood_score_percentiles": {
+      "50": 594719.5887565613,
+      "90": 1000000.0,
+      "95": 1000000.0,
+      "99": 1000000.0
+    },
+    "method": "training_feature_distance",
+    "ood_false_positive_rate": 0.0016556291390728477,
+    "ood_true_positive_rate": 1.0,
+    "threshold": 0.037946428571428555,
+    "validation_score_percentiles": {
+      "50": 0.0,
+      "90": 0.037946428571428555,
+      "95": 0.037946428571428555,
+      "99": 0.037946428571428555
+    }
+  }
+}

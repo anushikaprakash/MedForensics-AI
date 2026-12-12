@@ -25,4 +25,24 @@
         {{ form.notes(class="input textarea", maxlength="4000", rows="4", placeholder="Optional handling or collection notes") }}
         {% for error in form.notes.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
     </div>
+    <div class="form-field">
+        {{ form.collection_method.label }}
+        {{ form.collection_method(class="input", maxlength="160", placeholder="Export, logical collection, authorized handoff…") }}
+        {% for error in form.collection_method.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field">
+        {{ form.collected_at.label }}
+        {{ form.collected_at(class="input") }}
+        {% for error in form.collected_at.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field form-field-wide">
+        {{ form.acquisition_information.label }}
+        {{ form.acquisition_information(class="input textarea", maxlength="4000", rows="3", placeholder="Tool, export method, acquisition reference, or supplied source details") }}
+        {% for error in form.acquisition_information.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field form-field-wide">
+        {{ form.provenance.label }}
+        {{ form.provenance(class="input textarea", maxlength="4000", rows="3", placeholder="Document how this item entered the authorized investigation") }}
+        {% for error in form.provenance.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
 </div>

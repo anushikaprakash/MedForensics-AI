@@ -1,21 +1,188 @@
 # MedForensics AI
 
-> Production deployment: Render Blueprint (`render.yaml`) with Waitress, managed PostgreSQL, shared Redis-compatible rate limiting, private persistent storage, HTTPS health checks, and an optional authenticated forensic workstation worker. See [Production deployment](docs/PRODUCTION_DEPLOYMENT.md) and [Secure forensic worker](docs/FORENSIC_WORKER.md). Local SQLite development remains supported.
-
 **AI-Assisted Healthcare Digital Forensic Investigation Platform**  
 Release candidate: `1.1.0-rc1`
 
-Final-development Phase 5 is complete. MFAI-Core v3 was trained from scratch on synthetic, group-isolated Dataset v3.0.0; C32_WEIGHTED was selected and calibrated using VALIDATION, frozen, and evaluated exactly once on LOCKED_TEST. The permanent ledger is 1 access / 1 evaluation with post-test tuning **NONE**. The verified release is integrated with persistent, reviewable, case-scoped predictions and report provenance. Final automated verification: 2,054 passed, 1 expected skip, 0 failures/errors, and 1 warning. See the [Phase 5 results](docs/FINAL_PHASE5_RESULTS.md), [final model card](self_ai/release/mfai_core_v3/FINAL_MODEL_CARD.md), and [operation guide](docs/FINAL_OPERATION_GUIDE.md).
+> **Current operating scope:** local, zero-cost, synthetic-data university demonstration. MedForensics runs at <http://127.0.0.1:5077>; the independent Meridian Digital Twin runs at <http://127.0.0.1:5088>. No paid hosting resource is required or authorized for the current demonstration.
 
-Final-development Phase 3 external-tool integration remains complete. Real execution is verified for Volatility 3, TShark, YARA, ExifTool, and the Wireshark desktop companion. A genuine Autopsy 4.23.1 case analysis and HTML export completed the human-in-the-loop desktop round trip into MedForensics run `FTR-2026-000002`. See the [final results](docs/FINAL_PHASE3_RESULTS.md), [architecture](docs/PHASE3_FORENSIC_TOOL_ARCHITECTURE.md), [tool matrix](docs/PHASE3_TOOL_MATRIX.md), and [demo guide](docs/PHASE3_FORENSIC_TOOLS_DEMO.md). This is an academic, synthetic-data integration result—not production or clinical validation.
-
-Final development Phase 2: [investigator user guide](docs/FINAL_PHASE2_USER_GUIDE.md), [40-feature matrix](docs/FINAL_PHASE2_FEATURE_MATRIX.md), and [verification / change ledger](docs/FINAL_PHASE2_RESULTS.md). These describe the current local-MFAI workspace, scoped search/threat/audit views, evidence workflow and limitations. The matrix is a web-functionality checklist, not an accuracy or production-readiness score.
-
-Current stabilization guidance: [Final development Phase 1](docs/FINAL_PHASE1.md), [baseline](docs/FINAL_PHASE1_BASELINE.md), and [verification results](docs/FINAL_PHASE1_RESULTS.md). These supersede historical startup/configuration advice below. Main development: `python run.py` on 5077; independent Meridian: `python run_meridian.py` on 5088. Existing shared Meridian data requires the documented deliberate setup/copy step; no database is automatically moved.
-
-MedForensics AI is a local, case-scoped platform for controlled synthetic healthcare-security investigations. It preserves source evidence, verifies byte integrity, normalizes security events, reconstructs timelines, creates explainable rule findings, verifies investigator claims, offers optional grounded AI assistance, and produces traceable forensic reports and investigation packages.
+MedForensics AI is a secured, case-scoped platform for investigating synthetic healthcare cybersecurity incidents. It preserves evidence bytes, verifies SHA-256 integrity, normalizes events, reconstructs timelines, runs deterministic detection and the frozen local MFAI-Core v3 classifier, coordinates specialist forensic tools, records human review, and generates a detailed integrity-verifiable PDF investigation report.
 
 > Synthetic data only. This is an investigator-assistance and academic research system—not a clinical system, medical device, legal decision maker, compliance certification, or substitute for qualified human review.
+
+## Current Verified Build — 7 October 2026
+
+| Area | Current result |
+|---|---|
+| Authentication and authorization | Administrator-issued accounts, role-based access, case assignments, CSRF, session and lockout controls |
+| Investigation workflow | Connected five-stage workflow from overview through evidence, AI, forensic analysis and final report |
+| Evidence | Preserved originals, SHA-256 hashing/re-verification, metadata, custody and provenance records |
+| Event analysis | CSV/JSON/TXT/LOG parsing, normalized events, search, timeline reconstruction and deterministic rules |
+| Local AI | Frozen MFAI-Core v3, seven-class classification, persisted scores, explanations, provenance and human review |
+| Forensic tools | Autopsy, Volatility 3, TShark, Wireshark, YARA and ExifTool with honest compatibility/readiness states |
+| Reporting | Real versioned PDF/HTML/JSON reports, 16 PDF sections, data-derived charts, persisted hash and integrity verification |
+| Dashboard | Existing healthcare-heart hero plus live cases, alerts, evidence, health, timeline and activity panels |
+| Meridian | Separate synthetic hospital service and authenticated monitoring connector; no shared database |
+| Automated verification | **2,125 passed, 1 skipped, 0 failures, 0 errors**; one non-blocking SQLAlchemy warning |
+| Latest repair commit | `4b6addb FIX-FINAL-REPORT-DASHBOARD-REPAIR` |
+
+### What has been completed
+
+- Professional planning, requirements, architecture, roadmap and research documentation.
+- Flask application foundation, database migrations, secure configuration and local Windows launch scripts.
+- Authentication, administrator management, four user roles and case-level authorization.
+- Case/incident management, assignments, status history, archive/restore and audited actions.
+- Evidence upload, immutable identifiers, SHA-256 integrity, parser execution and source-linked events.
+- Timeline construction, deterministic findings, claim verification and explicit human review.
+- Meridian synthetic hospital, repeatable scenario generation, monitoring connector and incident intake.
+- MFAI-Core v3 research lifecycle: governed dataset, training, validation, calibration, frozen release and one-time locked evaluation.
+- Persistent case/event MFAI predictions with seven scores, confidence, supporting/opposing factors and model hashes.
+- Six forensic-tool integrations with real results where compatible evidence exists and explicit limitations otherwise.
+- Final connected investigation workspace with five functional stages:
+
+  1. Overview
+  2. Evidence & Timeline
+  3. AI Analysis
+  4. Forensic Analysis
+  5. Final Report
+
+- Complete forensic PDF generation, download and SHA-256 re-verification.
+- Operational dashboard with the existing healthcare-heart identity image restored in a compact layout.
+- Full automated regression, browser acceptance checks and professor-demonstration documentation.
+
+## Quick Start — Local Demonstration
+
+From PowerShell in the project directory:
+
+```powershell
+.\scripts\windows\start_medforensics_demo.cmd
+```
+
+Then open:
+
+- MedForensics AI: <http://127.0.0.1:5077>
+- Meridian Digital Twin: <http://127.0.0.1:5088>
+
+Stop both services with:
+
+```powershell
+.\scripts\windows\stop_medforensics_demo.cmd
+```
+
+Manual startup remains available in two terminals:
+
+```powershell
+.\.venv\Scripts\python.exe run.py
+.\.venv\Scripts\python.exe run_meridian.py
+```
+
+There is no public registration and no default password is committed. If an administrator does not exist, create one interactively:
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app run.py create-admin
+```
+
+## End-to-End Investigation Flow
+
+```text
+Sign in
+  -> Start or open an authorized investigation
+  -> Import authorized synthetic evidence or collect it from Meridian
+  -> Preserve bytes and verify SHA-256
+  -> Normalize supported evidence into events
+  -> Build the incident timeline
+  -> Run deterministic rules
+  -> Run frozen MFAI-Core v3 inference
+  -> Route compatible evidence to forensic tools
+  -> Correlate persisted results without fabricating missing evidence
+  -> Record human investigator review
+  -> Generate the final forensic PDF
+  -> Download and verify its persisted SHA-256
+```
+
+## MFAI-Core v3
+
+MFAI-Core v3 is the project’s locally developed neural classifier. It is not ChatGPT and it does not call a hosted model.
+
+- Dataset: synthetic, group-isolated Dataset v3.0.0 with 38,600 accepted samples.
+- Inputs: 41 engineered security-event/context features.
+- Architecture: `41 -> 32 -> 16 -> 8 -> 7`.
+- Learned parameters: 2,071.
+- Output classes: `NORMAL`, `AUTHENTICATION_ANOMALY`, `NETWORK_ANOMALY`, `SUSPICIOUS_EHR_ACCESS`, `FILE_RANSOMWARE_ACTIVITY`, `MEDICAL_DEVICE_CONFIGURATION_ACTIVITY`, and `SYSTEM_AVAILABILITY_INCIDENT`.
+- Training: weighted multiclass neural-network training using validation-only selection and calibration.
+- Governance: model frozen before one-time `LOCKED_TEST`; post-test tuning is `NONE`.
+- Locked-test result: accuracy `0.8535`, macro F1 `0.8803`, balanced accuracy/macro recall `0.9399`.
+- Important limitation: `NORMAL` recall is `0.6521`; benign ambiguous activity can be flagged and always requires human review.
+
+At runtime the application loads the frozen verified artifact, extracts the same 41-feature contract, performs local inference, stores all seven scores and provenance, and displays the result as decision support. It never changes original evidence, deterministic findings or the investigator’s conclusion.
+
+See the [MFAI-Core v3 model card](self_ai/release/mfai_core_v3/FINAL_MODEL_CARD.md) and [Phase 5 results](docs/FINAL_PHASE5_RESULTS.md).
+
+## Final Forensic Report
+
+The connected investigation report is a real persisted PDF, not a browser printout. The current renderer provides 16 numbered sections:
+
+1. Executive Summary
+2. Incident Details
+3. Complete Evidence Inventory
+4. Forensic Acquisition
+5. Metadata Analysis
+6. Incident Timeline
+7. Deterministic Detection
+8. MFAI-Core v3 Analysis
+9. Forensic Tool Analysis
+10. Forensic Tool Status Graph
+11. Evidence Distribution Graph
+12. Multi-Tool Correlation
+13. Human Investigator Review
+14. Chain of Custody / Provenance
+15. Final Investigator Conclusion
+16. Report Integrity
+
+Charts are generated only from persisted source data. Empty or incompatible sections state the limitation instead of inventing results. Every finalized PDF receives a stored SHA-256; **Verify Report Integrity** recalculates the current file hash and reports `Verified`, `Mismatch` or `Missing`.
+
+The repaired limited-access demonstration report is `RP-2026-0035`. The data-rich validation report is `RP-2026-0037`, containing real persisted evidence, timeline, metadata, MFAI scores and forensic-tool status data.
+
+## Professor Demonstration
+
+The final demonstration uses the pinned local OWASP Juice Shop v20.3.0 image as an authorized external validation application. Start and verify the complete environment from PowerShell:
+
+```powershell
+.\scripts\start_final_demo.ps1
+.\scripts\verify_final_demo.ps1
+```
+
+Create **Juice Shop External Validation** at `http://127.0.0.1:3000`, confirm authorization, then select **Collect & Analyze Live Activity**. The workflow preserves two real request/response evidence artifacts, runs normal and controlled suspicious sessions through event MFAI, the frozen 39-feature sequence model, frozen correlation, compatible tool routing, human review, and the persisted PDF/hash verifier.
+
+Use [Final Professor Demo](docs/FINAL_PROFESSOR_DEMO.md) for the exact 18-step presentation script. Historical Meridian documents are retained as research history; the final runtime neither starts nor requires Meridian.
+
+## Verification
+
+Run the canonical source regression suite with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests self_ai/tests
+```
+
+Latest verified result:
+
+```text
+2125 passed, 1 skipped, 1 warning
+0 failures, 0 errors
+```
+
+A bare repository-wide `pytest` is not the canonical command because retained release-validation directories contain intentional copies of the same test modules.
+
+## Honest Scope and Limitations
+
+- All included people, patients, systems, records and incidents are fictional/synthetic.
+- MFAI-Core v3 is a research classifier and investigator-support mechanism, not an autonomous verdict.
+- Human review is required before making a forensic conclusion.
+- The system has not been validated on real hospital production data or for clinical use.
+- Autopsy and Wireshark remain desktop human-in-the-loop tools; TShark supplies the automated packet-analysis path.
+- Volatility requires compatible memory evidence; disk, packet, memory and metadata tools cannot produce findings without suitable evidence.
+- Historical tool records can outlive local source files; missing bytes are reported rather than silently restored.
+- Local HTTP is appropriate only for the controlled synthetic demonstration. Public deployment, TLS, durable hosted storage and production identity governance remain future work.
+- No paid deployment resource is part of the current project operation.
 
 ## Problem
 

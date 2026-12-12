@@ -1,41 +1,72 @@
 {% from "dashboard/_icons.html" import icon %}
-{% set is_dashboard = request.endpoint in ("main.index", "investigation.command_center_route") %}
+{% from "layout/_brand.html" import brand %}
+{% set ep = request.endpoint or '' %}
+{% set tab = request.args.get('tab', 'overview') %}
+{% set is_dashboard = ep in ('main.index', 'investigation.command_center_route') %}
+{% set is_cases = request.blueprint == 'cases' or ep == 'investigation.detected_incidents' or (ep == 'investigation.connected_workspace' and tab in ('overview', 'ai')) %}
+{% set is_evidence = request.blueprint == 'evidence' or (ep == 'investigation.connected_workspace' and tab == 'evidence') %}
+{% set is_reports = request.blueprint == 'reports' or (ep == 'investigation.connected_workspace' and tab == 'report') %}
+{% set is_tools = request.blueprint == 'forensic_tools' or (ep == 'investigation.connected_workspace' and tab == 'forensics') %}
+{% set is_settings = ep in ('auth.account', 'auth.change_password') %}
+{% set visible_monitoring_alerts = monitoring_alerts if current_user.notify_system_alerts else [] %}
+{% set visible_dashboard_alerts = (dashboard.alerts if dashboard is defined else []) if current_user.notify_case_updates else [] %}
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="{{ url_for('static',filename='js/theme-init.js') }}"></script>
-<title>{% block title %}Investigation Command Center | MedForensics AI{% endblock %}</title>
-{% if not is_dashboard %}<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">{% endif %}
-{% block extra_styles %}{% endblock %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/product-spec.css',v='20260912-1') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/theme-preference.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/ui-polish.css',v='20260923-1') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/guidance.css',v='20260923-a2') }}">
-<script src="{{ url_for('static', filename='js/dashboard.js',v='20260923-1') }}" defer></script>
-<script src="{{ url_for('static', filename='js/workflow-controls.js') }}" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MedForensics{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/medforensics-favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/medforensics-shell-v3.css', v='20261010-3') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/medforensics-mono-v4.css', v='20261019-4', rev='controls-2') }}">
+  {% block extra_styles %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/medforensics-clarity.css', v='20261019-4') }}">
+  <script src="{{ url_for('static', filename='js/mono-shell.js', v='20261019-5') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js', v='20261010-4') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/workflow-controls.js') }}" defer></script>
 </head>
-<body class="{{ 'dashboard-page' if is_dashboard else 'workspace-page' }}{% if presentation_mode %} presentation-mode{% endif %}">
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="mf-header">
-<button class="icon-button mobile-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="dashboard-sidebar">{{ icon('menu') }}</button>
-<form class="mf-search" method="get" action="{{ url_for('investigation.search') }}">
-{{ icon('search') }}<label class="sr-only" for="dashboard-search">Search case titles and record references</label><input id="dashboard-search" name="q" maxlength="150" placeholder="Search cases, evidence, or systems..." title="Search case titles and record references"><button class="sr-only" type="submit">Search</button>
-</form>
-<div class="header-controls">
-<button class="icon-button theme-toggle" title="Toggle color theme" aria-label="Toggle light mode" aria-pressed="false">{{ icon('moon') }}</button>
-<details class="notifications"><summary class="icon-button" aria-label="Investigation alerts">{{ icon('bell') }}{% if monitoring_alerts or (dashboard.alerts if dashboard is defined else []) %}<i class="notification-dot"></i>{% endif %}</summary><div class="popover"><strong>Investigation alerts</strong>{% for incident in monitoring_alerts %}<a href="{{ url_for('monitoring.incident_detail',incident_id=incident.id) }}">{{ incident.severity }}-priority incident candidate<small>{{ incident.incident_number }} · {{ incident.title }}</small></a>{% endfor %}{% for alert in (dashboard.alerts if dashboard is defined else []) %}<a href="{{ url_for('cases.detail', case_id=alert.case.id) }}">{{ alert.label }}<small>{{ alert.case.case_number }}</small></a>{% else %}{% if not monitoring_alerts %}<p>No active investigation alerts.</p><a href="{{ url_for('main.index') }}">Open command center</a>{% endif %}{% endfor %}</div></details>
-<details class="account-menu"><summary><span class="avatar">{{ current_user.display_name[:2]|upper }}</span><span class="user-copy">{{ current_user.display_name }}<small>{{ current_user.role }}</small></span><span aria-hidden="true">⌄</span></summary><div class="popover account-popover"><a href="{{ url_for('auth.account') }}">Account settings<small>Profile and password</small></a></div></details>
-</div>
-</header>
-{% include 'dashboard/_sidebar.html' %}
-<main id="main-content" tabindex="-1">
-{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash" role="status">{{ message }}</div>{% endfor %}{% endwith %}
-{% if workspace_case %}<nav class="case-workspace-nav" aria-label="Case Workspace"><p><strong>Case Workspace · {{ workspace_case.case_number }}</strong> · {{ workspace_case.title }}{% if workspace_case.is_archived %} · Read-only{% endif %}</p><div class="action-row">{% for label,endpoint in workspace_links %}<a class="button button-secondary" href="{{ url_for(endpoint,case_id=workspace_case.id) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}<a class="button button-secondary" href="{{ url_for('guidance.demonstration',case_id=workspace_case.id) }}">Guided Demo</a></div></nav>{% endif %}
-{% block content %}{% endblock %}
-</main>
-<footer class="mf-footer"><p>PEOPLE <b>|</b> DATA <b>|</b> TRUST <b>|</b> A SAFER TOMORROW</p><div>MedForensics <em>AI</em><small>BUILT FOR A HEALTHIER, SAFER TOMORROW</small></div></footer>
-</body></html>
+<body class="mono-app{% if is_dashboard %} mono-dashboard{% endif %}{% if ep == 'investigation.connected_start' %} mono-start{% endif %}{% if ep == 'investigation.detected_incidents' %} mono-cases{% endif %}{% if ep == 'forensic_tools.hub' %} mono-tools{% endif %}{% if ep == 'investigation.connected_workspace' %} mono-workspace mono-workspace-{{ tab }}{% endif %}{% if is_settings %} mono-settings{% endif %}{% if is_reports %} mono-report{% endif %}">
+  <div class="medical-scene" aria-hidden="true"><div class="scene-base"></div><div class="scene-atmosphere"></div></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="mono-topbar">
+    <a class="mono-brand" href="{{ url_for('main.index') }}" aria-label="MedForensics dashboard">
+      {{ brand() }}
+    </a>
+    <div class="mono-top-actions">
+      <form class="mono-search" method="get" action="{{ url_for('investigation.search') }}">
+        {{ icon('search') }}
+        <label class="sr-only" for="global-search">Search cases, evidence, or patients</label>
+        <input id="global-search" name="q" maxlength="150" value="{{ request.args.get('q', '') if ep == 'investigation.search' else '' }}" placeholder="Search cases, evidence, or patients…">
+      </form>
+      <details class="mono-notifications">
+        <summary class="mono-round-button" aria-label="Notifications">{{ icon('bell') }}{% if visible_monitoring_alerts or visible_dashboard_alerts %}<span class="mono-notice-count">{{ (visible_monitoring_alerts|length) + (visible_dashboard_alerts|length) }}</span>{% endif %}</summary>
+        <div class="mono-popover"><h2>Notifications</h2>{% for incident in visible_monitoring_alerts %}<a href="{{ url_for('monitoring.incident_detail', incident_id=incident.id) }}"><strong>{{ incident.title }}</strong><small>{{ incident.incident_number }} · {{ incident.severity }}</small></a>{% endfor %}{% for alert in visible_dashboard_alerts %}<a href="{{ url_for('cases.detail', case_id=alert.case.id) }}"><strong>{{ alert.label }}</strong><small>{{ alert.case.case_number }}</small></a>{% else %}{% if not visible_monitoring_alerts %}<p>No active notifications for your selected preferences.</p>{% endif %}{% endfor %}</div>
+      </details>
+      <details class="mono-account">
+        <summary aria-label="Account menu"><span class="user-avatar" aria-hidden="true">{{ icon('user') }}</span><span class="sr-only">{{ current_user.display_name }}</span>{{ icon('chevron') }}</summary>
+        <div class="mono-popover"><strong>{{ current_user.display_name }}</strong><small>{{ current_user.role }}</small><a href="{{ url_for('auth.account') }}">Account settings</a><form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sign out</button></form></div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="mono-flash" role="status">{{ message|replace('MedForensics AI','MedForensics')|replace('MedForensicsAI','MedForensics') }}</div>{% endfor %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav aria-label="Primary navigation" class="mono-dock" data-icon-family="medforensics-soft">
+    <a class="dock-brand" href="{{ url_for('main.index') }}" aria-label="MedForensics dashboard">{{ brand(true) }}</a>
+    <button class="dock-arrow" type="button" data-history="back" aria-label="Go back">{{ icon('back') }}</button>
+    <div class="dock-links">
+      <a class="{{ 'active' if is_dashboard else '' }}" {% if is_dashboard %}aria-current="page"{% endif %} href="{{ url_for('main.index') }}">{{ icon('grid') }}<span>Dashboard</span></a>
+      <a class="{{ 'active' if is_cases else '' }}" {% if is_cases %}aria-current="page"{% endif %} href="{{ url_for('investigation.detected_incidents') }}">{{ icon('folder') }}<span>Cases</span></a>
+      <a class="{{ 'active' if is_evidence else '' }}" {% if is_evidence %}aria-current="page"{% endif %} href="{{ url_for('investigation.connected_workspace', investigation_id=investigation.id, tab='evidence') if investigation is defined and investigation else url_for('investigation.connected_current', tab='evidence') }}">{{ icon('file') }}<span>Evidence</span></a>
+      <a class="{{ 'active' if is_reports else '' }}" {% if is_reports %}aria-current="page"{% endif %} href="{{ url_for('investigation.connected_workspace', investigation_id=investigation.id, tab='report') if investigation is defined and investigation else url_for('investigation.connected_current', tab='report') }}">{{ icon('chart') }}<span>Reports</span></a>
+      <a class="dock-settings-link {{ 'active' if is_settings else '' }}" {% if is_settings %}aria-current="page"{% endif %} href="{{ url_for('auth.account') }}">{{ icon('settings') }}<span>Settings</span></a>
+      <details class="dock-more"><summary class="{{ 'active' if is_tools else '' }}" aria-label="More navigation: Forensic Tools">{{ icon('tools') }}</summary><div class="dock-more-menu"><a href="{{ url_for('forensic_tools.hub') }}" {% if is_tools %}aria-current="page"{% endif %}>{{ icon('tools') }} Forensic Tools</a><a href="{{ url_for('investigation.connected_start') }}">{{ icon('search') }} Start Investigation</a></div></details>
+    </div>
+    <button class="dock-arrow" type="button" data-history="forward" aria-label="Go forward">{{ icon('forward') }}</button>
+    <div class="dock-status"><span class="dock-calendar">{{ icon('calendar') }}</span><span><small>Last Updated</small><strong data-current-time>Page loaded</strong></span><span class="online-status"><i></i>System Online</span></div>
+  </nav>
+</body>
+</html>

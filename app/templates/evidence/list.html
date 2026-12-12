@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-header page-header-actions">
     <div><p class="eyebrow">{{ case.case_number }}</p><h1>Evidence inventory</h1><p>{{ case.title }}</p></div>
-    <div class="action-row"><a class="button button-secondary" href="{{ url_for('cases.detail', case_id=case.id) }}">Return to Case</a>{% if can_write_case(case.id) %}<a class="button button-secondary" href="{{ url_for('evidence.import_meridian') }}">Import Meridian Package</a><a class="button button-primary" href="{{ url_for('evidence.upload', case_id=case.id) }}">Upload Evidence</a>{% endif %}</div>
+    <div class="action-row"><a class="button button-secondary" href="{{ url_for('cases.detail', case_id=case.id) }}">Return to Case</a>{% if can_write_case(case.id) %}<a class="button button-primary" href="{{ url_for('evidence.upload', case_id=case.id) }}">Upload Evidence</a>{% endif %}</div>
 </section>
 
 <form class="filter-bar evidence-filter" method="get">
@@ -29,6 +29,6 @@
 </div>
 {% if page.pages > 1 %}<nav class="pagination" aria-label="Evidence pages">{% if page.has_prev %}<a class="button button-secondary" href="{{ page_url(page.prev_num) }}">Previous</a>{% endif %}<span>Page {{ page.page }} of {{ page.pages }}</span>{% if page.has_next %}<a class="button button-secondary" href="{{ page_url(page.next_num) }}">Next</a>{% endif %}</nav>{% endif %}
 {% else %}
-<section class="empty-state"><p class="eyebrow">No matching evidence</p><h2>No evidence found</h2><p>Add evidence manually with Upload Evidence or use Import Meridian Package. If you already uploaded files, adjust the search and filters.</p></section>
+<section class="empty-state"><p class="eyebrow">No matching evidence</p><h2>No evidence found</h2><p>Upload authorized Juice Shop logs, captures or other lab artifacts. If evidence already exists, adjust the search and filters.</p></section>
 {% endif %}
 {% endblock %}

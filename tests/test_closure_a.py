@@ -51,6 +51,17 @@ def test_training_proof_reads_only_manifests_and_aggregate_reports(app, monkeypa
     assert not any(p.endswith(('.jsonl','.csv','.npz')) or '/partitions/' in p.replace('\\','/') for p in paths)
 
 
+def test_model_and_training_page_exposes_frozen_release_proof(client, app):
+    app.config.update(MFAI_MODEL_VERSION='v3', MFAI_BUNDLE_PATH=str(RELEASE))
+    page = client.get('/training-history').get_data(as_text=True)
+    for expected in ['Model &amp; Training', 'MFAI-Core v3', 'TRAINED', 'FROZEN',
+                     '41 → 32 → 16 → 8 → 7', '2,071', 'Meridian Dataset v3.0.0',
+                     '24,200', '6,400', '3,200', '4,800', '38,600',
+                     '85.35%', '88.03%', '93.99%', '34.79%',
+                     'Model identity SHA-256', 'No post-test tuning or retraining']:
+        assert expected in page
+
+
 def test_missing_bundle_withholds_metrics(client, app, tmp_path):
     app.config.update(MFAI_MODEL_VERSION='v3', MFAI_BUNDLE_PATH=str(tmp_path/'absent'))
     result = client.get('/training-history')

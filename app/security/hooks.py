@@ -16,6 +16,8 @@ PUBLIC_ENDPOINTS = {
     "forensic_worker.heartbeat", "forensic_worker.claim", "forensic_worker.download",
     "forensic_worker.result", "forensic_worker.failure",
     "monitoring_api.health", "monitoring_api.events", "monitoring_api.demo",
+    "medforensics_connector.connector_health", "medforensics_connector.connector_security_events",
+    "medforensics_connector.connector_demo", "medforensics_connector.connector_evidence_package",
 }
 
 AUDIT_ACTIONS = {

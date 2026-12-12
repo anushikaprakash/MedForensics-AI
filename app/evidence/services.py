@@ -1,6 +1,7 @@
 """Secure storage, hashing, numbering, and audit services for evidence."""
 
 import hashlib
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -120,6 +121,12 @@ def store_evidence_file(
             **metadata,
             **evidence_data,
         )
+        evidence.collection_method = evidence.collection_method or "Authorized evidence upload"
+        evidence.provenance = evidence.provenance or "Submitted through the authenticated case evidence intake."
+        # Lazy import avoids initializing forensic-tool routes while the evidence
+        # blueprint and storage service are themselves being imported.
+        from app.forensic_tools.compatibility import compatible_tool_ids
+        evidence.compatible_tools_json = json.dumps(compatible_tool_ids(evidence))
         db.session.add(evidence)
         add_audit_log(
             evidence,

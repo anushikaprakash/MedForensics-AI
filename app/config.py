@@ -70,8 +70,13 @@ class BaseConfig:
     FORENSIC_WORKSPACE_ROOT = _text(
         "FORENSIC_WORKSPACE_ROOT", str(Path(STORAGE_ROOT) / "forensic_workspaces")
     )
+    FORENSIC_ACQUISITION_ROOT = _text(
+        "FORENSIC_ACQUISITION_ROOT", str(Path(STORAGE_ROOT) / "forensic_acquisitions")
+    )
     FORENSIC_EXECUTION_MODE = _text("FORENSIC_EXECUTION_MODE", "local").lower()
     MERIDIAN_BASE_URL = _text("MERIDIAN_BASE_URL", "")
+    JUICE_SHOP_BASE_URL = _text("JUICE_SHOP_BASE_URL", "http://127.0.0.1:3000")
+    MEDFORENSICS_BASE_URL = _text("MEDFORENSICS_BASE_URL", "")
     MERIDIAN_MONITORING_TOKEN = os.environ.get("MERIDIAN_MONITORING_TOKEN", "")
     MONITORING_BATCH_SIZE = _integer("MONITORING_BATCH_SIZE", 25)
     MONITORING_QUEUE_MAX = _integer("MONITORING_QUEUE_MAX", 500)
@@ -302,7 +307,7 @@ def validate_production_config(config: dict) -> None:
     if not config.get("PERSISTENT_STORAGE_REQUIRED") or not storage_root.is_absolute():
         raise RuntimeError("Production requires an absolute persistent STORAGE_ROOT.")
     resolved_root = storage_root.resolve()
-    for key in ("UPLOAD_FOLDER", "REPORT_FOLDER", "BACKUP_FOLDER", "PACKAGE_FOLDER", "FORENSIC_WORKSPACE_ROOT"):
+    for key in ("UPLOAD_FOLDER", "REPORT_FOLDER", "BACKUP_FOLDER", "PACKAGE_FOLDER", "FORENSIC_WORKSPACE_ROOT", "FORENSIC_ACQUISITION_ROOT"):
         directory = Path(str(config.get(key) or ""))
         if not directory.is_absolute() or not directory.resolve().is_relative_to(resolved_root):
             raise RuntimeError(f"Production {key} must be located under the persistent STORAGE_ROOT.")

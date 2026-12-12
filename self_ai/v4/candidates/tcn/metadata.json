@@ -1,0 +1,648 @@
+{
+  "all_encoder_parameters_updated": true,
+  "batch_size": 64,
+  "correlation_threshold": 0.2,
+  "encoder_learning_rate": 0.002,
+  "encoder_parameter_change_norms": {
+    "enc_K1": 0.2589275572100435,
+    "enc_K2": 0.12140985574723467,
+    "enc_b1": 0.025289976618272272,
+    "enc_b2": 0.014798375484078238
+  },
+  "epochs_completed": 28,
+  "epochs_requested": 28,
+  "family": "TCN",
+  "head_learning_rate": 0.16,
+  "history": [
+    {
+      "epoch": 1,
+      "spsa_negative_loss": 2.6718745261985473,
+      "spsa_positive_loss": 2.648133749905871,
+      "training_combined_loss": 2.7296231420525414,
+      "validation_classification_loss": 1.9567303190646954
+    },
+    {
+      "epoch": 2,
+      "spsa_negative_loss": 2.6143513552199935,
+      "spsa_positive_loss": 2.608837272837995,
+      "training_combined_loss": 2.648753543485817,
+      "validation_classification_loss": 1.9501310911602256
+    },
+    {
+      "epoch": 3,
+      "spsa_negative_loss": 2.629315294646222,
+      "spsa_positive_loss": 2.6264615069469395,
+      "training_combined_loss": 2.6220159876306344,
+      "validation_classification_loss": 1.9439544632134276
+    },
+    {
+      "epoch": 4,
+      "spsa_negative_loss": 2.5821041372374176,
+      "spsa_positive_loss": 2.5866510086852954,
+      "training_combined_loss": 2.6094498725816537,
+      "validation_classification_loss": 1.9379433733130282
+    },
+    {
+      "epoch": 5,
+      "spsa_negative_loss": 2.60397959666412,
+      "spsa_positive_loss": 2.603763803778319,
+      "training_combined_loss": 2.59941988046025,
+      "validation_classification_loss": 1.9320570290492596
+    },
+    {
+      "epoch": 6,
+      "spsa_negative_loss": 2.581159130810985,
+      "spsa_positive_loss": 2.5920307428031895,
+      "training_combined_loss": 2.5909461253965356,
+      "validation_classification_loss": 1.9260278275043872
+    },
+    {
+      "epoch": 7,
+      "spsa_negative_loss": 2.5761790611873416,
+      "spsa_positive_loss": 2.5859198820274982,
+      "training_combined_loss": 2.5838048656474335,
+      "validation_classification_loss": 1.920076767714815
+    },
+    {
+      "epoch": 8,
+      "spsa_negative_loss": 2.6054559343415726,
+      "spsa_positive_loss": 2.603967457956405,
+      "training_combined_loss": 2.576613475139237,
+      "validation_classification_loss": 1.9142379215610732
+    },
+    {
+      "epoch": 9,
+      "spsa_negative_loss": 2.5693868454963584,
+      "spsa_positive_loss": 2.5509610246287906,
+      "training_combined_loss": 2.569669107396368,
+      "validation_classification_loss": 1.9081674019968984
+    },
+    {
+      "epoch": 10,
+      "spsa_negative_loss": 2.620423112460146,
+      "spsa_positive_loss": 2.602711044269876,
+      "training_combined_loss": 2.5617767740977686,
+      "validation_classification_loss": 1.9015670782876035
+    },
+    {
+      "epoch": 11,
+      "spsa_negative_loss": 2.5263648037041073,
+      "spsa_positive_loss": 2.524695243191939,
+      "training_combined_loss": 2.5546308570959493,
+      "validation_classification_loss": 1.8956716899825394
+    },
+    {
+      "epoch": 12,
+      "spsa_negative_loss": 2.538435592801073,
+      "spsa_positive_loss": 2.5444562879486416,
+      "training_combined_loss": 2.5474190774895438,
+      "validation_classification_loss": 1.8898425998142188
+    },
+    {
+      "epoch": 13,
+      "spsa_negative_loss": 2.5202520062994034,
+      "spsa_positive_loss": 2.5355787370223664,
+      "training_combined_loss": 2.540725444488887,
+      "validation_classification_loss": 1.8836415392457524
+    },
+    {
+      "epoch": 14,
+      "spsa_negative_loss": 2.508418035517094,
+      "spsa_positive_loss": 2.5323032339423523,
+      "training_combined_loss": 2.5332604927861992,
+      "validation_classification_loss": 1.8770904186200572
+    },
+    {
+      "epoch": 15,
+      "spsa_negative_loss": 2.517434712534853,
+      "spsa_positive_loss": 2.5035900797121156,
+      "training_combined_loss": 2.525236860598648,
+      "validation_classification_loss": 1.870710422662998
+    },
+    {
+      "epoch": 16,
+      "spsa_negative_loss": 2.5796916951851494,
+      "spsa_positive_loss": 2.5887235951633545,
+      "training_combined_loss": 2.517697062688413,
+      "validation_classification_loss": 1.8645362467511521
+    },
+    {
+      "epoch": 17,
+      "spsa_negative_loss": 2.506189538162568,
+      "spsa_positive_loss": 2.4998122902178084,
+      "training_combined_loss": 2.5106407115522416,
+      "validation_classification_loss": 1.8584233048755372
+    },
+    {
+      "epoch": 18,
+      "spsa_negative_loss": 2.5806848245594898,
+      "spsa_positive_loss": 2.5653157855868454,
+      "training_combined_loss": 2.5033535524852555,
+      "validation_classification_loss": 1.8521062854671777
+    },
+    {
+      "epoch": 19,
+      "spsa_negative_loss": 2.4976698192919304,
+      "spsa_positive_loss": 2.4843927152552476,
+      "training_combined_loss": 2.4950705911455113,
+      "validation_classification_loss": 1.8462871779465577
+    },
+    {
+      "epoch": 20,
+      "spsa_negative_loss": 2.4577271728946064,
+      "spsa_positive_loss": 2.4775723147756827,
+      "training_combined_loss": 2.4890618718883006,
+      "validation_classification_loss": 1.8394630529687106
+    },
+    {
+      "epoch": 21,
+      "spsa_negative_loss": 2.482777906312033,
+      "spsa_positive_loss": 2.5067038342094423,
+      "training_combined_loss": 2.4814667685587155,
+      "validation_classification_loss": 1.8328417080797539
+    },
+    {
+      "epoch": 22,
+      "spsa_negative_loss": 2.4853181423771966,
+      "spsa_positive_loss": 2.490437147191181,
+      "training_combined_loss": 2.473101690854496,
+      "validation_classification_loss": 1.826876561026285
+    },
+    {
+      "epoch": 23,
+      "spsa_negative_loss": 2.494694240827657,
+      "spsa_positive_loss": 2.511546212808907,
+      "training_combined_loss": 2.465963413364561,
+      "validation_classification_loss": 1.8207879461606435
+    },
+    {
+      "epoch": 24,
+      "spsa_negative_loss": 2.45360494147834,
+      "spsa_positive_loss": 2.4588085081227566,
+      "training_combined_loss": 2.459247685592191,
+      "validation_classification_loss": 1.81484863098773
+    },
+    {
+      "epoch": 25,
+      "spsa_negative_loss": 2.4284986283545167,
+      "spsa_positive_loss": 2.459578703947504,
+      "training_combined_loss": 2.452041318889136,
+      "validation_classification_loss": 1.8067856824514748
+    },
+    {
+      "epoch": 26,
+      "spsa_negative_loss": 2.4607469648598426,
+      "spsa_positive_loss": 2.425396577120253,
+      "training_combined_loss": 2.443097286881293,
+      "validation_classification_loss": 1.799265867352363
+    },
+    {
+      "epoch": 27,
+      "spsa_negative_loss": 2.422613539630299,
+      "spsa_positive_loss": 2.4293416619764256,
+      "training_combined_loss": 2.4329284653370737,
+      "validation_classification_loss": 1.7934111266642672
+    },
+    {
+      "epoch": 28,
+      "spsa_negative_loss": 2.395106897300816,
+      "spsa_positive_loss": 2.426210436286096,
+      "training_combined_loss": 2.4262066311418007,
+      "validation_classification_loss": 1.7857368088192342
+    }
+  ],
+  "membership_threshold": 0.28,
+  "normal_threshold": 0.16,
+  "parameter_count": 2507,
+  "pretrained_model_used": false,
+  "pretrained_weights_used": false,
+  "robustness_metrics_diagnostic_only": {
+    "accuracy": 0.8642857142857143,
+    "anomaly_macro_recall": 0.8458333333333332,
+    "balanced_accuracy": 0.8642857142857141,
+    "classification_loss": 1.7044175186961747,
+    "confusion_matrix": [
+      [
+        39,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        11,
+        0,
+        0,
+        0,
+        0,
+        21
+      ],
+      [
+        0,
+        0,
+        39,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        36,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        39,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        39,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        39
+      ]
+    ],
+    "confusion_matrix_convention": "rows=true labels; columns=predicted labels",
+    "correlation_f1": 0.923076923076923,
+    "correlation_precision": 0.8571428571428571,
+    "correlation_recall": 1.0,
+    "event_count": 5869,
+    "event_membership_f1": 0.744686723709633,
+    "false_merge_rate": 1.0,
+    "false_split_rate": 0.0,
+    "inference_latency_ms_per_sequence": 0.019410714282587702,
+    "macro_f1": 0.8466423991001155,
+    "macro_precision": 0.8932165318957772,
+    "macro_recall": 0.8642857142857141,
+    "normal_false_positive_rate": 0.025,
+    "normal_recall": 0.975,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "NORMAL",
+        "f1": 0.8387096774193549,
+        "precision": 0.7358490566037735,
+        "recall": 0.975,
+        "support": 40
+      },
+      {
+        "class_id": 1,
+        "class_name": "AUTHENTICATION_ANOMALY",
+        "f1": 0.4230769230769231,
+        "precision": 0.9166666666666666,
+        "recall": 0.275,
+        "support": 40
+      },
+      {
+        "class_id": 2,
+        "class_name": "NETWORK_ANOMALY",
+        "f1": 0.975,
+        "precision": 0.975,
+        "recall": 0.975,
+        "support": 40
+      },
+      {
+        "class_id": 3,
+        "class_name": "SUSPICIOUS_EHR_ACCESS",
+        "f1": 0.9473684210526316,
+        "precision": 1.0,
+        "recall": 0.9,
+        "support": 40
+      },
+      {
+        "class_id": 4,
+        "class_name": "FILE_RANSOMWARE_ACTIVITY",
+        "f1": 0.975,
+        "precision": 0.975,
+        "recall": 0.975,
+        "support": 40
+      },
+      {
+        "class_id": 5,
+        "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+        "f1": 0.9873417721518987,
+        "precision": 1.0,
+        "recall": 0.975,
+        "support": 40
+      },
+      {
+        "class_id": 6,
+        "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+        "f1": 0.78,
+        "precision": 0.65,
+        "recall": 0.975,
+        "support": 40
+      }
+    ],
+    "sequence_count": 280,
+    "weighted_f1": 0.8466423991001154
+  },
+  "seed": 441003,
+  "selection_partition": "VALIDATION_V4 only",
+  "spsa_perturbation": 0.015,
+  "temperature": 0.65,
+  "threshold_selection_metrics": {
+    "accuracy": 0.8095238095238095,
+    "anomaly_macro_recall": 0.7777777777777778,
+    "balanced_accuracy": 0.8095238095238095,
+    "confusion_matrix": [
+      [
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        15,
+        0,
+        0,
+        0,
+        0,
+        33
+      ],
+      [
+        3,
+        1,
+        50,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        52,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        6,
+        0,
+        50,
+        0,
+        3
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        55,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        58
+      ]
+    ],
+    "confusion_matrix_convention": "rows=true labels; columns=predicted labels",
+    "macro_f1": 0.7931554630847842,
+    "macro_precision": 0.8502507385933097,
+    "macro_recall": 0.8095238095238095,
+    "normal_false_positive_rate": 0.0,
+    "normal_recall": 1.0,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "NORMAL",
+        "f1": 0.8,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "support": 60
+      },
+      {
+        "class_id": 1,
+        "class_name": "AUTHENTICATION_ANOMALY",
+        "f1": 0.38961038961038963,
+        "precision": 0.8823529411764706,
+        "recall": 0.25,
+        "support": 60
+      },
+      {
+        "class_id": 2,
+        "class_name": "NETWORK_ANOMALY",
+        "f1": 0.8620689655172413,
+        "precision": 0.8928571428571429,
+        "recall": 0.8333333333333334,
+        "support": 60
+      },
+      {
+        "class_id": 3,
+        "class_name": "SUSPICIOUS_EHR_ACCESS",
+        "f1": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "support": 60
+      },
+      {
+        "class_id": 4,
+        "class_name": "FILE_RANSOMWARE_ACTIVITY",
+        "f1": 0.8620689655172413,
+        "precision": 0.8928571428571429,
+        "recall": 0.8333333333333334,
+        "support": 60
+      },
+      {
+        "class_id": 5,
+        "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+        "f1": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "support": 60
+      },
+      {
+        "class_id": 6,
+        "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+        "f1": 0.7532467532467533,
+        "precision": 0.6170212765957447,
+        "recall": 0.9666666666666667,
+        "support": 60
+      }
+    ],
+    "weighted_f1": 0.7931554630847841
+  },
+  "validation_metrics": {
+    "accuracy": 0.8095238095238095,
+    "anomaly_macro_recall": 0.7777777777777778,
+    "balanced_accuracy": 0.8095238095238095,
+    "classification_loss": 1.705490288521177,
+    "confusion_matrix": [
+      [
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        15,
+        0,
+        0,
+        0,
+        0,
+        33
+      ],
+      [
+        3,
+        1,
+        50,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        52,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        6,
+        0,
+        50,
+        0,
+        3
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        55,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        58
+      ]
+    ],
+    "confusion_matrix_convention": "rows=true labels; columns=predicted labels",
+    "correlation_f1": 0.923076923076923,
+    "correlation_precision": 0.8571428571428571,
+    "correlation_recall": 1.0,
+    "event_count": 8934,
+    "event_membership_f1": 0.7410633278896751,
+    "false_merge_rate": 1.0,
+    "false_split_rate": 0.0,
+    "inference_latency_ms_per_sequence": 0.01943357142625332,
+    "macro_f1": 0.7931554630847842,
+    "macro_precision": 0.8502507385933097,
+    "macro_recall": 0.8095238095238095,
+    "normal_false_positive_rate": 0.0,
+    "normal_recall": 1.0,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "NORMAL",
+        "f1": 0.8,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "support": 60
+      },
+      {
+        "class_id": 1,
+        "class_name": "AUTHENTICATION_ANOMALY",
+        "f1": 0.38961038961038963,
+        "precision": 0.8823529411764706,
+        "recall": 0.25,
+        "support": 60
+      },
+      {
+        "class_id": 2,
+        "class_name": "NETWORK_ANOMALY",
+        "f1": 0.8620689655172413,
+        "precision": 0.8928571428571429,
+        "recall": 0.8333333333333334,
+        "support": 60
+      },
+      {
+        "class_id": 3,
+        "class_name": "SUSPICIOUS_EHR_ACCESS",
+        "f1": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "support": 60
+      },
+      {
+        "class_id": 4,
+        "class_name": "FILE_RANSOMWARE_ACTIVITY",
+        "f1": 0.8620689655172413,
+        "precision": 0.8928571428571429,
+        "recall": 0.8333333333333334,
+        "support": 60
+      },
+      {
+        "class_id": 5,
+        "class_name": "MEDICAL_DEVICE_CONFIGURATION_ACTIVITY",
+        "f1": 0.9565217391304348,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "support": 60
+      },
+      {
+        "class_id": 6,
+        "class_name": "SYSTEM_AVAILABILITY_INCIDENT",
+        "f1": 0.7532467532467533,
+        "precision": 0.6170212765957447,
+        "recall": 0.9666666666666667,
+        "support": 60
+      }
+    ],
+    "sequence_count": 420,
+    "weighted_f1": 0.7931554630847841
+  }
+}
